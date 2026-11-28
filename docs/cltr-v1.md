@@ -129,6 +129,8 @@ A complete trace has a checked end marker. Recovery exposes only the complete va
 
 `clab-eval` streams CSV with trace identity, stamp, encoding, coverage flag, metric ID, optional symbol, value and status. The exit status must be checked before using the CSV. A suffix error can occur after earlier rows were written. Missing values are empty with an explicit status. Counts on sampled traces describe the supplied sample.
 
+Categorical temporal and permutation modes validate the full trace before emitting CSV. A complete trace can yield a blank score with a per-row status and reason. [Trace failure and availability checks](E01-F19-trace-availability.md)
+
 `clab-eval --list-metrics` prints the versioned metric IDs, channels and units as CSV without opening a trace. Repeat `--metric ID` before the trace path to select multiple diagnostics. The evaluator preserves the default order and status of selected rows. Duplicate IDs select the same metric once. Unknown IDs exit 2. Selection still validates the full trace and fixed-site shape. At the C++ API, `metric_catalog()`, `find_metric()` and the selected-ID `evaluate()` overload provide the same registry. An empty selection uses the full catalog.
 
 `clab-eval --plan-metrics` prints a prerequisite-first plan without opening a trace. Repeat `--metric ID` to list only the prerequisites and metrics needed by that selection. A plan labels rows as metrics or intermediate artifacts and lists shared prerequisites once. Plans describe which calculations can run if the corresponding observations arrive. The CSV evaluation still emits rows in trace and diagnostic order.

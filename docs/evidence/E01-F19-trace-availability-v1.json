@@ -1,0 +1,62 @@
+{
+  "controls": {
+    "absent_motif_rank": [
+      20,
+      20
+    ],
+    "empty_count": 0,
+    "uniform_entropy": 0
+  },
+  "streaming_modes": 9,
+  "temporal_modes": 7,
+  "trace_errors": {
+    "bad_suffix_checksum": {
+      "diagnostic": "chunk checksum mismatch",
+      "evaluator_exit": 1,
+      "recovery_exit": 1,
+      "streaming_prefix": true
+    },
+    "bytes_after_end": {
+      "diagnostic": "trailing bytes after end chunk",
+      "evaluator_exit": 1,
+      "recovery_exit": 1,
+      "streaming_prefix": true
+    },
+    "missing_end": {
+      "diagnostic": "trace ended before a complete end chunk",
+      "evaluator_exit": 1,
+      "recovery_exit": 3,
+      "streaming_prefix": true
+    },
+    "missing_path": {
+      "diagnostic": "could not open trace",
+      "evaluator_exit": 1,
+      "recovery_exit": 1,
+      "streaming_prefix": false
+    },
+    "short_metadata": {
+      "diagnostic": "short CLTR metadata",
+      "evaluator_exit": 1,
+      "recovery_exit": 1,
+      "streaming_prefix": false
+    },
+    "short_suffix_payload": {
+      "diagnostic": "trace ended before a complete end chunk",
+      "evaluator_exit": 1,
+      "recovery_exit": 3,
+      "streaming_prefix": true
+    },
+    "unknown_required_suffix": {
+      "diagnostic": "unknown required chunk or version",
+      "evaluator_exit": 1,
+      "recovery_exit": 1,
+      "streaming_prefix": true
+    }
+  },
+  "unavailable_scores": {
+    "code_limit": "budget_exceeded",
+    "fixed_sites_required": "unsupported",
+    "no_categorical_snapshots": "unsupported",
+    "too_few_snapshots": "insufficient_data"
+  }
+}

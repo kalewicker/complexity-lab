@@ -2059,6 +2059,115 @@ def check_categorical_relabeling(args, directory):
     return evidence
 
 
+def check_trace_availability(args, directory):
+    trace = directory / "f19-availability.cltr"
+    frames = anchored_dictionary_frames()
+    split = (4, 1, 3, 36)
+    stream = {
+        "tier0": ("--metric", "state.symbol_count.v1"),
+        **{mode: (f"--categorical-{mode}",) for mode in
+           ("baselines", "iid", "compare", "motif", "motif-dictionary")},
+        **{mode: (f"--categorical-{mode}", 4, 1, 4) for mode in
+           ("heldout", "motif-heldout", "motif-dictionary-heldout")},
+    }
+
+    def temporal_modes(window):
+        return {
+            **{mode: (f"--categorical-{mode}", *window)
+               for mode in ("temporal", "motif-temporal", "motif-dictionary-temporal")},
+            **{mode: (f"--categorical-{mode}", *window, 19, 42)
+               for mode in ("motif-permutation", "motif-site-permutation", "motif-dictionary-site-permutation")},
+            "motif-dictionary-anchored-permutation":
+                ("--categorical-motif-dictionary-anchored-permutation", *window, 8, 6, 19, 42),
+        }
+
+    temporal = temporal_modes(split)
+    complete = write_temporal_steps(trace, frames)
+    references = {mode: run(args.eval, *argv, trace) for mode, argv in (stream | temporal).items()}
+    assert all(tuple(csv.DictReader(io.StringIO(output))) for output in references.values())
+    for mode in temporal:
+        row, = csv.DictReader(io.StringIO(references[mode]))
+        assert row["status"] == "valid"
+        if "p_numerator" in row:
+            assert row["draws_complete"] == "19" and row["p_denominator"] == "20"
+
+    # Preserve every scored frame, then vary the completion or validity of the tail.
+    end = chunk(0, 11, 8, 10)
+    assert complete.endswith(end)
+    prefix = complete[:-len(end)]
+    suffix = chunk(1, 11, 9, 11, struct.pack("<37I", *frames[-1]))
+    errors = {
+        "missing_path": (None, "could not open trace", False, 1),
+        "short_metadata": (header()[:-1], "short CLTR metadata", False, 1),
+        "missing_end": (prefix, "trace ended before a complete end chunk", True, 3),
+        "short_suffix_payload": (prefix + suffix[:-1], "trace ended before a complete end chunk", True, 3),
+        "bad_suffix_checksum": (prefix + suffix[:-1] + bytes([suffix[-1] ^ 1]), "chunk checksum mismatch", True, 1),
+        "unknown_required_suffix": (prefix + chunk(99, 11, 9, 11), "unknown required chunk or version", True, 1),
+        "bytes_after_end": (complete + b"trailing", "trailing bytes after end chunk", True, 1),
+    }
+    results = {}
+    for case, (data, diagnostic, has_prefix, recover_code) in errors.items():
+        invalid = directory / f"f19-{case}.cltr"
+        if data is not None:
+            invalid.write_bytes(data)
+        for mode, argv in (stream | temporal).items():
+            result = subprocess.run([str(args.eval), *map(str, argv), str(invalid)],
+                                    capture_output=True, text=True, timeout=20)
+            assert result.returncode == 1 and diagnostic in result.stderr, (case, mode, result.stderr)
+            expected_output = references[mode] if has_prefix and mode in stream else ""
+            assert result.stdout == expected_output, (case, mode)
+        recovered = run(args.inspect, "--recover-prefix", invalid, code=recover_code)
+        assert recovered.splitlines() == (["status=incomplete", "records=11", "chunks=11"]
+                                          if recover_code == 3 else []), case
+        results[case] = {"evaluator_exit": 1, "recovery_exit": recover_code,
+                         "diagnostic": diagnostic, "streaming_prefix": has_prefix}
+
+    unavailable = {}
+    cases = (
+        ("no_categorical_snapshots", "unsupported", header() + chunk(0, 0, 0, 0), split),
+        ("fixed_sites_required", "unsupported", write_temporal_steps(trace, frames, fixed=False), split),
+        ("too_few_snapshots", "insufficient_data", write_temporal_steps(trace, frames[:2]), split),
+        ("code_limit", "budget_exceeded", write_temporal_steps(trace, [[1] * 4097] * 4), (2, 1, 1, 4097)),
+    )
+    for reason, status, data, window in cases:
+        trace.write_bytes(data)
+        for mode, argv in temporal_modes(window).items():
+            row, = csv.DictReader(io.StringIO(run(args.eval, *argv, trace)))
+            assert (row["status"], row["reason"]) == (status, reason), (reason, mode, row)
+            assert None not in row and None not in row.values()
+            scores = [v for k, v in row.items() if k.endswith("_bits") or k in {
+                "occurrences", "first_occurrences", "second_occurrences", "unseen_symbols",
+                "extreme_draws", "p_numerator", "p_denominator",
+            }]
+            assert scores and not any(scores), (reason, mode, row)
+            if "draws_complete" in row:
+                assert row["draws_requested"] == "19" and row["draws_complete"] == "0"
+        unavailable[reason] = status
+
+    # Numeric zero can be defined even when a different metric is unavailable.
+    write_temporal_steps(trace, [[]])
+    rows = list(csv.DictReader(io.StringIO(run(args.eval, trace))))
+    count = metric(rows, "state.symbol_count.v1", 0)
+    entropy = metric(rows, "state.shannon_bits_per_symbol.v1", 0)
+    assert (count["status"], count["value"]) == ("valid", "0")
+    assert (entropy["status"], entropy["value"]) == ("insufficient_data", "")
+    write_temporal_steps(trace, [[7] * 36])
+    rows = list(csv.DictReader(io.StringIO(run(args.eval, trace))))
+    entropy = metric(rows, "state.shannon_bits_per_symbol.v1", 0)
+    assert (entropy["status"], entropy["value"]) == ("valid", "0")
+
+    write_temporal_steps(trace, [list(range(i * 36, (i + 1) * 36)) for i in range(8)])
+    absent, = csv.DictReader(io.StringIO(run(args.eval, *temporal["motif-permutation"], trace)))
+    assert (absent["status"], absent["reason"], absent["statistic_bits"]) == ("valid", "no_training_motif", "0")
+    assert absent["draws_complete"] == absent["draws_no_training_motif"] == "19"
+    assert absent["p_numerator"] == absent["p_denominator"] == "20"
+    return {
+        "streaming_modes": len(stream), "temporal_modes": len(temporal),
+        "trace_errors": results, "unavailable_scores": unavailable,
+        "controls": {"empty_count": 0, "uniform_entropy": 0, "absent_motif_rank": [20, 20]},
+    }
+
+
 def check_motif_calibration_runner(args, directory):
     from calibrate_motifs import roster, upper_bound_millionths
 
@@ -2619,6 +2728,7 @@ def check(args, directory):
         "dictionary_site_permutation": check_dictionary_site_permutation(args, directory),
         "dictionary_anchored_permutation": check_dictionary_anchored_permutation(args, directory),
         "categorical_relabeling": check_categorical_relabeling(args, directory),
+        "trace_availability": check_trace_availability(args, directory),
         "motif_calibration_runner": check_motif_calibration_runner(args, directory),
         "site_calibration_runner": check_site_calibration_runner(args, directory),
         "dictionary_calibration_runner": check_dictionary_calibration_runner(args, directory),

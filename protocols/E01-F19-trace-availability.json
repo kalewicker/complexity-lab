@@ -1,0 +1,31 @@
+{
+  "protocol": "E01-F19-trace-availability-v1",
+  "scope": "fail-closed trace and missing-score behavior at current evaluator entry points",
+  "trace_errors": [
+    "missing path", "short metadata", "missing end", "short suffix payload",
+    "bad suffix checksum", "unknown required suffix chunk", "bytes after end"
+  ],
+  "modes": {
+    "streaming": ["selected tier-0 symbol count", "baselines", "iid", "compare", "motif",
+                  "motif-dictionary", "heldout", "motif-heldout", "motif-dictionary-heldout"],
+    "temporal": ["temporal", "motif-temporal", "motif-dictionary-temporal", "motif-permutation",
+                 "motif-site-permutation", "motif-dictionary-site-permutation",
+                 "motif-dictionary-anchored-permutation"]
+  },
+  "unavailable_temporal_scores": [
+    ["no categorical snapshots", "unsupported", "no_categorical_snapshots"],
+    ["variable sites", "unsupported", "fixed_sites_required"],
+    ["short scored window", "insufficient_data", "too_few_snapshots"],
+    ["over-budget window", "budget_exceeded", "code_limit"]
+  ],
+  "controls": ["valid empty snapshot count zero with unavailable entropy",
+               "valid uniform snapshot entropy zero",
+               "completed motif permutation with absent motif and rank 1"],
+  "decision": {
+    "trace_errors": "exit 1 with diagnostic in all modes; no temporal CSV and no streaming rows beyond the valid prefix",
+    "recovery": "inspector returns exit 3 for missing end and torn payload, exit 1 for other errors",
+    "unavailable_scores": "explicit statuses with blank score and rank fields; zero completed draws when applicable",
+    "controls": "defined zero remains numeric with valid status"
+  },
+  "limits": "strict CLI execution and inspector prefix recovery; streaming CSV requires checking process exit"
+}
