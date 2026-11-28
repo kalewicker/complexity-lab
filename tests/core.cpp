@@ -21,6 +21,7 @@
 
 void lattice_view_fixtures(const std::filesystem::path& directory);
 void hyperedge_gadget_fixtures(const std::filesystem::path& directory);
+void field_quantization_fixtures(const std::filesystem::path& directory);
 
 namespace {
 void require(bool ok, const char* description) {
@@ -1087,6 +1088,7 @@ int main() {
         relational_round_trip(temp.path);
         lattice_view_fixtures(temp.path);
         hyperedge_gadget_fixtures(temp.path);
+        field_quantization_fixtures(temp.path);
         temporal_round_trip(temp.path);
         provenance_round_trip(temp.path);
         attribute_round_trip(temp.path);

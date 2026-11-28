@@ -40,7 +40,8 @@ function(clab_library name)
 endfunction()
 
 clab_library(foundation src/foundation.cpp)
-clab_library(observation src/observation.cpp src/lattice_view.cpp src/hyperedge_gadgets.cpp)
+clab_library(observation src/observation.cpp src/lattice_view.cpp src/hyperedge_gadgets.cpp
+    src/field_quantization.cpp)
 target_link_libraries(observation PUBLIC foundation)
 clab_library(trace src/trace.cpp)
 target_link_libraries(trace PUBLIC observation)
@@ -89,6 +90,7 @@ install(FILES docs/cltr-v1.md docs/G0-closeout.md docs/E01-categorical-codes.md
     docs/E01-categorical-motif-dictionary-anchored-calibration.md
     docs/E01-F12-rectangular-lattice.md
     docs/E01-F13-hyperedge-gadgets.md
+    docs/E01-F14-field-precision.md
     DESTINATION "${CMAKE_INSTALL_DOCDIR}")
 install(EXPORT CLabTargets NAMESPACE clab:: DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/CLab")
 configure_package_config_file(cmake/CLabConfig.cmake.in
@@ -102,7 +104,8 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/CLabConfig.cmake"
 
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
-    add_executable(clab-tests tests/core.cpp tests/lattice_view.cpp tests/hyperedge_gadgets.cpp)
+    add_executable(clab-tests tests/core.cpp tests/lattice_view.cpp tests/hyperedge_gadgets.cpp
+        tests/field_quantization.cpp)
     target_link_libraries(clab-tests PRIVATE trace evaluator)
     if(CLAB_BUILD_SUBSTRATES)
         target_link_libraries(clab-tests PRIVATE substrate_api)

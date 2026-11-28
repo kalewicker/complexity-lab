@@ -1,0 +1,28 @@
+{
+  "protocol": "E01-F14-field-precision-v1",
+  "scope": "fixed-range categorical projection and spatial-order sensitivity on analytic periodic fields",
+  "field": {
+    "domain": "[0, 1) with periodic boundary",
+    "grid_sites": [64, 128, 256],
+    "coordinates": "x = i / sites",
+    "formula": "1 - abs(2 * frac(frequency * x) - 1)",
+    "frequencies": [1, 5],
+    "physical_autocorrelation_lag": [1, 8],
+    "analytic_lag_correlations": [0.6875, -0.6875]
+  },
+  "encoding": {
+    "range": [0, 1],
+    "bits": [4, 8, 16],
+    "rule": "uniform bins with midpoint reconstruction; upper endpoint belongs to last bin",
+    "finite_outliers": "clip and count below and above separately",
+    "nonfinite": "count NaN and infinity separately and withhold the categorical snapshot"
+  },
+  "decision": {
+    "native_autocorrelation_max_absolute_error": 0.005,
+    "reconstructed_autocorrelation_max_absolute_error": 0.05,
+    "required_order": "lag correlation at frequency 1 exceeds that at frequency 5 at every grid size and encoding",
+    "error_bound": "maximum reconstruction error at most one half bin width for all in-range samples",
+    "categorical_entropy": "complete CLTR observations report equal entropy for the matched-histogram pair at each grid size and encoding"
+  },
+  "limits": "analytic observations and one diagnostic lag; no field dynamics, native field codec or structural-score invariance claim"
+}

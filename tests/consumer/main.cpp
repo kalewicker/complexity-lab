@@ -3,6 +3,7 @@
 #include <clab/categorical_motif.hpp>
 #include <clab/categorical_temporal.hpp>
 #include <clab/evaluator.hpp>
+#include <clab/field_quantization.hpp>
 #include <clab/histogram_cache.hpp>
 #include <clab/hyperedge_gadgets.hpp>
 #include <clab/lattice_view.hpp>
@@ -26,6 +27,13 @@ int main(int argc, char** argv) {
         return 1;
     }
     const std::array<clab::TypeId, 3> witness{11, 19, 11};
+    const clab::FieldQuantizer quantizer(0, 1, 4);
+    const auto quantized = quantizer.encode(std::array{0.0, 0.5, 1.0});
+    if (!quantized.snapshot ||
+        !std::ranges::equal(quantized.snapshot->symbols(), std::array<clab::TypeId, 3>{0, 8, 15}) ||
+        quantizer.midpoint(8) != 0.53125) {
+        return 1;
+    }
     const clab::RelationalSnapshot lattice(
         std::array<clab::EntityRow, 2>{{{20, 19}, {10, 11}}},
         std::array<clab::RelationRow, 1>{{{1, 0, 0, 2, false}}},
