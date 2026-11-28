@@ -1,4 +1,5 @@
 #include <clab/categorical_code.hpp>
+#include <clab/categorical_context.hpp>
 #include <clab/categorical_heldout.hpp>
 #include <clab/categorical_motif.hpp>
 #include <clab/categorical_temporal.hpp>
@@ -27,6 +28,12 @@ int main(int argc, char** argv) {
         return 1;
     }
     const std::array<clab::TypeId, 3> witness{11, 19, 11};
+    const std::array<clab::TypeId, 10> context_witness{};
+    const auto context = clab::score_categorical_context(context_witness, context_witness, 1, 2);
+    if (context.status != clab::MetricStatus::valid || !context.costs ||
+        context.costs->scored_symbols != 2 || context.costs->context_bits != 0) {
+        return 1;
+    }
     const clab::FieldQuantizer quantizer(0, 1, 4);
     const auto quantized = quantizer.encode(std::array{0.0, 0.5, 1.0});
     if (!quantized.snapshot ||

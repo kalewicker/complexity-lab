@@ -49,7 +49,8 @@ target_include_directories(trace SYSTEM PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/pri
 clab_library(evaluator
     src/evaluator.cpp src/dependencies.cpp src/histogram_cache.cpp
     src/categorical_code.cpp src/categorical_iid.cpp src/categorical_comparison.cpp
-    src/categorical_heldout.cpp src/categorical_temporal.cpp src/categorical_motif.cpp)
+    src/categorical_heldout.cpp src/categorical_temporal.cpp src/categorical_motif.cpp
+    src/categorical_context.cpp)
 target_link_libraries(evaluator PUBLIC observation)
 
 add_executable(clab-eval apps/eval.cpp)
@@ -93,6 +94,7 @@ install(FILES docs/cltr-v1.md docs/G0-closeout.md docs/E01-categorical-codes.md
     docs/E01-F14-field-precision.md
     docs/E01-F19-trace-availability.md
     docs/E01-F23-transport-invariance.md
+    docs/E01-T09-categorical-context.md
     DESTINATION "${CMAKE_INSTALL_DOCDIR}")
 install(EXPORT CLabTargets NAMESPACE clab:: DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/CLab")
 configure_package_config_file(cmake/CLabConfig.cmake.in
@@ -107,7 +109,7 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/CLabConfig.cmake"
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_executable(clab-tests tests/core.cpp tests/lattice_view.cpp tests/hyperedge_gadgets.cpp
-        tests/field_quantization.cpp)
+        tests/field_quantization.cpp tests/categorical_context.cpp)
     target_link_libraries(clab-tests PRIVATE trace evaluator)
     if(CLAB_BUILD_SUBSTRATES)
         target_link_libraries(clab-tests PRIVATE substrate_api)

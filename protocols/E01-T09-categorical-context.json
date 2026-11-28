@@ -1,0 +1,34 @@
+{
+  "protocol": "E01-T09-categorical-context-v1",
+  "scope": "bounded one-step predictive loss on explicit categorical sequences",
+  "predictor": {
+    "alphabet_cap": 64,
+    "training_cap": 4096,
+    "test_cap": 4096,
+    "depth_cap": 8,
+    "minimum_context_support": 32,
+    "period_cap": 8,
+    "smoothing": "Jeffreys half count per category or binary match outcome",
+    "test_warmup": 8
+  },
+  "fixture": {
+    "alphabet": 2,
+    "depth": 2,
+    "training_symbols": 1024,
+    "test_symbols": 512,
+    "rng": "SplitMix64; seed 19 for each stochastic fixture; IID low bit and XOR noise from a zero low three-bit word",
+    "xor_initial_symbols": [0, 1],
+    "conditions": [
+      "IID fair bits", "period-seven word 0001011",
+      "second-order XOR of the previous two bits with independent one-in-eight flips"
+    ]
+  },
+  "decision": {
+    "iid_maximum_context_gain_bits_per_symbol": 0.05,
+    "periodic_fitted_lag": 7,
+    "periodic_maximum_context_gain_bits_per_symbol": 0,
+    "xor_minimum_context_gain_bits_per_symbol": 0.2,
+    "checks": "all predictors score the same 504 targets; exact validity, frozen loss, backoff and label-remapping witnesses"
+  },
+  "limits": "development fixtures, one-step causal prediction; no predictive-state complexity or statistical calibration"
+}
