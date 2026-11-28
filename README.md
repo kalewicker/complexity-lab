@@ -73,6 +73,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [G1 evaluator validation status](docs/G1-status.md)
 - [F11 categorical label invariance](docs/E01-F11-categorical-relabeling.md)
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
+- [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)
 - [Typed trace provenance verification](docs/E00-provenance-results.md)
 - [Relational attribute verification](docs/E00-attributes-results.md)
 - [Tier-0 metric registry verification](docs/E01-registry-results.md)

@@ -1,0 +1,26 @@
+{
+  "protocol": "E01-F13-hyperedge-gadgets-v1",
+  "scope": "typed hyperedges decoded from an explicit graph incidence convention",
+  "mapping": {
+    "gadget_types": [
+      {"entity_type": 90, "relation_type": 5, "ordered": true},
+      {"entity_type": 91, "relation_type": 7, "ordered": false}
+    ],
+    "link": "unordered type-0 binary relation joining exactly one gadget to one ordinary entity",
+    "port_roles": "ordinary endpoint carries semantic role; gadget endpoint carries dense zero-based position for ordered relations or zero for unordered relations",
+    "decoded_order": "entity and relation IDs ascending; ordered ports by position; unordered ports by entity and semantic role",
+    "attributes": "absent"
+  },
+  "fixture": {
+    "ordinary_entities": 4,
+    "relations": ["ordered arity three", "unordered arity three", "unordered empty"],
+    "variation": "scrambled entity, link and endpoint orders; a repeated endpoint in each nonempty relation"
+  },
+  "decision": {
+    "semantic_equivalence": "exact native rows, CLTR bytes and Tier-0 relational scores after decoding",
+    "wire_bytes": {"native_payload": 204, "gadget_payload": 384},
+    "negative_controls": ["ambiguous gadget type", "wrong link kind", "ordinary–ordinary or gadget–gadget link",
+                          "nonzero unordered position", "missing or duplicate ordered positions", "attributes"]
+  },
+  "limits": "declared incidence coding, static observations; no graph recognition, dynamics, memory or runtime cost"
+}

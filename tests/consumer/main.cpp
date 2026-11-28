@@ -4,6 +4,7 @@
 #include <clab/categorical_temporal.hpp>
 #include <clab/evaluator.hpp>
 #include <clab/histogram_cache.hpp>
+#include <clab/hyperedge_gadgets.hpp>
 #include <clab/lattice_view.hpp>
 #include <clab/trace.hpp>
 
@@ -32,6 +33,13 @@ int main(int argc, char** argv) {
     const auto lattice_view = clab::categorical_lattice_view(
         lattice, 1, 2, std::array<clab::EntityId, 2>{10, 20});
     if (!std::ranges::equal(lattice_view.symbols(), std::array<clab::TypeId, 2>{11, 19})) {
+        return 1;
+    }
+    const auto decoded_gadget = clab::decode_hyperedge_gadgets(
+        lattice, std::array{clab::HyperedgeGadgetType{19, 5, false}});
+    if (!std::ranges::equal(decoded_gadget.relations(),
+                            std::array<clab::RelationRow, 1>{{{20, 5, 0, 1, false}}}) ||
+        !std::ranges::equal(decoded_gadget.ports(), std::array<clab::PortRow, 1>{{{10, 0}}})) {
         return 1;
     }
     const auto encoded = clab::encode_categorical(witness, clab::CategoricalCode::periodic);
