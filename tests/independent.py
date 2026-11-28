@@ -2059,29 +2059,32 @@ def check_categorical_relabeling(args, directory):
     return evidence
 
 
-def check_trace_availability(args, directory):
-    trace = directory / "f19-availability.cltr"
-    frames = anchored_dictionary_frames()
-    split = (4, 1, 3, 36)
-    stream = {
-        "tier0": ("--metric", "state.symbol_count.v1"),
+def streaming_categorical_modes():
+    return {
         **{mode: (f"--categorical-{mode}",) for mode in
            ("baselines", "iid", "compare", "motif", "motif-dictionary")},
         **{mode: (f"--categorical-{mode}", 4, 1, 4) for mode in
            ("heldout", "motif-heldout", "motif-dictionary-heldout")},
     }
 
-    def temporal_modes(window):
-        return {
-            **{mode: (f"--categorical-{mode}", *window)
-               for mode in ("temporal", "motif-temporal", "motif-dictionary-temporal")},
-            **{mode: (f"--categorical-{mode}", *window, 19, 42)
-               for mode in ("motif-permutation", "motif-site-permutation", "motif-dictionary-site-permutation")},
-            "motif-dictionary-anchored-permutation":
-                ("--categorical-motif-dictionary-anchored-permutation", *window, 8, 6, 19, 42),
-        }
 
-    temporal = temporal_modes(split)
+def temporal_categorical_modes(window):
+    return {
+        **{mode: (f"--categorical-{mode}", *window)
+           for mode in ("temporal", "motif-temporal", "motif-dictionary-temporal")},
+        **{mode: (f"--categorical-{mode}", *window, 19, 42)
+           for mode in ("motif-permutation", "motif-site-permutation", "motif-dictionary-site-permutation")},
+        "motif-dictionary-anchored-permutation":
+            ("--categorical-motif-dictionary-anchored-permutation", *window, 8, 6, 19, 42),
+    }
+
+
+def check_trace_availability(args, directory):
+    trace = directory / "f19-availability.cltr"
+    frames = anchored_dictionary_frames()
+    split = (4, 1, 3, 36)
+    stream = {"tier0": ("--metric", "state.symbol_count.v1"), **streaming_categorical_modes()}
+    temporal = temporal_categorical_modes(split)
     complete = write_temporal_steps(trace, frames)
     references = {mode: run(args.eval, *argv, trace) for mode, argv in (stream | temporal).items()}
     assert all(tuple(csv.DictReader(io.StringIO(output))) for output in references.values())
@@ -2131,7 +2134,7 @@ def check_trace_availability(args, directory):
     )
     for reason, status, data, window in cases:
         trace.write_bytes(data)
-        for mode, argv in temporal_modes(window).items():
+        for mode, argv in temporal_categorical_modes(window).items():
             row, = csv.DictReader(io.StringIO(run(args.eval, *argv, trace)))
             assert (row["status"], row["reason"]) == (status, reason), (reason, mode, row)
             assert None not in row and None not in row.values()
@@ -2165,6 +2168,112 @@ def check_trace_availability(args, directory):
         "streaming_modes": len(stream), "temporal_modes": len(temporal),
         "trace_errors": results, "unavailable_scores": unavailable,
         "controls": {"empty_count": 0, "uniform_entropy": 0, "absent_motif_rank": [20, 20]},
+    }
+
+
+def check_transport_invariance(args, directory):
+    graph = relational_payload([(20, 3), (40, 5)], [(9, 2, 0, 2, 0)], [(20, 0), (40, 0)])
+    records = []
+    for i, frame in enumerate(anchored_dictionary_frames()):
+        work = i // 2
+        records.append((1, i, work, struct.pack("<37I", *frame)))
+        if i in (1, 5):
+            records.append((2, i, work, struct.pack("<3Q", 3, 1, 0)))
+        if i in (2, 7):
+            records.append((4, i, work, graph))
+        if i in (0, 8):
+            records.append((3, i, work, struct.pack("<6Q", work, 2*i, i, 0, 128, 128)))
+    assert len(records) == 15 and len({work for _, _, work, _ in records}) < len(records)
+    slots = {0, 6, 9, len(records)}
+
+    def encode(layout, observations):
+        chunks, index, ordinals = [], [], {}
+
+        def append(kind, time, work, payload=b"", flags=0, version=1):
+            seq = len(chunks)
+            chunks.append(chunk(kind, seq, time, work, payload, flags=flags, version=version))
+            index.append((seq, kind, version, flags, time, work, len(payload)))
+
+        for i, (kind, time, work, payload) in enumerate([*observations, (0, *observations[-1][1:3], b"")]):
+            if layout and i in slots:
+                note = f"f23-annotation-{i}".encode()
+                if layout == "grouped":
+                    append(77, time, work, note, flags=1)
+                else:
+                    append(77, time, work, note[:6], flags=1)
+                    append(1, time, work, note[6:], flags=1, version=2)
+            if kind != 0:
+                ordinals[str(len(chunks))] = str(i)
+            append(kind, time, work, payload)
+        return header() + b"".join(chunks), index, ordinals
+
+    def normalized_csv(output, ordinals):
+        rows = list(csv.DictReader(io.StringIO(output)))
+        assert rows and all(None not in row and None not in row.values() for row in rows)
+        for row in rows:
+            for field, value in row.items():
+                if value and (field == "sequence" or field.endswith("_sequence")):
+                    row[field] = ordinals[value]
+        return rows
+
+    modes = {"tier0": (), **streaming_categorical_modes(), **temporal_categorical_modes((4, 1, 3, 36))}
+    baseline, uncached, paths, layouts = {}, {}, {}, {}
+    for name, layout in (("plain", None), ("grouped", "grouped"), ("fragmented", "fragmented")):
+        trace = directory / f"f23-{name}.cltr"
+        paths[name] = trace
+        data, expected_index, ordinals = encode(layout, records)
+        trace.write_bytes(data)
+        actual_index = csv.DictReader(io.StringIO(run(args.inspect, "--index", trace)))
+        fields = ("sequence", "type", "version", "flags", "simulated_time", "work", "payload_bytes")
+        assert [tuple(float(row[key]) if key == "simulated_time" else int(row[key]) for key in fields)
+                for row in actual_index] == expected_index
+        layouts[name] = {"chunks": len(expected_index), "sha256": hashlib.sha256(data).hexdigest()}
+        for mode, flags in modes.items():
+            output = run(args.eval, *flags, trace)
+            rows = normalized_csv(output, ordinals)
+            if layout is None:
+                baseline[mode] = output, rows
+            else:
+                original, semantic = baseline[mode]
+                assert output != original and rows == semantic, (name, mode)
+            if mode == "tier0":
+                uncached[name] = output
+    assert len({entry["sha256"] for entry in layouts.values()}) == len(layouts)
+
+    cache = directory / "f23-cache"
+
+    def cached(name):
+        result = subprocess.run([str(args.eval), "--cache-dir", str(cache), str(paths[name])],
+                                capture_output=True, text=True, timeout=20)
+        assert result.returncode == 0 and result.stderr.startswith("symbol_histogram_cache ")
+        assert result.stdout == uncached[name], name
+
+    for _ in range(2):
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(cached, paths))
+    cached("plain")
+
+    # Modify an unanchored motif in a held-out snapshot as a semantic control.
+    changed = records[:]
+    test_record = next(i for i, (kind, time, _, _) in enumerate(changed) if kind == 1 and time == 6)
+    kind, time, work, payload = changed[test_record]
+    labels = struct.unpack("<37I", payload)
+    changed[test_record] = (kind, time, work, struct.pack("<37I", *labels[:6][::-1], *labels[6:]))
+    control = directory / "f23-semantic-control.cltr"
+    control.write_bytes(encode("fragmented", changed)[0])
+    mode = "motif-dictionary-anchored-permutation"
+    row, = csv.DictReader(io.StringIO(run(args.eval, *modes[mode], control)))
+    before = baseline[mode][1][0]
+    assert row["status"] == before["status"] == "valid"
+    assert int(row["statistic_bits"]) < int(before["statistic_bits"])
+    return {
+        "logical_records": len(records), "modes": len(modes), "layouts": layouts,
+        "exact_semantic_comparisons": (len(layouts) - 1) * len(modes),
+        "concurrent_cache_reports": 6, "subsequent_cache_reports": 1,
+        "plain_report_sha256": {mode: hashlib.sha256(report.encode()).hexdigest()
+                                for mode, (report, _) in baseline.items()},
+        "anchored_statistic_bits": int(before["statistic_bits"]),
+        "changed_heldout_statistic_bits": int(row["statistic_bits"]),
     }
 
 
@@ -2729,6 +2838,7 @@ def check(args, directory):
         "dictionary_anchored_permutation": check_dictionary_anchored_permutation(args, directory),
         "categorical_relabeling": check_categorical_relabeling(args, directory),
         "trace_availability": check_trace_availability(args, directory),
+        "transport_invariance": check_transport_invariance(args, directory),
         "motif_calibration_runner": check_motif_calibration_runner(args, directory),
         "site_calibration_runner": check_site_calibration_runner(args, directory),
         "dictionary_calibration_runner": check_dictionary_calibration_runner(args, directory),

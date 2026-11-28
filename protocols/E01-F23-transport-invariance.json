@@ -1,0 +1,21 @@
+{
+  "protocol": "E01-F23-transport-invariance-v1",
+  "scope": "deterministic CLI evaluation of equivalent CLTR observation streams",
+  "fixture": {
+    "categorical": "the nine-frame anchored permutation fixture",
+    "other_records": "two event-count batches, two relational snapshots and two work ledgers",
+    "stamps": "repeated work counts retained across different observations",
+    "layouts": ["plain", "four interleaved optional chunks", "the same four optional payloads each split into two chunks"],
+    "scoring_split": [4, 1, 3, 36],
+    "anchor": [8, 6],
+    "permutation_draws": 19,
+    "permutation_seed": 42
+  },
+  "decision": {
+    "wire": "distinct trace digests and a complete checked index for each layout",
+    "semantic": "all 16 CLI reports agree exactly after translating wire sequence columns to observation ordinals",
+    "scheduling": "six concurrent Tier-0 evaluator processes in two batches of three share a histogram cache and reproduce their uncached CSV; a subsequent cache read also reproduces the CSV",
+    "control": "a real held-out motif change lowers the anchored statistic"
+  },
+  "limits": "logical records and stamps are preserved; no snapshot resegmentation or internal evaluator thread-count comparison"
+}

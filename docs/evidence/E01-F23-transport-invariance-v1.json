@@ -1,0 +1,41 @@
+{
+  "anchored_statistic_bits": 367,
+  "changed_heldout_statistic_bits": 178,
+  "concurrent_cache_reports": 6,
+  "exact_semantic_comparisons": 32,
+  "layouts": {
+    "fragmented": {
+      "chunks": 24,
+      "sha256": "dbab7711ef0db06ade0e0ef97e86b6093f209bd08933d31cec855fc89f6e2e19"
+    },
+    "grouped": {
+      "chunks": 20,
+      "sha256": "8b64bd24b627ddb82e2b099085aca26331aa5efe484721bd810e696bfb63647d"
+    },
+    "plain": {
+      "chunks": 16,
+      "sha256": "ec080bcec66b88d12bb4bef731dfeeef63a4528797e9041df0f51a547f5da908"
+    }
+  },
+  "logical_records": 15,
+  "modes": 16,
+  "plain_report_sha256": {
+    "baselines": "5d6ab717950f0a8de5072f44be540a8650a7dc705059b63979fe82e7003a5de9",
+    "compare": "60ba8552e4202049557e6621b4000310f563f4710af25b1c9cc1b77b4ab79c21",
+    "heldout": "126da98a07dc7f8c557c8c53fb787c149a0122c7a343c47b699abd1375d19ffc",
+    "iid": "93865b29fd007ef7cf4badb1d267323416d81db938fc2c9e34d473d457d14ed1",
+    "motif": "98a28d4a300dae400c844f2409c2bc2795c60782fb984482d82e6b4c0496459b",
+    "motif-dictionary": "7fed6acc4bb0c06caaf8824733ea1ddde725885877f5817c3467f84164ae71a4",
+    "motif-dictionary-anchored-permutation": "b2647d7af872d814b0410b1b8f0816776020cc6e24d475ff224dea6cffbc0688",
+    "motif-dictionary-heldout": "6c035471f6d15f06d1170c64512c81a37d6df302421a08a88a1352094b4b8c93",
+    "motif-dictionary-site-permutation": "bf045680e801b3e77e4bc27e6544e33742b03a40159eab262cac522e2caa664a",
+    "motif-dictionary-temporal": "535302312e6fe47173174b610578d606127a3a3eb0335584befc9bb6eba19907",
+    "motif-heldout": "0efb4d5c1d3c979cdcf65639406b0a279f6f0e61c7a69ae4f4069132aa6399a7",
+    "motif-permutation": "693743eff4a52b5f056323784c4cc4ea8ad1dc3cab5ed4b6100d182a3552b4e5",
+    "motif-site-permutation": "6d3fa3033bf9cea2ef40e7138c17a34ab04c53a767cb0a7fca709e2500ea475d",
+    "motif-temporal": "82b410a4d91c3ca87eb2da5c70bb4141f3465047dce2b26fd4e715e29f1d9310",
+    "temporal": "dc8c399a8453d9e8db7de8486f261ee1551470a9b30084662b31f0f8496dd89f",
+    "tier0": "a0dbdb12925c01b49c08fb8db20e073e3576ca96331211a25ad46c2d0274ade1"
+  },
+  "subsequent_cache_reports": 1
+}

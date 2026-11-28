@@ -76,6 +76,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)
 - [F14 field precision and grid refinement](docs/E01-F14-field-precision.md)
 - [F19 trace failures and unavailable scores](docs/E01-F19-trace-availability.md)
+- [F23 deterministic transport invariance](docs/E01-F23-transport-invariance.md)
 - [Typed trace provenance verification](docs/E00-provenance-results.md)
 - [Relational attribute verification](docs/E00-attributes-results.md)
 - [Tier-0 metric registry verification](docs/E01-registry-results.md)
