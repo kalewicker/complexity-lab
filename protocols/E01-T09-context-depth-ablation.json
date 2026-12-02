@@ -1,0 +1,22 @@
+{
+  "protocol": "E01-T09-context-depth-ablation-v1",
+  "parent_protocol_sha256": "88ea23afecafd13dca54812a9c6022c94c57a1cda3b4e119b05a59ba8ad9ff7b",
+  "scope": "matched descriptive ablation of context depth under the fixed joint gate",
+  "training_snapshots": [1024],
+  "windows": [{"horizon": 1, "guard": 4, "test": 509}],
+  "context_depths": [0, 1, 2, 4, 8],
+  "matched_targets": {"first_zero_based_index": 1036, "count": 501},
+  "population": {
+    "smoke_per_stratum": 2,
+    "ablation_per_stratum": 48,
+    "seed_namespace": "<protocol>\n<mode>\n<stratum>\n<index>\n",
+    "matching": "reuse one parent-generator sequence for all five cells"
+  },
+  "report": {
+    "cells": "fixed-denominator calls and unavailable outcomes by stratum and depth cap",
+    "contrasts": "paired status transitions from depth two to each other depth cap",
+    "used_depths": "counts of forecast targets by actual supported suffix length including IID fallback at zero",
+    "runtime": "median elapsed subprocess millisecond time over verified scorer rows"
+  },
+  "limits": "descriptive fixed-seed panel; does not select a depth or update the parent calibration"
+}

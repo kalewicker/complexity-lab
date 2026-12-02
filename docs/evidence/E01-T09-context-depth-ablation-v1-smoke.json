@@ -1,0 +1,381 @@
+{
+  "audit_rejected_receipt_from_different_depth": true,
+  "cells": {
+    "iid": {
+      "depth_0": {
+        "median_elapsed_ms": 139.353479,
+        "negative": 0,
+        "positive": 0,
+        "unresolved": 2,
+        "unstarted": 0,
+        "used_depths": [
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_1": {
+        "median_elapsed_ms": 3.6368955,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_2": {
+        "median_elapsed_ms": 3.586563,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_4": {
+        "median_elapsed_ms": 3.608604,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_8": {
+        "median_elapsed_ms": 4.4336245,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          0,
+          0,
+          384,
+          618,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "periodic": {
+      "depth_0": {
+        "median_elapsed_ms": 4.234583,
+        "negative": 0,
+        "positive": 0,
+        "unresolved": 2,
+        "unstarted": 0,
+        "used_depths": [
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_1": {
+        "median_elapsed_ms": 3.729083,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_2": {
+        "median_elapsed_ms": 3.909521,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_4": {
+        "median_elapsed_ms": 3.6987085,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_8": {
+        "median_elapsed_ms": 4.080083,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1002
+        ]
+      }
+    },
+    "second_order": {
+      "depth_0": {
+        "median_elapsed_ms": 4.2803125,
+        "negative": 0,
+        "positive": 0,
+        "unresolved": 2,
+        "unstarted": 0,
+        "used_depths": [
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_1": {
+        "median_elapsed_ms": 4.202146,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_2": {
+        "median_elapsed_ms": 3.9934795,
+        "negative": 0,
+        "positive": 2,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_4": {
+        "median_elapsed_ms": 4.215479,
+        "negative": 0,
+        "positive": 2,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          42,
+          122,
+          838,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_8": {
+        "median_elapsed_ms": 4.530938,
+        "negative": 0,
+        "positive": 2,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          42,
+          122,
+          144,
+          250,
+          301,
+          78,
+          65
+        ]
+      }
+    },
+    "sticky": {
+      "depth_0": {
+        "median_elapsed_ms": 4.339021,
+        "negative": 0,
+        "positive": 0,
+        "unresolved": 2,
+        "unstarted": 0,
+        "used_depths": [
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_1": {
+        "median_elapsed_ms": 3.5773545,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_2": {
+        "median_elapsed_ms": 3.422667,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          1002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_4": {
+        "median_elapsed_ms": 3.7563335,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          7,
+          21,
+          974,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depth_8": {
+        "median_elapsed_ms": 4.362229,
+        "negative": 2,
+        "positive": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "used_depths": [
+          0,
+          0,
+          7,
+          21,
+          57,
+          118,
+          161,
+          215,
+          423
+        ]
+      }
+    }
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "matched_targets_per_cell": 501,
+  "protocol_sha256": "7f39eccea8d04094f1a3f23856c044d4fb64e9b1ca2c89ba0b678d0193d26275",
+  "read_only_audit_matches_report": true,
+  "report_sha256": "cfc673d130b05e8f413d2c74eb679ff69630e0b0bba7ba112e08b94b659752a2",
+  "shared_trace_digest_in_all_cells": true,
+  "verified_receipts": 40,
+  "worlds": 8
+}
