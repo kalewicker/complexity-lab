@@ -1,0 +1,51 @@
+{
+  "decision": {
+    "detected_plants": 200,
+    "false_positive_upper_millionths": {
+      "iid": 21672,
+      "periodic": 21672,
+      "sticky": 21672
+    },
+    "pass": true,
+    "possible_false_positives": {
+      "iid": 0,
+      "periodic": 0,
+      "sticky": 0
+    },
+    "sensitivity_lower_millionths": 978328
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "manifest_sha256": "0ff5c3018e7b407ef7a73c9ebce6ce6adbda417a4786d14c7a8c6faf533fe715",
+  "protocol_sha256": "88ea23afecafd13dca54812a9c6022c94c57a1cda3b4e119b05a59ba8ad9ff7b",
+  "registration_commit": "91e04c237abf4c0f08b48165a4c8bde683fc5081",
+  "report_sha256": "5fe7f1643d28f11d343577086b8e8e33af8fb161df4911524dacc4c1425d4090",
+  "strata": {
+    "iid": {
+      "negative": 200,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "periodic": {
+      "negative": 200,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "second_order": {
+      "negative": 0,
+      "positive": 200,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "sticky": {
+      "negative": 200,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    }
+  },
+  "validated_platform": "Darwin arm64",
+  "validation_csv_sha256": "159585517bb2b1401a735eebfe765834f95e30965b773aff3a81851430121186",
+  "world_count": 800
+}

@@ -27,6 +27,23 @@ python3 scripts/calibrate_context_gain.py smoke --eval build/release/clab-eval -
 python3 scripts/calibrate_context_gain.py audit build/context-gain-calibration-smoke
 ```
 
-All eight smoke worlds completed. Every null was negative, and both plants were positive. The periodic controls had 0.1887 bits of excess entropy and negative forecast gain. The plants gained 0.2053 and 0.2501 bits per target and had 0.3941 and 0.4780 bits of excess. Independent checks decoded and regenerated the smoke labels, reproduced the decisions, rejected a tampered gain, and classified all 800 slots in a separate empty roster as unstarted. The real validation roster has a separate seed namespace and remains unstarted. [Smoke evidence](evidence/E01-T09-context-gain-calibration-v1-smoke.json)
+All eight smoke worlds completed. Every null was negative, and both plants were positive. The periodic controls had 0.1887 bits of excess entropy and negative forecast gain. The plants gained 0.2053 and 0.2501 bits per target and had 0.3941 and 0.4780 bits of excess. Independent checks decoded and regenerated the smoke labels, reproduced the decisions, rejected a tampered gain, and classified all 800 slots in a separate empty roster as unstarted. The validation roster used a separate seed namespace. [Smoke evidence](evidence/E01-T09-context-gain-calibration-v1-smoke.json)
 
 The `validation` command takes the same `--eval` and `--out` arguments and requires a fresh output directory. The archive captures the evaluator, immutable roster, input traces, and receipts. The scope is this fixed gate for the registered synthetic processes, horizon, depth, and observation budget.
+
+## Registered validation results
+
+The panel ran once from registration commit `91e04c237abf4c0f08b48165a4c8bde683fc5081` on the macOS arm64 release evaluator. All 800 worlds completed with no unresolved or unstarted results. Every target had a known assignment. All four gates passed.
+
+| Population | Positive calls | Registered one-sided bound |
+|---|---:|---:|
+| IID | 0 / 200 | False-positive upper bound 2.1672% |
+| Sticky | 0 / 200 | False-positive upper bound 2.1672% |
+| Periodic | 0 / 200 | False-positive upper bound 2.1672% |
+| Second order | 200 / 200 | Sensitivity lower bound 97.8328% |
+
+Every periodic control had 0.1887 bits of excess entropy, above the 0.10-bit criterion, and lost about 0.5007 bits per target against its periodic baseline. The second-order plant gained 0.1222–0.2659 bits per target across worlds and had at least 0.2479 bits of excess entropy. [Per-world validation ledger](evidence/E01-T09-context-gain-calibration-v1-validation.csv)
+
+The read-only audit reproduced the runner report byte for byte. A separate implementation checked the seed roster and decoded labels, rebuilt the predictor and training clusters, reconciled forecast losses and entropy on matched known targets, and reproduced the joint calls and all four outward-rounded exact bounds. The raw archive is at `build/context-gain-calibration-validation-v1`. [Machine-readable summary and digests](evidence/E01-T09-context-gain-calibration-v1-summary.json)
+
+This validates the joint gate for the four declared binary populations at one budget, one horizon, and one context depth. Other effect sizes, horizons, and observation budgets remain open. [G1 status](G1-status.md)

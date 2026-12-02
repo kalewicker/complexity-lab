@@ -12,4 +12,4 @@ Alternating labels yielded 1 bit of entropy for both the context predictor and t
 
 An independent check reconstructed the baseline reference labels on the known-target subset when a label was unseen in training. Additional checks covered relabeling, a threshold that merges all states, a singleton alphabet, all-unknown assignments, and insufficient input. The original state report reproduced its published digest. [Fixture evidence](evidence/E01-T09-context-baseline-adjustment-v1.json)
 
-A registered calibration tests the joint predictive-gain and excess-entropy gate, including the periodic case where excess entropy is positive despite inferior forecasts. [Calibration design](E01-T09-context-gain-calibration.md)
+The registered joint gate passed all four population criteria. It screened out all 200 periodic control worlds, each of which had positive excess entropy and inferior forecasts. [Calibration results](E01-T09-context-gain-calibration.md)
