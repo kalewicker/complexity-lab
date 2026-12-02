@@ -21,3 +21,22 @@ python3 scripts/ablate_context_gain.py audit build/context-budget-horizon-smoke
 All 48 smoke scorer invocations completed. Both plants were positive with 256 and 1,024 training labels at horizon one, negative at those budgets at horizon four, and unresolved at 64 labels at either horizon. Independent checks decoded the nested traces, confirmed identical target indices, and verified that the audit rejected a receipt substituted from another budget. An empty ablation archive counted all 1,152 cells as unstarted. [Smoke evidence](evidence/E01-T09-context-budget-horizon-v1-smoke.json)
 
 The `ablation` command takes the same `--eval` and `--out` arguments and requires a fresh directory. The reserved 192 worlds have a separate seed namespace.
+
+## Registered ablation results
+
+The panel ran once from registration commit `ce58bdb873afe4881ec49c2abdb5abe9a156ae3c` using the macOS arm64 release evaluator. All 1,152 scorer invocations completed. Each result below has 48 worlds per population. [Per-cell ledger](evidence/E01-T09-context-budget-horizon-v1-cells.csv)
+
+| Training labels | Horizon | IID, sticky, and periodic controls | Second-order plant |
+|---:|---:|---|---|
+| 64 | 1 | 48 unresolved in each stratum | 48 unresolved |
+| 64 | 4 | 48 unresolved in each stratum | 48 unresolved |
+| 256 | 1 | 48 negative in each stratum | 46 positive, 2 negative |
+| 256 | 4 | 48 negative in each stratum | 3 positive, 45 negative |
+| 1,024 | 1 | 48 negative in each stratum | 48 positive |
+| 1,024 | 4 | 48 negative in each stratum | 5 positive, 43 negative |
+
+All 384 cells at the 64-label budget exceeded the unknown-target limit. With 64 training labels, either horizon supplies fewer than 64 one-symbol context pairs. At most one of the two one-symbol suffixes can meet the 32-occurrence support minimum. A longer supported suffix must end in a supported one-symbol suffix. This restricts coverage before the gain test.
+
+At 1,024 training labels, changing only the horizon converted 43 of 48 plants from positive to negative. Forty fell below the gain cutoff. At 256 labels, 43 of the 46 one-step positives became negative at four steps. These are paired descriptive counts. Median subprocess times across the 24 stratum and window cells ranged from about 3.0 to 3.9 ms, including trace reads and process overhead.
+
+The read-only audit reproduced the runner report byte for byte. A separate implementation regenerated the sequences, verified the common targets and training suffixes, and reconstructed the losses, entropy, calls, and paired transitions. In four IID cells the program selected a longer lag from mathematically tied fits because of floating-point rounding. IID and persistence alone already kept the gain below the cutoff in all four cells, so the tie could not change a call. The raw archive is at `build/context-budget-horizon-ablation-v1`. [Summary and digests](evidence/E01-T09-context-budget-horizon-v1-summary.json)
