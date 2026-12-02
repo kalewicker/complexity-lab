@@ -23,7 +23,6 @@ NULLS = POPULATION["null_strata"]
 PLANT = POPULATION["plant_stratum"]
 STRATA = [*NULLS, PLANT]
 THRESHOLD = PROTOCOL["state_js_millibits"]
-ARGUMENTS = [WINDOW[key] for key in ("train", "guard", "test", "site", "alphabet", "depth", "horizon")]
 
 
 def roster(mode):
@@ -159,6 +158,17 @@ def audit(output):
     return result
 
 
+def score_receipt(executable, trace, window):
+    args = [window[key] for key in ("train", "guard", "test", "site", "alphabet", "depth", "horizon")]
+    command = [executable, "--categorical-context-adjustment", *map(str, (*args, THRESHOLD)), trace]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True,
+                                timeout=PROTOCOL["execution"]["timeout_seconds_per_score"])
+        return {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"exit": None, "error": str(error)}
+
+
 def run_panel(mode, evaluator, output):
     evaluator = evaluator.resolve(strict=True)
     manifest = manifest_for(mode, evaluator)
@@ -174,13 +184,7 @@ def run_panel(mode, evaluator, output):
         trace = directory / "trace.cltr"
         data = world_trace(slot)
         trace.write_bytes(data)
-        command = [executable, "--categorical-context-adjustment", *map(str, (*ARGUMENTS, THRESHOLD)), trace]
-        try:
-            result = subprocess.run(command, capture_output=True, text=True,
-                                    timeout=PROTOCOL["execution"]["timeout_seconds_per_score"])
-            receipt = {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
-        except (OSError, subprocess.TimeoutExpired) as error:
-            receipt = {"exit": None, "error": str(error)}
+        receipt = score_receipt(executable, trace, WINDOW)
         write_json(directory / "receipt.json", receipt | {"trace_sha256": sha256(data).hexdigest()})
     report = audit(output)
     write_json(output / "report.json", report)

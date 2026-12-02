@@ -1,0 +1,23 @@
+{
+  "protocol": "E01-F21-context-cardinality-v1",
+  "parent_protocol_sha256": "88ea23afecafd13dca54812a9c6022c94c57a1cda3b4e119b05a59ba8ad9ff7b",
+  "scope": "development fixture for high-cardinality held-out context overfitting and sensitivity",
+  "strata": ["iid", "second_order"],
+  "alphabet_sizes": [2, 8, 16, 32],
+  "reference_alphabet": 2,
+  "training_snapshots": 4096,
+  "matched_targets": {"first_zero_based_index": 4105, "count": 504},
+  "population": {
+    "smoke_per_stratum": 2,
+    "development_per_stratum": 20,
+    "seed_namespace": "<protocol>\n<mode>\n<stratum>\n<index>\n<purpose>",
+    "seed_purposes": ["binary", "alias"],
+    "generator": "draw the underlying parent binary tape and an independent uniform alias tape on 0..15; at alphabet A encode each pair as bit + 2*(alias mod (A/2))"
+  },
+  "report": {
+    "calls": "retain every cell with fixed parent gain, excess-entropy and coverage requirements",
+    "coverage": "pool counts of targets scored at each actual context depth, including IID fallback",
+    "contrasts": "paired transitions from the binary reference and per-world held-out gain changes"
+  },
+  "limits": "disclosed development seeds and descriptive counts; no calibration bounds or blind-profile claim"
+}

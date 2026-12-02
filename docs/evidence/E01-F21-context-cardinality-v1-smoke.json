@@ -1,0 +1,189 @@
+{
+  "by_alphabet": {
+    "iid": {
+      "16": {
+        "median_elapsed_ms": 6.0641255,
+        "median_gain_bits_per_symbol": -0.016260180733053537,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          1008,
+          0
+        ]
+      },
+      "2": {
+        "median_elapsed_ms": 135.1630835,
+        "median_gain_bits_per_symbol": -0.0021233033296440672,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          1008
+        ]
+      },
+      "32": {
+        "median_elapsed_ms": 6.5839995,
+        "median_gain_bits_per_symbol": -0.1574004000331291,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          1008,
+          0
+        ]
+      },
+      "8": {
+        "median_elapsed_ms": 5.885209,
+        "median_gain_bits_per_symbol": -0.09240896230220919,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          1008
+        ]
+      }
+    },
+    "second_order": {
+      "16": {
+        "median_elapsed_ms": 5.980084,
+        "median_gain_bits_per_symbol": -0.06626701032836926,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          1008,
+          0
+        ]
+      },
+      "2": {
+        "median_elapsed_ms": 5.8016665,
+        "median_gain_bits_per_symbol": 0.22170872875144398,
+        "status": {
+          "negative": 0,
+          "positive": 2,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          1008
+        ]
+      },
+      "32": {
+        "median_elapsed_ms": 6.635875,
+        "median_gain_bits_per_symbol": -0.1727566490191359,
+        "status": {
+          "negative": 2,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          1008,
+          0
+        ]
+      },
+      "8": {
+        "median_elapsed_ms": 6.2573125,
+        "median_gain_bits_per_symbol": 0.18358681619467068,
+        "status": {
+          "negative": 0,
+          "positive": 2,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          7,
+          1001
+        ]
+      }
+    }
+  },
+  "contrasts_from_reference": {
+    "iid": {
+      "16": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 2
+        },
+        "verified_pairs": 2
+      },
+      "32": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 2
+        },
+        "verified_pairs": 2
+      },
+      "8": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 2
+        },
+        "verified_pairs": 2
+      }
+    },
+    "second_order": {
+      "16": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->negative": 2
+        },
+        "verified_pairs": 2
+      },
+      "32": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->negative": 2
+        },
+        "verified_pairs": 2
+      },
+      "8": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->positive": 2
+        },
+        "verified_pairs": 2
+      }
+    }
+  },
+  "cross_alphabet_receipt_rejected": true,
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "independently_reconstructed_scores": 16,
+  "matched_targets": {
+    "count": 504,
+    "first_zero_based_index": 4105
+  },
+  "missing_cell_kept_as_unstarted": true,
+  "protocol_sha256": "e82c2fd68f6617db8ff6e78e9e01760297655c656174eae932b49e068c9bfc7b",
+  "read_only_audit_matches_report": true,
+  "report_sha256": "178242e2ed2d986092acf488332da1a8c3c17e4068a02b7b5542d91360f7b594",
+  "scores": 16,
+  "worlds": 4
+}

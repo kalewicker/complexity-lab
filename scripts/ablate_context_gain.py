@@ -7,11 +7,10 @@ import json
 from pathlib import Path
 import shutil
 from statistics import median
-import subprocess
 from time import perf_counter_ns
 
 from calibrate_context_gain import PROTOCOL as PARENT, PROTOCOL_BYTES as PARENT_BYTES
-from calibrate_context_gain import STRATA, THRESHOLD, WINDOW, binary_labels, call, encode_world
+from calibrate_context_gain import STRATA, THRESHOLD, WINDOW, binary_labels, call, encode_world, score_receipt
 from calibrate_context_states import checked_state_row
 from calibrate_motifs import write_json
 
@@ -169,15 +168,8 @@ def run_panel(mode, evaluator, output, protocol_bytes=PROTOCOL_BYTES):
         for name, window in manifest["cells"].items():
             budget = window["train"]
             trace = root / f"train-{budget}.cltr"
-            args = [window[key] for key in ("train", "guard", "test", "site", "alphabet", "depth", "horizon")]
-            command = [executable, "--categorical-context-adjustment", *map(str, (*args, THRESHOLD)), trace]
             start = perf_counter_ns()
-            try:
-                result = subprocess.run(command, capture_output=True, text=True,
-                                        timeout=PARENT["execution"]["timeout_seconds_per_score"])
-                receipt = {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
-            except (OSError, subprocess.TimeoutExpired) as error:
-                receipt = {"exit": None, "error": str(error)}
+            receipt = score_receipt(executable, trace, window)
             receipt.update(elapsed_ns=perf_counter_ns() - start, trace_sha256=sha256(traces[budget]).hexdigest())
             write_json(root / f"{name}.json", receipt)
     report = audit(output, protocol_bytes)
