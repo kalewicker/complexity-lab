@@ -85,6 +85,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [Baseline-adjusted predictive-state entropy](docs/E01-T09-context-baseline-adjustment.md)
 - [Joint predictive-gain and excess-entropy calibration](docs/E01-T09-context-gain-calibration.md)
 - [Context training-budget and horizon ablation](docs/E01-T09-context-budget-horizon.md)
+- [Context suffix-depth ablation](docs/E01-T09-context-depth-ablation.md)
 - [Typed trace provenance verification](docs/E00-provenance-results.md)
 - [Relational attribute verification](docs/E00-attributes-results.md)
 - [Tier-0 metric registry verification](docs/E01-registry-results.md)
