@@ -1,0 +1,11 @@
+{
+  "known_targets": 2,
+  "report_sha256": "fc35591de89fd3d4810a5a2a9058132bf90376a3f8894b7c4daf8a28bac37bd8",
+  "trace_sha256": "bb8a19509618f78fe2ac1b6c202c8feb150bea5af4efec35af29e955ad80105c",
+  "trained_states_by_threshold": {
+    "0": 3,
+    "1": 2,
+    "1000": 1
+  },
+  "unknown_targets": 1
+}

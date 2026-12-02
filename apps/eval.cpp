@@ -47,6 +47,7 @@ int usage() {
               << "       clab-eval --categorical-iid TRACE.cltr\n"
               << "       clab-eval --categorical-context TRAIN GUARD TEST SITE ALPHABET DEPTH TRACE.cltr\n"
               << "       clab-eval --categorical-context-horizon TRAIN GUARD TEST SITE ALPHABET DEPTH HORIZON TRACE.cltr\n"
+              << "       clab-eval --categorical-context-states TRAIN GUARD TEST SITE ALPHABET DEPTH HORIZON JS_MILLIBITS TRACE.cltr\n"
               << "       clab-eval --categorical-compare TRACE.cltr\n"
               << "       clab-eval --categorical-motif TRACE.cltr\n"
               << "       clab-eval --categorical-motif-dictionary TRACE.cltr\n"
@@ -516,14 +517,20 @@ void report_temporal(clab::TraceReader& trace, std::ostream& out, clab::Temporal
 }
 
 void report_context(clab::TraceReader& trace, std::ostream& out, clab::TemporalCategoricalContextSplit split,
-                    std::size_t alphabet_size, std::size_t maximum_depth, std::optional<std::size_t> horizon) {
+                    std::size_t alphabet_size, std::size_t maximum_depth, std::optional<std::size_t> horizon,
+                    std::optional<std::size_t> state_threshold) {
     const auto result = clab::score_categorical_context_temporal(trace, split, alphabet_size, maximum_depth,
-                                                                 horizon.value_or(1));
+                                                                 horizon.value_or(1), state_threshold);
     const clab::TemporalCategoricalSplit window{split.train_snapshots, split.guard_snapshots, split.test_snapshots, 1};
     std::string columns = horizon ? "horizon," : "";
     columns += "site,alphabet_size,maximum_depth,scored_symbols,fitted_period,iid_bits,"
                "persistence_bits,periodic_bits,context_bits,gain_bits_per_symbol,context_depth_counts";
-    const auto id = horizon ? clab::temporal_categorical_context_horizon_id : clab::temporal_categorical_context_id;
+    if (state_threshold) {
+        columns += ",state_js_millibits,supported_contexts,trained_states,known_targets,unknown_targets,"
+                   "unknown_fraction,known_state_entropy_bits,state_target_counts";
+    }
+    const auto id = state_threshold ? clab::temporal_categorical_context_states_id
+                  : horizon ? clab::temporal_categorical_context_horizon_id : clab::temporal_categorical_context_id;
     write_temporal_prefix(out, trace.metadata(), window, result, id, columns);
     if (horizon) {
         out << ',' << *horizon;
@@ -541,6 +548,29 @@ void report_context(clab::TraceReader& trace, std::ostream& out, clab::TemporalC
         }
     } else {
         out << ",,,,,,,,";
+    }
+    if (state_threshold) {
+        out << ',' << *state_threshold;
+        if (result.costs && result.costs->states) {
+            const auto& costs = *result.costs;
+            const auto& states = *costs.states;
+            out << ',' << states.supported_contexts << ',' << states.target_counts.size()
+                << ',' << costs.scored_symbols - states.unknown_targets << ',' << states.unknown_targets
+                << ',' << static_cast<double>(states.unknown_targets) / static_cast<double>(costs.scored_symbols)
+                << ',';
+            if (states.known_entropy_bits) {
+                out << *states.known_entropy_bits;
+            }
+            out << ',';
+            for (std::size_t i = 0; i < states.target_counts.size(); ++i) {
+                if (i) {
+                    out << ' ';
+                }
+                out << states.target_counts[i];
+            }
+        } else {
+            out << ",,,,,,,";
+        }
     }
     out << ',' << status_name(result.status) << ',' << result.reason << '\n';
     checked_flush(out);
@@ -687,9 +717,10 @@ int main(int argc, char** argv) {
     try {
         auto& out = std::cout;
         const auto mode = argc > 1 ? std::string_view(argv[1]) : std::string_view{};
-        const bool context_horizon = mode == "--categorical-context-horizon";
+        const bool context_states = mode == "--categorical-context-states";
+        const bool context_horizon = context_states || mode == "--categorical-context-horizon";
         if (mode == "--categorical-context" || context_horizon) {
-            if (argc != (context_horizon ? 10 : 9)) {
+            if (argc != (context_states ? 11 : context_horizon ? 10 : 9)) {
                 return usage();
             }
             const auto train = parse_unsigned(argv[2]), guard = parse_unsigned(argv[3]);
@@ -709,8 +740,16 @@ int main(int argc, char** argv) {
                     return 2;
                 }
             }
+            std::optional<std::size_t> state_threshold;
+            if (context_states) {
+                state_threshold = parse_unsigned(argv[9]);
+                if (!state_threshold || *state_threshold > clab::categorical_context_max_js_millibits) {
+                    std::cerr << "clab-eval: context JS threshold must be an integer from 0 to 1000 millibits\n";
+                    return 2;
+                }
+            }
             clab::TraceReader trace(argv[argc - 1]);
-            report_context(trace, out, {*train, *guard, *test, *site}, *alphabet, *depth, horizon);
+            report_context(trace, out, {*train, *guard, *test, *site}, *alphabet, *depth, horizon, state_threshold);
             return 0;
         }
         if (mode == "--categorical-motif" || mode == "--categorical-motif-dictionary") {

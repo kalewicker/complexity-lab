@@ -1,0 +1,17 @@
+{
+  "protocol": "E01-T09-context-states-v1",
+  "scope": "training-only grouping of horizon-specific categorical forecast distributions",
+  "ordering": "first training target, then suffix length",
+  "clustering": "first existing fixed representative within the declared Jensen–Shannon divergence in bits, otherwise create a representative",
+  "threshold_units": "integer thousandths of one bit, from zero through 1000",
+  "support": "32 training occurrences per nonempty suffix",
+  "assignment": "existing longest supported suffix; IID fallback is unknown",
+  "summary": "held-out entropy conditional on known assignments; blank when none are known; report unknown mass separately",
+  "checks": [
+    "exact and near-exact distribution merges in alternating training contexts",
+    "held-out unknown and shorter-suffix fallback",
+    "category relabeling and four-step causal gaps",
+    "unavailable predictions, invalid threshold and preservation of legacy reports"
+  ],
+  "limits": "unadjusted occupancy diagnostic; no calibrated complexity claim"
+}

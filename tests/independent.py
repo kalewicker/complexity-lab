@@ -1592,6 +1592,90 @@ def check_context_horizon(args, directory):
     }
 
 
+def check_context_states(args, directory):
+    trace = directory / "context-states.cltr"
+    mode = "--categorical-context-states"
+    training = [0, 1] * 128
+    test = [0, 1] * 4 + [2, 0, 1]
+    labels = training + [99] + test
+    arguments = (len(training), 1, len(test), 0, 3, 2, 1)
+
+    def score(threshold, config=arguments):
+        output = run(args.eval, mode, *config, threshold, trace)
+        row, = csv.DictReader(io.StringIO(output))
+        assert None not in row and None not in row.values(), row
+        return row, output
+
+    data = write_temporal_steps(trace, [(label,) for label in labels])
+    exact, _ = score(0)
+    merged, output = score(1)
+    assert merged["code_id"] == "categorical.context_states.v1" and merged["status"] == "valid"
+    assert (exact["supported_contexts"], exact["trained_states"], exact["state_target_counts"]) == (
+        "4", "3", "1 1 0",
+    )
+    assert (merged["supported_contexts"], merged["trained_states"], merged["state_target_counts"]) == (
+        "4", "2", "1 1",
+    )
+    assert (merged["known_targets"], merged["unknown_targets"], merged["known_state_entropy_bits"]) == ("2", "1", "1")
+    assert isclose(float(merged["unknown_fraction"]), 1 / 3, rel_tol=0, abs_tol=1e-15)
+    assert merged["context_depth_counts"] == "1 1 1 0 0 0 0 0 0"
+    # Representatives for contexts 0 and 1 have smoothed masses
+    # (1,257,1)/259 and (255,1,1)/257. Bracket their divergence in bits.
+    p, q = (1/259, 257/259, 1/259), (255/257, 1/257, 1/257)
+    divergence = sum(x * log2(2*x/(x+y)) + y * log2(2*y/(x+y)) for x, y in zip(p, q)) / 2
+    boundary = int(divergence * 1000)
+    assert score(boundary)[0]["trained_states"] == "2"
+    assert score(boundary + 1)[0]["trained_states"] == "1"
+    one_state, _ = score(1000)
+    assert (one_state["trained_states"], one_state["state_target_counts"], one_state["known_state_entropy_bits"]) == (
+        "1", "2", "0",
+    )
+
+    plain, = csv.DictReader(io.StringIO(run(args.eval, "--categorical-context-horizon", *arguments, trace)))
+    state_fields = {"state_js_millibits", "supported_contexts", "trained_states", "known_targets",
+                    "unknown_targets", "unknown_fraction", "known_state_entropy_bits", "state_target_counts"}
+    assert {k: v for k, v in merged.items() if k not in state_fields | {"code_id"}} == {
+        k: v for k, v in plain.items() if k != "code_id"
+    }
+    depth_zero, _ = score(1, (*arguments[:-2], 0, 1))
+    assert (depth_zero["known_targets"], depth_zero["unknown_targets"], depth_zero["unknown_fraction"]) == (
+        "0", "3", "1",
+    )
+    assert depth_zero["trained_states"] == "0" and depth_zero["known_state_entropy_bits"] == ""
+    write_temporal_steps(trace, [(label,) for label in [*training[:64], 99, *test]])
+    sparse, _ = score(1, (64, *arguments[1:]))
+    assert (sparse["supported_contexts"], sparse["known_targets"], sparse["unknown_targets"]) == ("1", "1", "2")
+    renamed = [(label + 2) % 3 if label < 3 else label for label in labels]
+    write_temporal_steps(trace, [(label,) for label in renamed])
+    assert score(1)[1] == output
+    write_temporal_steps(trace, [(label,) for label in [*labels[:-1], 2]])
+    flipped, _ = score(1)
+    assert all(flipped[key] == merged[key] for key in state_fields) and flipped["context_bits"] != merged["context_bits"]
+
+    config4 = (40, 1, 13, 0, 3, 1, 4)
+    series = [0] * 40 + [99] + [0] * 11 + [1, 0]
+    write_temporal_steps(trace, [(label,) for label in series])
+    four, four_output = score(1, config4)
+    assert (four["known_targets"], four["unknown_targets"], four["state_target_counts"]) == ("2", "0", "2")
+    series[50:52] = [1, 2]
+    write_temporal_steps(trace, [(label,) for label in series])
+    assert score(1, config4)[1] == four_output
+
+    write_temporal_steps(trace, [(label,) for label in labels[:-3]])
+    short, _ = score(1)
+    assert short["status"] == "insufficient_data" and short["state_js_millibits"] == "1"
+    assert not any(short[key] for key in state_fields - {"state_js_millibits"})
+    trace.write_bytes(data)
+    assert not run(args.eval, mode, *arguments, 1001, trace, code=2)
+    return {
+        "trace_sha256": hashlib.sha256(data).hexdigest(),
+        "report_sha256": hashlib.sha256(output.encode()).hexdigest(),
+        "trained_states_by_threshold": {"0": 3, "1": 2, "1000": 1},
+        "known_targets": 2,
+        "unknown_targets": 1,
+    }
+
+
 def check_categorical_temporal(args, directory):
     trace = directory / "categorical-temporal.cltr"
     frames = [[9, 3, 0], [9, 9, 0], [700, 701, 0], [9, 3, 0], [100, 9, 0], [800, 801, 0]]
@@ -2986,6 +3070,7 @@ def check(args, directory):
         "categorical_temporal": check_categorical_temporal(args, directory),
         "context_trace": check_context_trace(args, directory),
         "context_horizon": check_context_horizon(args, directory),
+        "context_states": check_context_states(args, directory),
         "categorical_motif": check_categorical_motif(args, directory),
         "categorical_motif_dictionary": check_categorical_motif_dictionary(args, directory),
         "categorical_motif_heldout": check_categorical_motif_heldout(args, directory),

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <tuple>
 
 namespace clab {
 namespace {
@@ -13,17 +14,82 @@ using Context = std::vector<TypeId>;
 struct Frequencies {
     std::array<std::size_t, categorical_context_max_alphabet> symbols{};
     std::size_t total{};
+    std::size_t first_target{};
+    std::optional<std::size_t> state;
 
     void add(TypeId label) {
         ++symbols[label];
         ++total;
     }
 
+    double probability(TypeId label, std::size_t alphabet) const {
+        return (static_cast<double>(symbols[label]) + 0.5) /
+               (static_cast<double>(total) + 0.5 * static_cast<double>(alphabet));
+    }
+
     double bits(TypeId label, std::size_t alphabet) const {
-        return -std::log2((static_cast<double>(symbols[label]) + 0.5) /
-                          (static_cast<double>(total) + 0.5 * static_cast<double>(alphabet)));
+        return -std::log2(probability(label, alphabet));
     }
 };
+
+double js_bits(const Frequencies& a, const Frequencies& b, std::span<const TypeId> labels) {
+    double distance = 0;
+    for (const auto label : labels) {
+        const auto p = a.probability(label, labels.size());
+        const auto q = b.probability(label, labels.size());
+        const auto midpoint = (p + q) / 2;
+        distance += (p * std::log2(p / midpoint) + q * std::log2(q / midpoint)) / 2;
+    }
+    return std::max(0.0, distance);
+}
+
+CategoricalContextStates cluster_contexts(std::map<Context, Frequencies>& contexts,
+                                          std::span<const TypeId> training, std::size_t alphabet,
+                                          std::size_t threshold_millibits) {
+    std::vector<TypeId> labels;
+    std::array<bool, categorical_context_max_alphabet> seen{};
+    // Sum JS terms in first-appearance order to keep observed label renaming
+    // from changing floating-point summation order near the threshold.
+    for (const auto label : training) {
+        if (!seen[label]) {
+            labels.push_back(label);
+            seen[label] = true;
+        }
+    }
+    for (TypeId label = 0; label < alphabet; ++label) {
+        if (!seen[label]) {
+            labels.push_back(label);
+        }
+    }
+    std::vector<std::pair<std::size_t, Frequencies*>> eligible;
+    for (auto& [context, counts] : contexts) {
+        if (counts.total >= minimum_context_support) {
+            eligible.emplace_back(context.size(), &counts);
+        }
+    }
+    std::ranges::sort(eligible, {}, [](const auto& item) {
+        return std::tuple{item.second->first_target, item.first};
+    });
+
+    const auto radius = static_cast<double>(threshold_millibits) / 1000.0;
+    std::vector<const Frequencies*> representatives;
+    for (const auto& [depth, counts] : eligible) {
+        const auto matches = std::ranges::find_if(representatives, [&](const auto* representative) {
+            if (threshold_millibits == 0) {
+                return std::ranges::all_of(labels, [&](const auto label) {
+                    return (2 * counts->symbols[label] + 1) * (2 * representative->total + alphabet) ==
+                           (2 * representative->symbols[label] + 1) * (2 * counts->total + alphabet);
+                });
+            }
+            return js_bits(*counts, *representative, labels) <= radius;
+        });
+        counts->state = static_cast<std::size_t>(matches - representatives.begin());
+        if (matches == representatives.end()) {
+            representatives.push_back(counts);
+        }
+    }
+    return {eligible.size(), std::vector<std::size_t>(representatives.size()), 0, std::nullopt};
+}
 
 struct LagPredictor {
     std::size_t lag;
@@ -77,12 +143,23 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
                                                    std::span<const TypeId> test,
                                                    std::size_t alphabet_size, std::size_t maximum_depth,
                                                    std::size_t horizon) {
+    return score_categorical_context(training, test, alphabet_size, maximum_depth, horizon, std::nullopt);
+}
+
+CategoricalContextResult score_categorical_context(std::span<const TypeId> training,
+                                                   std::span<const TypeId> test,
+                                                   std::size_t alphabet_size, std::size_t maximum_depth,
+                                                   std::size_t horizon,
+                                                   std::optional<std::size_t> state_js_millibits) {
     if (!alphabet_size || alphabet_size > categorical_context_max_alphabet ||
         maximum_depth > categorical_context_max_depth) {
         throw Error(ErrorCode::invalid, "invalid categorical context alphabet size or depth");
     }
     if (!supported_categorical_context_horizon(horizon)) {
         throw Error(ErrorCode::invalid, "categorical context horizon must be 1 or 4");
+    }
+    if (state_js_millibits.value_or(0) > categorical_context_max_js_millibits) {
+        throw Error(ErrorCode::invalid, "categorical context JS threshold must be at most 1000 millibits");
     }
     const auto gap = horizon - 1;
     const auto first_target = max_period + gap;
@@ -104,7 +181,11 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
         const auto available = i - std::min(i, gap);
         for (std::size_t depth = 1; depth <= std::min(maximum_depth, available); ++depth) {
             const auto history = training.subspan(available - depth, depth);
-            contexts[Context(history.begin(), history.end())].add(training[i]);
+            auto [entry, first] = contexts.try_emplace(Context(history.begin(), history.end()));
+            if (first) {
+                entry->second.first_target = i;
+            }
+            entry->second.add(training[i]);
         }
     }
     const auto persistence = fit_lag(training, horizon, alphabet_size, first_target);
@@ -116,6 +197,9 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
         }
     }
     CategoricalContextCosts costs{};
+    if (state_js_millibits) {
+        costs.states = cluster_contexts(contexts, training, alphabet_size, *state_js_millibits);
+    }
     costs.scored_symbols = test.size() - first_target;
     costs.fitted_period = periodic.lag;
     costs.persistence_bits = lag_loss(persistence, test, first_target);
@@ -137,6 +221,24 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
         }
         costs.context_bits += chosen->bits(label, alphabet_size);
         ++costs.context_depth_counts[depth];
+        if (costs.states) {
+            if (chosen->state) {
+                ++costs.states->target_counts[*chosen->state];
+            } else {
+                ++costs.states->unknown_targets;
+            }
+        }
+    }
+    if (costs.states && costs.states->unknown_targets < costs.scored_symbols) {
+        const auto known = static_cast<double>(costs.scored_symbols - costs.states->unknown_targets);
+        double entropy = 0;
+        for (const auto count : costs.states->target_counts) {
+            if (count) {
+                const auto proportion = static_cast<double>(count) / known;
+                entropy -= proportion * std::log2(proportion);
+            }
+        }
+        costs.states->known_entropy_bits = entropy;
     }
     return {MetricStatus::valid, "", costs};
 }
