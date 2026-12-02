@@ -1,0 +1,166 @@
+{
+  "by_alphabet": {
+    "iid": {
+      "16": {
+        "planned": 2,
+        "unresolved": 0,
+        "verified": 2,
+        "views": {
+          "alias_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.010521538006882127,
+            "median_gain_change_from_raw": 0.00573864272617141,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          },
+          "raw": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.016260180733053537,
+            "median_gain_change_from_raw": 0.0,
+            "used_depths": [
+              0,
+              1008,
+              0
+            ]
+          },
+          "signal_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.00803064314022204,
+            "median_gain_change_from_raw": 0.0082295375928315,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          }
+        }
+      },
+      "32": {
+        "planned": 2,
+        "unresolved": 0,
+        "verified": 2,
+        "views": {
+          "alias_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.029927064015715314,
+            "median_gain_change_from_raw": 0.12747333601741379,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          },
+          "raw": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.1574004000331291,
+            "median_gain_change_from_raw": 0.0,
+            "used_depths": [
+              0,
+              1008,
+              0
+            ]
+          },
+          "signal_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.023376823117709528,
+            "median_gain_change_from_raw": 0.13402357691541958,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          }
+        }
+      }
+    },
+    "second_order": {
+      "16": {
+        "planned": 2,
+        "unresolved": 0,
+        "verified": 2,
+        "views": {
+          "alias_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.016739686413617824,
+            "median_gain_change_from_raw": 0.04952732391475144,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          },
+          "raw": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.06626701032836926,
+            "median_gain_change_from_raw": 0.0,
+            "used_depths": [
+              0,
+              1008,
+              0
+            ]
+          },
+          "signal_bit": {
+            "gain_at_least_parent_cutoff": 2,
+            "median_gain_bits_per_target": 0.25307665177305083,
+            "median_gain_change_from_raw": 0.3193436621014201,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          }
+        }
+      },
+      "32": {
+        "planned": 2,
+        "unresolved": 0,
+        "verified": 2,
+        "views": {
+          "alias_bit": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.025271624724766413,
+            "median_gain_change_from_raw": 0.1474850242943695,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          },
+          "raw": {
+            "gain_at_least_parent_cutoff": 0,
+            "median_gain_bits_per_target": -0.1727566490191359,
+            "median_gain_change_from_raw": 0.0,
+            "used_depths": [
+              0,
+              1008,
+              0
+            ]
+          },
+          "signal_bit": {
+            "gain_at_least_parent_cutoff": 2,
+            "median_gain_bits_per_target": 0.2521272560062119,
+            "median_gain_change_from_raw": 0.4248839050253478,
+            "used_depths": [
+              0,
+              0,
+              1008
+            ]
+          }
+        }
+      }
+    }
+  },
+  "independently_checked_views": 24,
+  "matched_targets": {
+    "count": 504,
+    "first_zero_based_index": 4105
+  },
+  "protocol_sha256": "74e4be3ec73cd73849d81a703219a6361ec2c0eaefc8867e82bf604c9fda6699",
+  "read_only_replay_matches_report": true,
+  "report_sha256": "1d15454dcdc63da7456860f191a8b71b9a9ef96126a476f3d2c0cb94cd32aba8",
+  "source_sha256": "178242e2ed2d986092acf488332da1a8c3c17e4068a02b7b5542d91360f7b594",
+  "verified_pairs": 8
+}

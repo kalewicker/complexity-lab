@@ -1,0 +1,21 @@
+{
+  "protocol": "E01-F21-history-pooling-v1",
+  "parent_protocol_sha256": "e82c2fd68f6617db8ff6e78e9e01760297655c656174eae932b49e068c9bfc7b",
+  "development_ledger_sha256": "c8aefab14a7e04916ed2ea86d2707b1b4eb9fcdea3b1b4a8966ab30dc828ee78",
+  "smoke_report_sha256": "178242e2ed2d986092acf488332da1a8c3c17e4068a02b7b5542d91360f7b594",
+  "alphabet_sizes": [16, 32],
+  "views": {
+    "raw": "use the original label as a history key",
+    "signal_bit": "use label modulo 2 as a history key",
+    "alias_bit": "use floor(label / 2) modulo 2 as a history key"
+  },
+  "matching": "reuse every parent world and the 504 original fine-label test targets per alphabet; change only the grouping of histories",
+  "forecast": {
+    "minimum_context_count": 32,
+    "pseudocount_per_target_label": [1, 2],
+    "support": "use the longest supported suffix, then fall back to the unchanged fine-label IID fit",
+    "reference": "reuse the parent's best simple fine-label loss; pooled gain equals the archived raw gain plus the reduction in context loss per target",
+    "comparison": "report paired changes and counts meeting the parent's 0.05-bit predictive-gain threshold; report actual depth use for every view"
+  },
+  "limits": "read-only diagnosis of disclosed development worlds with a prespecified generator-derived map; forecast component only"
+}
