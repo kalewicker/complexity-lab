@@ -104,6 +104,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [Second-entry shared-site calibration design and results](docs/E01-categorical-motif-dictionary-site-calibration.md)
 - [Anchored permutation test for the second entry](docs/E01-categorical-motif-dictionary-anchored-permutation.md)
 - [Anchored second-entry calibration design and results](docs/E01-categorical-motif-dictionary-anchored-calibration.md)
+- [Anchored dictionary-size ablation](docs/E01-categorical-motif-dictionary-ablation.md)
 - [Matched repetition and motif growth design and results](docs/E01-categorical-repetition-growth.md)
 - [Conditional support for a second motif](docs/E01-categorical-repetition-conditional-support.md)
 - [Frozen categorical motif transfer](docs/E01-categorical-motif-heldout.md)

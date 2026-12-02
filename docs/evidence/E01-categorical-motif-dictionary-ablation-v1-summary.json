@@ -1,0 +1,166 @@
+{
+  "cells": {
+    "exchangeable_null": {
+      "reference": {
+        "charged_gain_min_median_max_bits": [
+          0,
+          83.0,
+          153
+        ],
+        "median_elapsed_ms": 57.9025625,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 22,
+          "positive_gain": 26,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      }
+    },
+    "planted_order": {
+      "retained_0": {
+        "charged_gain_min_median_max_bits": [
+          -200,
+          -200.0,
+          -200
+        ],
+        "median_elapsed_ms": 58.1353535,
+        "outcomes": {
+          "negative_gain": 48,
+          "no_pair": 0,
+          "positive_gain": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      },
+      "retained_1": {
+        "charged_gain_min_median_max_bits": [
+          -19,
+          -19.0,
+          -11
+        ],
+        "median_elapsed_ms": 58.1291045,
+        "outcomes": {
+          "negative_gain": 48,
+          "no_pair": 0,
+          "positive_gain": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      },
+      "retained_2": {
+        "charged_gain_min_median_max_bits": [
+          162,
+          162.0,
+          178
+        ],
+        "median_elapsed_ms": 57.950854,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 0,
+          "positive_gain": 48,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 48
+      },
+      "retained_3": {
+        "charged_gain_min_median_max_bits": [
+          343,
+          343.0,
+          367
+        ],
+        "median_elapsed_ms": 57.936417,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 0,
+          "positive_gain": 48,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 48
+      }
+    }
+  },
+  "contrasts": {
+    "retained_0": {
+      "complete_pairs": 48,
+      "from": "retained_3",
+      "median_gain_change_bits": -543.0,
+      "status_transitions": {
+        "positive_gain->negative_gain": 48
+      }
+    },
+    "retained_1": {
+      "complete_pairs": 48,
+      "from": "retained_3",
+      "median_gain_change_bits": -362.0,
+      "status_transitions": {
+        "positive_gain->negative_gain": 48
+      }
+    },
+    "retained_2": {
+      "complete_pairs": 48,
+      "from": "retained_3",
+      "median_gain_change_bits": -181.0,
+      "status_transitions": {
+        "positive_gain->positive_gain": 48
+      }
+    }
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "independently_replayed_permutations": 23760,
+  "ledger_sha256": "8479e1e1425e1d7e1a81ec3aa2055ca43919a9f2e33e503962d21dbbca11fa6e",
+  "manifest_sha256": "74d5e0aa2ae9fd4305e789bc8a4bb61da5232b6a01b84d5b0b0b5ba23516f497",
+  "protocol_sha256": "2dc5efa59a78c734aaf8c472a32df5d15dc51820f87103bf0b94fc11ce733187",
+  "rank_numerator_histograms": {
+    "exchangeable_null": {
+      "reference": {
+        "12": 2,
+        "13": 2,
+        "14": 1,
+        "18": 1,
+        "19": 1,
+        "26": 1,
+        "27": 1,
+        "28": 4,
+        "31": 2,
+        "34": 1,
+        "52": 1,
+        "61": 1,
+        "63": 2,
+        "65": 2,
+        "67": 1,
+        "70": 2,
+        "73": 1,
+        "100": 22
+      }
+    },
+    "planted_order": {
+      "retained_0": {
+        "100": 48
+      },
+      "retained_1": {
+        "100": 48
+      },
+      "retained_2": {
+        "1": 48
+      },
+      "retained_3": {
+        "1": 48
+      }
+    }
+  },
+  "registration_commit": "aa47ca6f830d1eb8bea215b6f2b11f54cd037929",
+  "report_sha256": "bb0f59f5c5e226d7884f1b4839fa49eb085e41760514cec8f7c9de2aa418e650",
+  "scorer_invocations": 240,
+  "worlds": 96
+}
