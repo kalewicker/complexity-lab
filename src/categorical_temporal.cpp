@@ -10,7 +10,8 @@ namespace clab {
 namespace {
 template <typename Result, typename Fit, typename Score>
 Result score_temporal(IObservationSource& source, TemporalCategoricalSplit split,
-                      CodeLimits limits, std::size_t test_limit, Fit fit, Score score) {
+                      CodeLimits limits, std::size_t test_limit, Fit fit, Score score,
+                      std::size_t site_offset = 0) {
     if (!split.train_snapshots || !split.guard_snapshots || !split.test_snapshots || !split.sites) {
         throw Error(ErrorCode::invalid, "temporal categorical split requires positive sizes");
     }
@@ -24,6 +25,9 @@ Result score_temporal(IObservationSource& source, TemporalCategoricalSplit split
     std::optional<double> previous_time;
     std::vector<TypeId> training;
     typename decltype(result.costs)::value_type costs;
+    const auto has_sites = [site_offset, width = split.sites](std::size_t size) {
+        return site_offset <= size && width <= size - site_offset;
+    };
 
     while (const auto record = source.next()) {
         const auto* snapshot = std::get_if<Snapshot>(&record->payload);
@@ -41,13 +45,13 @@ Result score_temporal(IObservationSource& source, TemporalCategoricalSplit split
         const auto time = record->stamp.simulated_time;
         ordered = ordered && std::isfinite(time) && (!previous_time || time > *previous_time);
         previous_time = time;
-        const bool usable = fixed && ordered && !budget && symbols.size() >= split.sites;
+        const bool usable = fixed && ordered && !budget && has_sites(symbols.size());
         try {
             if (result.train_seen < split.train_snapshots) {
                 ++result.train_seen;
                 result.train_end = record->stamp;
                 if (usable) {
-                    const auto region = symbols.first(split.sites);
+                    const auto region = symbols.subspan(site_offset, split.sites);
                     training.insert(training.end(), region.begin(), region.end());
                     if (result.train_seen == split.train_snapshots) {
                         fit(training, costs);
@@ -61,7 +65,7 @@ Result score_temporal(IObservationSource& source, TemporalCategoricalSplit split
                 }
                 result.test_end = record->stamp;
                 if (usable) {
-                    score(symbols.first(split.sites), costs);
+                    score(symbols.subspan(site_offset, split.sites), costs);
                 }
             }
         } catch (const Error& error) {
@@ -79,7 +83,7 @@ Result score_temporal(IObservationSource& source, TemporalCategoricalSplit split
     } else if (result.test_seen != split.test_snapshots) {
         result.status = MetricStatus::insufficient_data;
         result.reason = "too_few_snapshots";
-    } else if (*site_count < split.sites) {
+    } else if (!has_sites(*site_count)) {
         result.status = MetricStatus::insufficient_data;
         result.reason = "too_few_sites";
     } else if (!ordered) {
@@ -114,6 +118,35 @@ TemporalCategoricalResult score_categorical_temporal(IObservationSource& source,
             costs.raw_bits = checked_add(costs.raw_bits, raw);
             costs.unseen_symbols = checked_add(costs.unseen_symbols, encoded.unseen_symbols);
         });
+}
+
+TemporalCategoricalContextResult score_categorical_context_temporal(
+    IObservationSource& source, TemporalCategoricalContextSplit split,
+    std::size_t alphabet_size, std::size_t maximum_depth) {
+    if (!alphabet_size || alphabet_size > categorical_context_max_alphabet ||
+        maximum_depth > categorical_context_max_depth) {
+        throw Error(ErrorCode::invalid, "invalid categorical context alphabet size or depth");
+    }
+    std::vector<TypeId> series;
+    const TemporalCategoricalSplit window{split.train_snapshots, split.guard_snapshots, split.test_snapshots, 1};
+    auto result = score_temporal<TemporalCategoricalContextResult>(
+        source, window, {categorical_context_symbol_limit}, categorical_context_symbol_limit,
+        [&](std::span<const TypeId> training, CategoricalContextCosts&) {
+            series.assign(training.begin(), training.end());
+        },
+        [&](std::span<const TypeId> snapshot, CategoricalContextCosts&) {
+            series.push_back(snapshot.front());
+        }, split.site);
+    if (result.costs) {
+        const auto symbols = std::span(series);
+        auto scored = score_categorical_context(symbols.first(split.train_snapshots),
+                                                symbols.last(split.test_snapshots),
+                                                alphabet_size, maximum_depth);
+        result.status = scored.status;
+        result.reason = scored.reason;
+        result.costs = std::move(scored.costs);
+    }
+    return result;
 }
 
 std::optional<std::int64_t> TemporalCategoricalMotifCosts::charged_gain_bits() const {

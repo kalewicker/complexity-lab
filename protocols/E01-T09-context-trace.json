@@ -1,0 +1,15 @@
+{
+  "protocol": "E01-T09-context-trace-v1",
+  "scope": "one-step prediction on a single declared fixed-site categorical trace observable",
+  "split": {"train": 40, "guard": 1, "test": 10, "site": 1, "alphabet_size": 3, "maximum_depth": 1},
+  "fixture": {
+    "training": "40 zeros at the selected site",
+    "test": "eight zero warm-up labels, then one, then zero",
+    "controls": ["depth zero", "modify guard, other site and tail labels",
+                 "fragment transport with skipped optional chunks", "missing or corrupt suffix",
+                 "missing channel, variable sites, unavailable site, short window, duplicate time",
+                 "out-of-alphabet scored label, symbol cap exceeded, invalid CLI parameters"]
+  },
+  "decision": "reproduce the hand-computed frozen IID and context losses, score exactly two targets with depths one and zero, and emit explicit scope and missing statuses",
+  "limits": "lag measured in snapshots, one-step gain only; no additional calibration"
+}

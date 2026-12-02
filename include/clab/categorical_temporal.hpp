@@ -1,5 +1,6 @@
 #pragma once
 
+#include <clab/categorical_context.hpp>
 #include <clab/categorical_heldout.hpp>
 #include <clab/categorical_motif.hpp>
 #include <clab/evaluator.hpp>
@@ -25,6 +26,26 @@ struct TemporalCategoricalResult {
 [[nodiscard]] TemporalCategoricalResult
 score_categorical_temporal(IObservationSource& source, TemporalCategoricalSplit split,
                            CodeLimits limits = {});
+
+inline constexpr std::string_view temporal_categorical_context_id = "categorical.context_one_step.v1";
+
+struct TemporalCategoricalContextSplit {
+    std::size_t train_snapshots{}, guard_snapshots{}, test_snapshots{}, site{};
+};
+
+struct TemporalCategoricalContextResult {
+    MetricStatus status{MetricStatus::unsupported};
+    std::string_view reason;
+    std::size_t train_seen{}, guard_seen{}, test_seen{};
+    std::optional<Stamp> train_end, test_start, test_end;
+    std::optional<CategoricalContextCosts> costs;
+};
+
+// Read the full source, then score one declared site. Guard labels are ignored.
+// The test boundary includes the predictor's eight causal warm-up samples.
+[[nodiscard]] TemporalCategoricalContextResult score_categorical_context_temporal(
+    IObservationSource& source, TemporalCategoricalContextSplit split,
+    std::size_t alphabet_size, std::size_t maximum_depth);
 
 struct TemporalMotifCosts {
     EncodedCategorical model;

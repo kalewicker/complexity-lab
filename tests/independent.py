@@ -8,7 +8,7 @@ import hashlib
 import heapq
 import io
 from itertools import groupby
-from math import comb, factorial, prod
+from math import comb, factorial, isclose, log2, prod
 import json
 import os
 import signal
@@ -1434,6 +1434,97 @@ def write_temporal_steps(trace, snapshots, times=None, fixed=True):
     trace.write_bytes(data)
     return data
 
+def check_context_trace(args, directory):
+    trace = directory / "context-trace.cltr"
+    mode = "--categorical-context"
+    split = (40, 1, 10)
+    options = (1, 3, 1)
+    frames = [(99, label) for label in [0] * 40 + [77] + [0] * 8 + [1, 0] + [88]]
+
+    def fixture(observations, *, padded=False, fixed=True, duplicate_time=False):
+        chunks = []
+        for i, frame in enumerate(observations):
+            time = 0 if duplicate_time and i == 1 else i
+            if padded and i in (0, 39, 41, 50):
+                chunks.append(chunk(77, len(chunks), time, i, b"annotation", flags=1))
+            if i in (1, 41):
+                chunks.append(chunk(2, len(chunks), time, i, struct.pack("<3Q", 1, 0, 0)))
+            chunks.append(chunk(1, len(chunks), time, i, struct.pack(f"<{len(frame)}I", *frame)))
+        last = len(observations) - 1
+        return header(META | {"fixed_sites": fixed}) + b"".join(chunks) + chunk(0, len(chunks), last, last)
+
+    def score(window=split, config=options):
+        output = run(args.eval, mode, *window, *config, trace)
+        row, = csv.DictReader(io.StringIO(output))
+        assert None not in row and None not in row.values(), row
+        return row, output
+
+    data = fixture(frames)
+    trace.write_bytes(data)
+    row, report = score()
+    assert (row["status"], row["reason"], row["code_id"]) == ("valid", "", "categorical.context_one_step.v1")
+    assert tuple(int(row[key]) for key in ("site", "alphabet_size", "maximum_depth")) == options
+    assert tuple(int(row[key]) for key in ("train_seen", "guard_seen", "test_seen")) == split
+    assert (row["scored_symbols"], row["fitted_period"]) == ("2", "2")
+    assert row["context_depth_counts"] == "1 1 0 0 0 0 0 0 0"
+    for anchor, seq, i in (("train_end", 40, 39), ("test_start", 43, 41), ("test_end", 52, 50)):
+        assert tuple(row[f"{anchor}_{field}"] for field in ("sequence", "work", "time")) == (
+            str(seq), str(i), str(i),
+        )
+    iid, context = log2(83) + log2(83 / 81), log2(81) + log2(83 / 81)
+    for field, expected in (("iid_bits", iid), ("context_bits", context), ("persistence_bits", 2 * log2(132)),
+                            ("periodic_bits", log2(132) + log2(66 / 65)),
+                            ("gain_bits_per_symbol", (iid - context) / 2)):
+        assert isclose(float(row[field]), expected, rel_tol=0, abs_tol=1e-12), (field, row[field], expected)
+    ablated, _ = score(config=(*options[:2], 0))
+    assert ablated["context_bits"] == ablated["iid_bits"] == row["iid_bits"]
+    assert (ablated["gain_bits_per_symbol"], ablated["context_depth_counts"]) == ("0", "2 0 0 0 0 0 0 0 0")
+
+    alternate = [(i + 100, label) for i, (_, label) in enumerate(frames)]
+    alternate[40] = (1000, 91)
+    alternate[-1] = (1001, 92)
+    trace.write_bytes(fixture(alternate))
+    assert score()[1] == report
+    trace.write_bytes(fixture(frames, padded=True))
+    shifted, _ = score()
+    assert [int(shifted[f"{anchor}_sequence"]) for anchor in ("train_end", "test_start", "test_end")] == [42, 46, 56]
+    assert {k: v for k, v in shifted.items() if not k.endswith("_sequence")} == {
+        k: v for k, v in row.items() if not k.endswith("_sequence")
+    }
+
+    costs = ("scored_symbols", "fitted_period", "iid_bits", "context_bits", "persistence_bits", "periodic_bits",
+             "gain_bits_per_symbol", "context_depth_counts")
+    missing = (
+        (header() + chunk(0, 0, 0, 0), split, options, "unsupported", "no_categorical_snapshots"),
+        (fixture(frames, fixed=False), split, options, "unsupported", "fixed_sites_required"),
+        (data, split, (2, 3, 1), "insufficient_data", "too_few_sites"),
+        (fixture(frames[:44]), split, options, "insufficient_data", "too_few_snapshots"),
+        (data, (40, 1, 8), options, "insufficient_data", "too_few_context_symbols"),
+        (fixture(frames, duplicate_time=True), split, options, "insufficient_data", "nonincreasing_time"),
+        (fixture([*frames[:41], (99, 3), *frames[42:]]), split, options, "unsupported", "label_outside_alphabet"),
+        (fixture([(0, 0)] * 4107), (4097, 1, 9), options, "budget_exceeded", "code_limit"),
+    )
+    for payload, window, config, status, reason in missing:
+        trace.write_bytes(payload)
+        unresolved, _ = score(window, config)
+        assert (unresolved["status"], unresolved["reason"]) == (status, reason), unresolved
+        assert not any(unresolved[key] for key in costs), unresolved
+    for invalid in (data[:-1], data + b"trailing", fixture([*frames[:-1], (0,)])):
+        trace.write_bytes(invalid)
+        assert run(args.eval, mode, *split, *options, trace, code=1) == ""
+    trace.write_bytes(data)
+    for invalid in ((-1, 3, 1), (1, 0, 1), (1, 65, 1), (1, 3, 9)):
+        assert run(args.eval, mode, *split, *invalid, trace, code=2) == ""
+
+    return {
+        "trace_sha256": hashlib.sha256(data).hexdigest(),
+        "report_sha256": hashlib.sha256(report.encode()).hexdigest(),
+        "scored_symbols": int(row["scored_symbols"]),
+        "depth_counts": [int(value) for value in row["context_depth_counts"].split()],
+        "missing_statuses": {reason: status for _, _, _, status, reason in missing},
+    }
+
+
 def check_categorical_temporal(args, directory):
     trace = directory / "categorical-temporal.cltr"
     frames = [[9, 3, 0], [9, 9, 0], [700, 701, 0], [9, 3, 0], [100, 9, 0], [800, 801, 0]]
@@ -2826,6 +2917,7 @@ def check(args, directory):
         "baseline_comparison": check_baseline_comparison(args, directory),
         "categorical_heldout": check_categorical_heldout(args, directory),
         "categorical_temporal": check_categorical_temporal(args, directory),
+        "context_trace": check_context_trace(args, directory),
         "categorical_motif": check_categorical_motif(args, directory),
         "categorical_motif_dictionary": check_categorical_motif_dictionary(args, directory),
         "categorical_motif_heldout": check_categorical_motif_heldout(args, directory),

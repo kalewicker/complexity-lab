@@ -1,0 +1,26 @@
+{
+  "depth_counts": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "missing_statuses": {
+    "code_limit": "budget_exceeded",
+    "fixed_sites_required": "unsupported",
+    "label_outside_alphabet": "unsupported",
+    "no_categorical_snapshots": "unsupported",
+    "nonincreasing_time": "insufficient_data",
+    "too_few_context_symbols": "insufficient_data",
+    "too_few_sites": "insufficient_data",
+    "too_few_snapshots": "insufficient_data"
+  },
+  "report_sha256": "4e8d9d1ee98180d6e5709dc7f7a6bee48550569db6d03f559d14d316e9d06437",
+  "scored_symbols": 2,
+  "trace_sha256": "2ac7dc26792f1634b4a184fe451310eab9d4ec526c28ae3d4f38a0e9c9fa9522"
+}

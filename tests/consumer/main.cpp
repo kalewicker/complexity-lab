@@ -150,6 +150,12 @@ int main(int argc, char** argv) {
     if (temporal.status != clab::MetricStatus::insufficient_data || temporal.train_seen != 1) {
         return 1;
     }
+    clab::TraceReader context_trace(path);
+    const auto context_result = clab::score_categorical_context_temporal(context_trace, {1, 1, 1, 0}, 2, 1);
+    if (context_result.status != clab::MetricStatus::insufficient_data || context_result.train_seen != 1 ||
+        context_result.costs || context_trace.status() != clab::TraceStatus::complete) {
+        return 1;
+    }
     clab::TraceReader motif_temporal_trace(path);
     const auto motif_temporal = clab::score_categorical_motif_temporal(motif_temporal_trace, {1, 1, 1, 2});
     if (motif_temporal.status != clab::MetricStatus::insufficient_data || motif_temporal.train_seen != 1) {

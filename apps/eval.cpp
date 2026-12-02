@@ -45,6 +45,7 @@ int usage() {
               << "       clab-eval --plan-metrics [--metric ID]...\n"
               << "       clab-eval --categorical-baselines TRACE.cltr\n"
               << "       clab-eval --categorical-iid TRACE.cltr\n"
+              << "       clab-eval --categorical-context TRAIN GUARD TEST SITE ALPHABET DEPTH TRACE.cltr\n"
               << "       clab-eval --categorical-compare TRACE.cltr\n"
               << "       clab-eval --categorical-motif TRACE.cltr\n"
               << "       clab-eval --categorical-motif-dictionary TRACE.cltr\n"
@@ -513,6 +514,31 @@ void report_temporal(clab::TraceReader& trace, std::ostream& out, clab::Temporal
     checked_flush(out);
 }
 
+void report_context(clab::TraceReader& trace, std::ostream& out, clab::TemporalCategoricalContextSplit split,
+                    std::size_t alphabet_size, std::size_t maximum_depth) {
+    const auto result = clab::score_categorical_context_temporal(trace, split, alphabet_size, maximum_depth);
+    const clab::TemporalCategoricalSplit window{split.train_snapshots, split.guard_snapshots, split.test_snapshots, 1};
+    write_temporal_prefix(out, trace.metadata(), window, result, clab::temporal_categorical_context_id,
+                          "site,alphabet_size,maximum_depth,scored_symbols,fitted_period,iid_bits,"
+                          "persistence_bits,periodic_bits,context_bits,gain_bits_per_symbol,context_depth_counts");
+    out << ',' << split.site << ',' << alphabet_size << ',' << maximum_depth;
+    if (const auto& costs = result.costs) {
+        out << ',' << costs->scored_symbols << ',' << costs->fitted_period
+            << ',' << costs->iid_bits << ',' << costs->persistence_bits << ',' << costs->periodic_bits
+            << ',' << costs->context_bits << ',' << costs->gain_bits_per_symbol() << ',';
+        for (std::size_t i = 0; i < costs->context_depth_counts.size(); ++i) {
+            if (i) {
+                out << ' ';
+            }
+            out << costs->context_depth_counts[i];
+        }
+    } else {
+        out << ",,,,,,,,";
+    }
+    out << ',' << status_name(result.status) << ',' << result.reason << '\n';
+    checked_flush(out);
+}
+
 struct PermutationOptions {
     std::size_t count;
     std::uint64_t seed;
@@ -654,6 +680,23 @@ int main(int argc, char** argv) {
     try {
         auto& out = std::cout;
         const auto mode = argc > 1 ? std::string_view(argv[1]) : std::string_view{};
+        if (mode == "--categorical-context") {
+            if (argc != 9) {
+                return usage();
+            }
+            const auto train = parse_unsigned(argv[2]), guard = parse_unsigned(argv[3]);
+            const auto test = parse_unsigned(argv[4]), site = parse_unsigned(argv[5]);
+            const auto alphabet = parse_unsigned(argv[6]), depth = parse_unsigned(argv[7]);
+            if (!train.value_or(0) || !guard.value_or(0) || !test.value_or(0) || !site ||
+                !alphabet.value_or(0) || *alphabet > clab::categorical_context_max_alphabet ||
+                !depth || *depth > clab::categorical_context_max_depth) {
+                std::cerr << "clab-eval: invalid categorical context window, site, alphabet size, or depth\n";
+                return 2;
+            }
+            clab::TraceReader trace(argv[8]);
+            report_context(trace, out, {*train, *guard, *test, *site}, *alphabet, *depth);
+            return 0;
+        }
         if (mode == "--categorical-motif" || mode == "--categorical-motif-dictionary") {
             if (argc != 3) {
                 return usage();
