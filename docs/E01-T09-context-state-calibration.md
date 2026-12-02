@@ -28,4 +28,36 @@ python3 scripts/calibrate_context_states.py development --eval build/release/cla
 python3 scripts/calibrate_context_states.py validation --development build/context-state-calibration-development-v1 --out build/context-state-calibration-validation-v1
 ```
 
-Validation checks the finalized development report against its receipts and binds its manifest to the development report and evaluator digests. Use `audit VALIDATION_ARCHIVE --development DEVELOPMENT_ARCHIVE` for read-only reconciliation. Both registered rosters remain unstarted.
+Validation checks the finalized development report against its receipts and binds its manifest to the development report and evaluator digests. Use `audit VALIDATION_ARCHIVE --development DEVELOPMENT_ARCHIVE` for read-only reconciliation.
+
+## Registered development results
+
+The panel ran from registration commit `a4e78e1c303933f7abc72db89592ecaeb8c83fa5` on macOS arm64. All 1,280 scores across 128 development worlds completed. The smallest qualifying threshold was **20 millibits (0.020 bits)**. [Development ledger](evidence/E01-T09-context-state-calibration-v1-development.csv)
+
+| Threshold (millibits) | IID passes / 64 | Sticky passes / 64 |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 1 | 21 | 19 |
+| 2 | 44 | 29 |
+| 5 | 59 | 46 |
+| 10 | 64 | 55 |
+| 20 | 64 | 64 |
+| 50 | 64 | 64 |
+| 100 | 64 | 64 |
+| 200 | 64 | 64 |
+| 500 | 64 | 10 |
+
+## Registered validation results
+
+All 700 fresh worlds completed at the frozen 20-millibit threshold. Both validation gates passed.
+
+| Population | Passes | Observed rate | Registered one-sided bound |
+|---|---:|---:|---:|
+| IID | 350 / 350 | 0% failure | Failure upper bound 1.0485% |
+| Sticky | 347 / 350 | 99.1429% success | Success lower bound 97.5156% |
+
+Every target in all 700 worlds had a known assignment. The three sticky failures, worlds 040, 223, and 341, each occupied three states instead of two. Their smallest states received 25, 33, and 27 of 504 targets, respectively. [Validation ledger](evidence/E01-T09-context-state-calibration-v1-validation.csv)
+
+The read-only audits reproduced both registered reports. An independent implementation regenerated the sequences, reconstructed every training cluster and held-out occupancy, and reproduced the threshold choice, the gate decisions, and the outward-rounded exact bounds. Raw archives are at `build/context-state-calibration-development-v1` and `build/context-state-calibration-validation-v1`. [Machine-readable summary and digests](evidence/E01-T09-context-state-calibration-v1-summary.json)
+
+The validation supports the 0.020-bit threshold for occupied-state count and coverage under these two binary processes, at depth two, horizon one, and the registered observation budget. Baseline adjustment, context identity, other horizons, and other budgets remain open.

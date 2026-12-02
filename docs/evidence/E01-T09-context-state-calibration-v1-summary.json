@@ -1,0 +1,183 @@
+{
+  "development": {
+    "evaluator_sha256": "96266530614b504bdfa65415ed92f67519870d799eb139e51e678f64b380d671",
+    "ledger_sha256": "9e3c21aa56533908f09e5bb450bc4e410f17d737cfd6878336f866795c0ed64a",
+    "manifest_sha256": "340fd8ed59c6ca35a67a41a194ea35cb71a52f2d59d3e1adf91a2174c8996a0a",
+    "occupied_histograms": {
+      "0": {
+        "iid": {
+          "3": 1,
+          "4": 63
+        },
+        "sticky": {
+          "4": 64
+        }
+      },
+      "1": {
+        "iid": {
+          "1": 21,
+          "2": 32,
+          "3": 11
+        },
+        "sticky": {
+          "2": 19,
+          "3": 27,
+          "4": 18
+        }
+      },
+      "10": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "2": 55,
+          "3": 8,
+          "4": 1
+        }
+      },
+      "100": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "2": 64
+        }
+      },
+      "2": {
+        "iid": {
+          "1": 44,
+          "2": 19,
+          "3": 1
+        },
+        "sticky": {
+          "2": 29,
+          "3": 24,
+          "4": 11
+        }
+      },
+      "20": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "2": 64
+        }
+      },
+      "200": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "2": 64
+        }
+      },
+      "5": {
+        "iid": {
+          "1": 59,
+          "2": 5
+        },
+        "sticky": {
+          "2": 46,
+          "3": 15,
+          "4": 3
+        }
+      },
+      "50": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "2": 64
+        }
+      },
+      "500": {
+        "iid": {
+          "1": 64
+        },
+        "sticky": {
+          "1": 43,
+          "2": 21
+        }
+      }
+    },
+    "passes": {
+      "0": {
+        "iid": 0,
+        "sticky": 0
+      },
+      "1": {
+        "iid": 21,
+        "sticky": 19
+      },
+      "10": {
+        "iid": 64,
+        "sticky": 55
+      },
+      "100": {
+        "iid": 64,
+        "sticky": 64
+      },
+      "2": {
+        "iid": 44,
+        "sticky": 29
+      },
+      "20": {
+        "iid": 64,
+        "sticky": 64
+      },
+      "200": {
+        "iid": 64,
+        "sticky": 64
+      },
+      "5": {
+        "iid": 59,
+        "sticky": 46
+      },
+      "50": {
+        "iid": 64,
+        "sticky": 64
+      },
+      "500": {
+        "iid": 64,
+        "sticky": 10
+      }
+    },
+    "report_sha256": "3c0a2e530b490d4151fe46a72472e31257a840fbd0800b4eec35bd40eaa0593e",
+    "scored_cases": 1280,
+    "unresolved_or_unstarted": 0,
+    "worlds": 128
+  },
+  "execution_platform": "Darwin arm64",
+  "protocol_sha256": "2ccd3b11ac229f88d5a01c869b8af5685085e174d3c89b1b30d2cb4e172af940",
+  "registration_commit": "a4e78e1c303933f7abc72db89592ecaeb8c83fa5",
+  "selected_threshold_millibits": 20,
+  "validation": {
+    "evaluator_sha256": "96266530614b504bdfa65415ed92f67519870d799eb139e51e678f64b380d671",
+    "iid_failure_upper_millionths": 10485,
+    "ledger_sha256": "a7890f9d69fde8beec5cbddb4d162982576314edef3d3df9374086902c9e8f6d",
+    "manifest_sha256": "e739c032159b51244508637c7c813d66a880c4e722bb9498e6d66532a8b49626",
+    "occupied_histograms": {
+      "20": {
+        "iid": {
+          "1": 350
+        },
+        "sticky": {
+          "2": 347,
+          "3": 3
+        }
+      }
+    },
+    "passed": true,
+    "passes": {
+      "20": {
+        "iid": 350,
+        "sticky": 347
+      }
+    },
+    "report_sha256": "51b73d1cc9bc926d0e2a4968d7d4227fcb4ffee9e0d1bce013d3f9c5ebec07fe",
+    "scored_cases": 700,
+    "sticky_success_lower_millionths": 975156,
+    "unresolved_or_unstarted": 0,
+    "worlds": 700
+  }
+}
