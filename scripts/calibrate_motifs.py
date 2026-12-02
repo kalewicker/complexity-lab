@@ -113,19 +113,23 @@ def plan(protocol=FRAME_PROTOCOL):
     }
 
 
+def seeded_slot(protocol_id, mode, stratum, index):
+    slot = f"{stratum}-{index:03}"
+    namespace = f"{protocol_id}\n{mode}\n{slot}\n".encode()
+    return {
+        "id": slot,
+        "stratum": stratum,
+        "input_seed": sha256(namespace + b"input").hexdigest(),
+        "permutation_seed": int.from_bytes(sha256(namespace + b"scorer").digest()[:8], "big"),
+    }
+
+
 def roster(mode, protocol=FRAME_PROTOCOL):
     n = (protocol.data["population"]["worlds_per_stratum"] if mode == "run"
          else protocol.data["execution"]["smoke_worlds_per_stratum"])
     for stratum in protocol.strata:
         for i in range(n):
-            slot = f"{stratum}-{i:03}"
-            namespace = f'{protocol.data["protocol"]}\n{mode}\n{slot}\n'.encode()
-            yield {
-                "id": slot,
-                "stratum": stratum,
-                "input_seed": sha256(namespace + b"input").hexdigest(),
-                "permutation_seed": int.from_bytes(sha256(namespace + b"scorer").digest()[:8], "big"),
-            }
+            yield seeded_slot(protocol.data["protocol"], mode, stratum, i)
 
 
 class FrameRandom:
@@ -194,7 +198,7 @@ def anchored_block_order(rng, sites, anchor, second_width, planted):
     return assign_unfilled_sites(rng, order, width + second_width)
 
 
-def world_trace(slot, protocol=FRAME_PROTOCOL):
+def world_frames(slot, protocol):
     train, guard, test, sites = protocol.split
     population = protocol.data["population"]
     blocks = population.get("motifs")
@@ -209,7 +213,6 @@ def world_trace(slot, protocol=FRAME_PROTOCOL):
         order = separated_block_order(rng, sites, *map(len, blocks))
     elif protocol.shared_sites:
         order = shared_site_order(rng, sites, len(motif), planted)
-    data = bytearray(header(META | {"run_id": slot["id"]}))
     for i in range(train + guard + test):
         start = population["nuisance_label_start"] + width * i
         nuisance = list(range(start, start + width))
@@ -224,10 +227,20 @@ def world_trace(slot, protocol=FRAME_PROTOCOL):
         else:
             labels = motif + nuisance
             rng.shuffle(labels)
-        data.extend(chunk(1, i, i, i, struct.pack(f"<{sites}I", *labels)))
-    last = train + guard + test - 1
+        yield labels
+
+
+def encode_world(slot, frames):
+    data = bytearray(header(META | {"run_id": slot["id"]}))
+    for i, labels in enumerate(frames):
+        data.extend(chunk(1, i, i, i, struct.pack(f"<{len(labels)}I", *labels)))
+    last = len(frames) - 1
     data.extend(chunk(0, last + 1, last, last))
     return bytes(data)
+
+
+def world_trace(slot, protocol=FRAME_PROTOCOL):
+    return encode_world(slot, list(world_frames(slot, protocol)))
 
 
 def write_json(path, value):
@@ -236,16 +249,12 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def launch(evaluator, directory, slot, protocol):
-    directory.mkdir()
-    trace = directory / "trace.cltr"
-    data = world_trace(slot, protocol)
-    trace.write_bytes(data)
+def score_receipt(evaluator, trace, slot, protocol):
     draws = protocol.data["decision"]["draws"]
     command = [str(evaluator), protocol.command,
                *map(str, (*protocol.split, *protocol.anchor, draws, slot["permutation_seed"])),
                str(trace)]
-    receipt = {"trace_sha256": sha256(data).hexdigest()}
+    receipt = {}
     try:
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                 timeout=protocol.data["execution"]["timeout_seconds_per_world"])
@@ -255,7 +264,16 @@ def launch(evaluator, directory, slot, protocol):
                        stderr=(error.stderr or b"").decode("utf-8", "replace"))
     except OSError as error:
         receipt.update(status="launch_failed", error=str(error))
-    write_json(directory / "receipt.json", receipt)
+    return receipt
+
+
+def launch(evaluator, directory, slot, protocol):
+    directory.mkdir()
+    trace = directory / "trace.cltr"
+    data = world_trace(slot, protocol)
+    trace.write_bytes(data)
+    receipt = score_receipt(evaluator, trace, slot, protocol)
+    write_json(directory / "receipt.json", receipt | {"trace_sha256": sha256(data).hexdigest()})
 
 
 def checked_rank(csv_text, slot, protocol):

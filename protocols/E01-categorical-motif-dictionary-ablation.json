@@ -1,0 +1,20 @@
+{
+  "protocol": "E01-categorical-motif-dictionary-ablation-v1",
+  "parent_protocol_sha256": "26433b00dbdf40cd3d589031a96ec5d3897b6c6ee500b23fc82f1a5fd9a026b6",
+  "population": {
+    "ablation_per_stratum": 48,
+    "smoke_per_stratum": 2,
+    "seed_namespace": "<protocol>\n<mode>\n<parent-stratum>-<index:03>\n<purpose>"
+  },
+  "dictionary_caps": [1, 2],
+  "plant_retained_test_frames": [0, 1, 2, 3],
+  "matching": "use the parent generator and keep training, guard, and first motif fixed per plant; keep the second pattern in the first k test frames and reverse its order in the remaining frames; score exchangeable controls once without edits",
+  "report": {
+    "gain": "first-minus-two-entry model and test bits, with the model charged once",
+    "fallback": "if a valid training split admits no pair, cap two falls back to the anchored first entry with zero incremental gain",
+    "rank": "report descriptive counts at the parent cutoff with the parent shuffle count and the same shuffle seed in all four plant variants",
+    "paired": "compare each reduced retention level with all three test frames retained; preserve missing halves of contrasts",
+    "cost": "report model charge, conditional and charged gain, observed occurrences, and median anchored scorer subprocess time including permutations"
+  },
+  "limits": "descriptive one-versus-two-entry comparison conditioned on the prespecified anchor and one training and test budget; no new population error bounds or calibration changes"
+}

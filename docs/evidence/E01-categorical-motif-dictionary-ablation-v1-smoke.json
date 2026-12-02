@@ -1,0 +1,128 @@
+{
+  "audit_preserved_unstarted_cell_and_pair_denominator": true,
+  "audit_rejected_cross_retention_receipt": true,
+  "cells": {
+    "exchangeable_null": {
+      "reference": {
+        "charged_gain_min_median_max_bits": [
+          89,
+          95.0,
+          101
+        ],
+        "median_elapsed_ms": 187.395125,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 0,
+          "positive_gain": 2,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      }
+    },
+    "planted_order": {
+      "retained_0": {
+        "charged_gain_min_median_max_bits": [
+          -200,
+          -200.0,
+          -200
+        ],
+        "median_elapsed_ms": 62.2853335,
+        "outcomes": {
+          "negative_gain": 2,
+          "no_pair": 0,
+          "positive_gain": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      },
+      "retained_1": {
+        "charged_gain_min_median_max_bits": [
+          -19,
+          -19.0,
+          -19
+        ],
+        "median_elapsed_ms": 62.738333,
+        "outcomes": {
+          "negative_gain": 2,
+          "no_pair": 0,
+          "positive_gain": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 0
+      },
+      "retained_2": {
+        "charged_gain_min_median_max_bits": [
+          162,
+          162.0,
+          162
+        ],
+        "median_elapsed_ms": 63.117167,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 0,
+          "positive_gain": 2,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 2
+      },
+      "retained_3": {
+        "charged_gain_min_median_max_bits": [
+          343,
+          343.0,
+          343
+        ],
+        "median_elapsed_ms": 64.3250415,
+        "outcomes": {
+          "negative_gain": 0,
+          "no_pair": 0,
+          "positive_gain": 2,
+          "unresolved": 0,
+          "unstarted": 0,
+          "zero_gain": 0
+        },
+        "rejected_by_rank": 2
+      }
+    }
+  },
+  "contrasts": {
+    "retained_0": {
+      "complete_pairs": 2,
+      "from": "retained_3",
+      "median_gain_change_bits": -543.0,
+      "status_transitions": {
+        "positive_gain->negative_gain": 2
+      }
+    },
+    "retained_1": {
+      "complete_pairs": 2,
+      "from": "retained_3",
+      "median_gain_change_bits": -362.0,
+      "status_transitions": {
+        "positive_gain->negative_gain": 2
+      }
+    },
+    "retained_2": {
+      "complete_pairs": 2,
+      "from": "retained_3",
+      "median_gain_change_bits": -181.0,
+      "status_transitions": {
+        "positive_gain->positive_gain": 2
+      }
+    }
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "independently_replayed_permutations": 990,
+  "invocations": 10,
+  "protocol_sha256": "2dc5efa59a78c734aaf8c472a32df5d15dc51820f87103bf0b94fc11ce733187",
+  "read_only_audit_matches_report": true,
+  "report_sha256": "fb0769c0ebebe7f2033b41a8bcfd4a0d1c9d381a75a0356caa0b4f2527260f50",
+  "worlds": 4
+}
