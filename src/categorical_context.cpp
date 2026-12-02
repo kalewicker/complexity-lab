@@ -34,13 +34,14 @@ struct LagPredictor {
     }
 };
 
-LagPredictor fit_lag(std::span<const TypeId> training, std::size_t lag, std::size_t alphabet) {
+LagPredictor fit_lag(std::span<const TypeId> training, std::size_t lag, std::size_t alphabet,
+                     std::size_t first_target = max_period) {
     if (alphabet == 1) {
         return {lag, 0, 0, 0};
     }
-    const auto trials = training.size() - max_period;
+    const auto trials = training.size() - first_target;
     std::size_t matches = 0;
-    for (std::size_t i = max_period; i < training.size(); ++i) {
+    for (std::size_t i = first_target; i < training.size(); ++i) {
         matches += training[i] == training[i - lag];
     }
     const auto denominator = static_cast<double>(trials) + 1.0;
@@ -52,9 +53,9 @@ LagPredictor fit_lag(std::span<const TypeId> training, std::size_t lag, std::siz
             static_cast<double>(matches) * match_bits + static_cast<double>(trials - matches) * mismatch_bits};
 }
 
-double lag_loss(const LagPredictor& model, std::span<const TypeId> input) {
+double lag_loss(const LagPredictor& model, std::span<const TypeId> input, std::size_t first_target) {
     double bits = 0;
-    for (std::size_t i = max_period; i < input.size(); ++i) {
+    for (std::size_t i = first_target; i < input.size(); ++i) {
         bits += model.bits(input, i);
     }
     return bits;
@@ -69,10 +70,22 @@ double CategoricalContextCosts::gain_bits_per_symbol() const noexcept {
 CategoricalContextResult score_categorical_context(std::span<const TypeId> training,
                                                    std::span<const TypeId> test,
                                                    std::size_t alphabet_size, std::size_t maximum_depth) {
+    return score_categorical_context(training, test, alphabet_size, maximum_depth, 1);
+}
+
+CategoricalContextResult score_categorical_context(std::span<const TypeId> training,
+                                                   std::span<const TypeId> test,
+                                                   std::size_t alphabet_size, std::size_t maximum_depth,
+                                                   std::size_t horizon) {
     if (!alphabet_size || alphabet_size > categorical_context_max_alphabet ||
         maximum_depth > categorical_context_max_depth) {
         throw Error(ErrorCode::invalid, "invalid categorical context alphabet size or depth");
     }
+    if (!supported_categorical_context_horizon(horizon)) {
+        throw Error(ErrorCode::invalid, "categorical context horizon must be 1 or 4");
+    }
+    const auto gap = horizon - 1;
+    const auto first_target = max_period + gap;
     if (training.size() > categorical_context_symbol_limit || test.size() > categorical_context_symbol_limit) {
         return {MetricStatus::budget_exceeded, "context_symbol_limit", std::nullopt};
     }
@@ -80,7 +93,7 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
     if (std::ranges::any_of(training, outside_alphabet) || std::ranges::any_of(test, outside_alphabet)) {
         return {MetricStatus::unsupported, "label_outside_alphabet", std::nullopt};
     }
-    if (training.size() <= max_period || test.size() <= max_period) {
+    if (training.size() <= first_target || test.size() <= first_target) {
         return {MetricStatus::insufficient_data, "too_few_context_symbols", std::nullopt};
     }
 
@@ -88,12 +101,13 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
     std::map<Context, Frequencies> contexts;
     for (std::size_t i = 0; i < training.size(); ++i) {
         iid.add(training[i]);
-        for (std::size_t depth = 1; depth <= std::min(maximum_depth, i); ++depth) {
-            const auto history = training.subspan(i - depth, depth);
+        const auto available = i - std::min(i, gap);
+        for (std::size_t depth = 1; depth <= std::min(maximum_depth, available); ++depth) {
+            const auto history = training.subspan(available - depth, depth);
             contexts[Context(history.begin(), history.end())].add(training[i]);
         }
     }
-    const auto persistence = fit_lag(training, 1, alphabet_size);
+    const auto persistence = fit_lag(training, horizon, alphabet_size, first_target);
     auto periodic = fit_lag(training, 2, alphabet_size);
     for (std::size_t lag = 3; lag <= max_period; ++lag) {
         const auto candidate = fit_lag(training, lag, alphabet_size);
@@ -102,17 +116,19 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
         }
     }
     CategoricalContextCosts costs{};
-    costs.scored_symbols = test.size() - max_period;
+    costs.scored_symbols = test.size() - first_target;
     costs.fitted_period = periodic.lag;
-    costs.persistence_bits = lag_loss(persistence, test);
-    costs.periodic_bits = lag_loss(periodic, test);
-    for (std::size_t i = max_period; i < test.size(); ++i) {
+    costs.persistence_bits = lag_loss(persistence, test, first_target);
+    // Step back whole periods until the target phase falls within the observed history.
+    const auto phase_lag = ((horizon + periodic.lag - 1) / periodic.lag) * periodic.lag;
+    costs.periodic_bits = lag_loss(fit_lag(training, phase_lag, alphabet_size, first_target), test, first_target);
+    for (std::size_t i = first_target; i < test.size(); ++i) {
         const auto label = test[i];
         costs.iid_bits += iid.bits(label, alphabet_size);
         const Frequencies* chosen = &iid;
         auto depth = maximum_depth;
         for (; depth != 0; --depth) {
-            const auto history = test.subspan(i - depth, depth);
+            const auto history = test.subspan(i - gap - depth, depth);
             const auto match = contexts.find(Context(history.begin(), history.end()));
             if (match != contexts.end() && match->second.total >= minimum_context_support) {
                 chosen = &match->second;

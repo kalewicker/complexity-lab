@@ -1,0 +1,20 @@
+{
+  "protocol": "E01-T09-context-horizon-v1",
+  "horizons": [1, 4],
+  "estimand": "direct categorical loss at a fixed forecast horizon, with context ending at the forecast origin",
+  "scoring": {
+    "first_target_index": "8 + horizon - 1",
+    "iid": "existing frozen training histogram",
+    "persistence": "compare with the last observed symbol at target minus horizon",
+    "periodic": "fit period at one step on training, then use the most recent observed symbol of the target phase and recalibrate its match rate on training",
+    "context": "count horizon-specific outcomes given suffixes ending at the origin; reuse half-count smoothing and the 32-occurrence backoff rule"
+  },
+  "fixtures": [
+    "40 zero training labels, two four-step targets with hand-computed losses",
+    "mutate the unobserved gap and require the same four-step report",
+    "period-three training with four-step periodic reference six samples behind the target",
+    "depth zero, short test and damaged trace suffix",
+    "legacy one-step report and fixture digests"
+  ],
+  "limits": "engineering verification of predictive loss; no changes to prior T09 development criteria"
+}

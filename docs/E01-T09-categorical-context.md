@@ -18,4 +18,4 @@ All three fixtures scored the same 504 targets per predictor. An independent imp
 
 The XOR rule gives the lag-three baseline predictive power. Substituting the previous step's update shows that the current bit equals the bit three steps back, flipped if exactly one of the last two noise draws flipped. The context model lowered loss from 306.02 to 206.07 bits against that lag-three comparator. The development threshold remains recorded as a miss.
 
-The installed evaluator library accepts caller-supplied sequences, and the CLTR adapter exposes the same scorer for a declared site across trace windows. Multi-horizon prediction, predictive-state clustering, and population calibration remain open. [Trace adapter](E01-T09-context-trace.md) · [G1 status](G1-status.md)
+The installed evaluator library accepts caller-supplied sequences, and the CLTR adapter exposes the same scorer for a declared site across trace windows. Explicit one- and four-step forecasts are available. Predictive-state clustering and population calibration remain open. [Trace adapter](E01-T09-context-trace.md) · [Direct horizon forecasts](E01-T09-context-horizon.md) · [G1 status](G1-status.md)

@@ -28,6 +28,7 @@ score_categorical_temporal(IObservationSource& source, TemporalCategoricalSplit 
                            CodeLimits limits = {});
 
 inline constexpr std::string_view temporal_categorical_context_id = "categorical.context_one_step.v1";
+inline constexpr std::string_view temporal_categorical_context_horizon_id = "categorical.context_horizon.v1";
 
 struct TemporalCategoricalContextSplit {
     std::size_t train_snapshots{}, guard_snapshots{}, test_snapshots{}, site{};
@@ -46,6 +47,10 @@ struct TemporalCategoricalContextResult {
 [[nodiscard]] TemporalCategoricalContextResult score_categorical_context_temporal(
     IObservationSource& source, TemporalCategoricalContextSplit split,
     std::size_t alphabet_size, std::size_t maximum_depth);
+
+[[nodiscard]] TemporalCategoricalContextResult score_categorical_context_temporal(
+    IObservationSource& source, TemporalCategoricalContextSplit split,
+    std::size_t alphabet_size, std::size_t maximum_depth, std::size_t horizon);
 
 struct TemporalMotifCosts {
     EncodedCategorical model;

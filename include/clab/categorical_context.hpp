@@ -7,6 +7,9 @@ namespace clab {
 inline constexpr std::size_t categorical_context_symbol_limit = 4096;
 inline constexpr std::size_t categorical_context_max_depth = 8;
 inline constexpr std::size_t categorical_context_max_alphabet = 64;
+inline constexpr bool supported_categorical_context_horizon(std::size_t horizon) noexcept {
+    return horizon == 1 || horizon == 4;
+}
 
 struct CategoricalContextCosts {
     std::size_t scored_symbols{};
@@ -28,5 +31,11 @@ struct CategoricalContextResult {
 [[nodiscard]] CategoricalContextResult score_categorical_context(
     std::span<const TypeId> training, std::span<const TypeId> test,
     std::size_t alphabet_size, std::size_t maximum_depth);
+
+// Direct forecast to a target one or four samples after the origin. All
+// predictors share the same targets and see no samples between origin and target.
+[[nodiscard]] CategoricalContextResult score_categorical_context(
+    std::span<const TypeId> training, std::span<const TypeId> test,
+    std::size_t alphabet_size, std::size_t maximum_depth, std::size_t horizon);
 
 }

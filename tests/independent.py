@@ -1525,6 +1525,73 @@ def check_context_trace(args, directory):
     }
 
 
+def check_context_horizon(args, directory):
+    trace = directory / "context-horizon.cltr"
+    mode = "--categorical-context-horizon"
+    args4 = (40, 1, 13, 1, 3, 1)
+    series = [0] * 40 + [77] + [0] * 11 + [1, 0]
+
+    def parse(output):
+        row, = csv.DictReader(io.StringIO(output))
+        assert None not in row and None not in row.values(), row
+        return row
+
+    def score(depth=1):
+        output = run(args.eval, mode, *args4[:-1], depth, 4, trace)
+        return parse(output), output
+
+    data = write_temporal_steps(trace, [(99, label) for label in series])
+    row, reference = score()
+    assert (row["status"], row["horizon"], row["code_id"]) == ("valid", "4", "categorical.context_horizon.v1")
+    assert (row["scored_symbols"], row["fitted_period"]) == ("2", "2")
+    assert row["context_depth_counts"] == "0 2 0 0 0 0 0 0 0"
+    iid = log2(83) + log2(83 / 81)
+    context = log2(75) + log2(75 / 73)
+    lag = log2(120) + log2(60 / 59)
+    for key, expected in (("iid_bits", iid), ("context_bits", context), ("persistence_bits", lag),
+                          ("periodic_bits", lag), ("gain_bits_per_symbol", (iid - context) / 2)):
+        assert isclose(float(row[key]), expected, rel_tol=0, abs_tol=1e-12), (key, row)
+    ablated, _ = score(depth=0)
+    assert ablated["iid_bits"] == ablated["context_bits"] == row["iid_bits"]
+    legacy = parse(run(args.eval, "--categorical-context", *args4, trace))
+    explicit_one = parse(run(args.eval, mode, *args4, 1, trace))
+    assert explicit_one.pop("horizon") == "1"
+    explicit_one["code_id"] = legacy["code_id"]
+    assert explicit_one == legacy
+
+    # Both forecast origins precede test indices 9 and 10. Neither forecast
+    # may read those labels, even though they are in the test window.
+    changed = series[:]
+    changed[50:52] = [1, 2]
+    write_temporal_steps(trace, [(99, label) for label in changed])
+    assert score()[1] == reference
+    changed[49] = 1  # The last observed label for target index 12.
+    write_temporal_steps(trace, [(99, label) for label in changed])
+    origin, _ = score()
+    assert origin["context_depth_counts"] == "1 1 0 0 0 0 0 0 0" and origin["context_bits"] != row["context_bits"]
+
+    period = [0, 0, 1]
+    write_temporal_steps(trace, [(period[i % 3],) for i in range(103)])
+    periodic = parse(run(args.eval, mode, 72, 1, 30, 0, 2, 0, 4, trace))
+    assert (periodic["status"], periodic["fitted_period"], periodic["scored_symbols"]) == ("valid", "3", "19")
+    assert isclose(float(periodic["periodic_bits"]), 19 * log2(124 / 123), rel_tol=0, abs_tol=1e-12)
+    assert float(periodic["persistence_bits"]) > float(periodic["periodic_bits"])
+
+    trace.write_bytes(data)
+    short = parse(run(args.eval, mode, 40, 1, 11, 1, 3, 1, 4, trace))
+    assert (short["status"], short["reason"]) == ("insufficient_data", "too_few_context_symbols")
+    assert not short["context_bits"] and not short["scored_symbols"]
+    assert run(args.eval, mode, *args4, 2, trace, code=2) == ""
+    trace.write_bytes(data[:-1])
+    assert run(args.eval, mode, *args4, 4, trace, code=1) == ""
+    return {
+        "trace_sha256": hashlib.sha256(data).hexdigest(),
+        "report_sha256": hashlib.sha256(reference.encode()).hexdigest(),
+        "scored_symbols": int(row["scored_symbols"]),
+        "period_three_reference_lag": 6,
+    }
+
+
 def check_categorical_temporal(args, directory):
     trace = directory / "categorical-temporal.cltr"
     frames = [[9, 3, 0], [9, 9, 0], [700, 701, 0], [9, 3, 0], [100, 9, 0], [800, 801, 0]]
@@ -2918,6 +2985,7 @@ def check(args, directory):
         "categorical_heldout": check_categorical_heldout(args, directory),
         "categorical_temporal": check_categorical_temporal(args, directory),
         "context_trace": check_context_trace(args, directory),
+        "context_horizon": check_context_horizon(args, directory),
         "categorical_motif": check_categorical_motif(args, directory),
         "categorical_motif_dictionary": check_categorical_motif_dictionary(args, directory),
         "categorical_motif_heldout": check_categorical_motif_heldout(args, directory),

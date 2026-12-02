@@ -123,9 +123,18 @@ TemporalCategoricalResult score_categorical_temporal(IObservationSource& source,
 TemporalCategoricalContextResult score_categorical_context_temporal(
     IObservationSource& source, TemporalCategoricalContextSplit split,
     std::size_t alphabet_size, std::size_t maximum_depth) {
+    return score_categorical_context_temporal(source, split, alphabet_size, maximum_depth, 1);
+}
+
+TemporalCategoricalContextResult score_categorical_context_temporal(
+    IObservationSource& source, TemporalCategoricalContextSplit split,
+    std::size_t alphabet_size, std::size_t maximum_depth, std::size_t horizon) {
     if (!alphabet_size || alphabet_size > categorical_context_max_alphabet ||
         maximum_depth > categorical_context_max_depth) {
         throw Error(ErrorCode::invalid, "invalid categorical context alphabet size or depth");
+    }
+    if (!supported_categorical_context_horizon(horizon)) {
+        throw Error(ErrorCode::invalid, "categorical context horizon must be 1 or 4");
     }
     std::vector<TypeId> series;
     const TemporalCategoricalSplit window{split.train_snapshots, split.guard_snapshots, split.test_snapshots, 1};
@@ -141,7 +150,7 @@ TemporalCategoricalContextResult score_categorical_context_temporal(
         const auto symbols = std::span(series);
         auto scored = score_categorical_context(symbols.first(split.train_snapshots),
                                                 symbols.last(split.test_snapshots),
-                                                alphabet_size, maximum_depth);
+                                                alphabet_size, maximum_depth, horizon);
         result.status = scored.status;
         result.reason = scored.reason;
         result.costs = std::move(scored.costs);
