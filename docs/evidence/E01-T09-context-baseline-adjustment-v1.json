@@ -1,0 +1,7 @@
+{
+  "periodic_excess_entropy_bits": 0.18872187554086717,
+  "periodic_gain_bits_per_symbol": -0.501394163037771,
+  "periodic_simple_entropy_bits": 0.8112781244591328,
+  "report_sha256": "3cdb2e3482b72fac63b6f6cc86a0513b81c31f609fc64918d89951750380759a",
+  "trace_sha256": "3f5e7e2775846dfa30576d0904be72c9189c28bc2199c2b4f3dfb2ba407a603d"
+}

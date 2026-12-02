@@ -82,6 +82,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [One- and four-step categorical forecasts](docs/E01-T09-context-horizon.md)
 - [Predictive-state occupancy for categorical contexts](docs/E01-T09-context-states.md)
 - [Predictive-state threshold calibration](docs/E01-T09-context-state-calibration.md)
+- [Baseline-adjusted predictive-state entropy](docs/E01-T09-context-baseline-adjustment.md)
 - [Typed trace provenance verification](docs/E00-provenance-results.md)
 - [Relational attribute verification](docs/E00-attributes-results.md)
 - [Tier-0 metric registry verification](docs/E01-registry-results.md)

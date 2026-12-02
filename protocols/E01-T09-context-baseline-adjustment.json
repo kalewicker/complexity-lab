@@ -1,0 +1,16 @@
+{
+  "protocol": "E01-T09-context-baseline-adjustment-v1",
+  "scope": "engineering comparison of context and simple predictive-state occupancy",
+  "baseline_choice": "minimum total held-out loss across IID, persistence and periodic, with ties in that order",
+  "occupancy": "use only held-out targets assigned to a known context state for both entropies",
+  "simple_states": {
+    "iid": "one distribution",
+    "lags": "one distribution per reference label, merging all if their pairwise Jensen–Shannon divergence is at most the context threshold"
+  },
+  "diagnostic": "max(0, known context entropy minus known simple entropy); blank when no context assignment is known",
+  "fixtures": [
+    "alternation with matching entropies", "period-four word with positive raw entropy difference and negative forecast gain",
+    "unknown contexts with a matched denominator", "all unknown and broad threshold"
+  ],
+  "limits": "engineering diagnostic; no calibrated support or D claim"
+}

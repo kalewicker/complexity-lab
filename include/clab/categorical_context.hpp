@@ -17,6 +17,9 @@ struct CategoricalContextStates {
     std::vector<std::size_t> target_counts;
     std::size_t unknown_targets{};
     std::optional<double> known_entropy_bits;
+    std::string_view simple_baseline;
+    std::optional<double> simple_entropy_bits;
+    std::optional<double> excess_entropy_bits;
 };
 
 struct CategoricalContextCosts {

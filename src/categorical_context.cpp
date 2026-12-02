@@ -88,22 +88,41 @@ CategoricalContextStates cluster_contexts(std::map<Context, Frequencies>& contex
             representatives.push_back(counts);
         }
     }
-    return {eligible.size(), std::vector<std::size_t>(representatives.size()), 0, std::nullopt};
+    CategoricalContextStates states;
+    states.supported_contexts = eligible.size();
+    states.target_counts.resize(representatives.size());
+    return states;
 }
 
 struct LagPredictor {
     std::size_t lag;
     double match_bits, mismatch_bits, training_bits;
+    double match_probability, other_probability;
+    bool uniform;
 
     double bits(std::span<const TypeId> input, std::size_t i) const {
         return input[i] == input[i - lag] ? match_bits : mismatch_bits;
+    }
+
+    bool has_distinct_states(double radius) const {
+        if (uniform) {
+            return false;
+        }
+        if (radius == 0) {
+            return true;
+        }
+        // Changing the reference label swaps exactly two probabilities.
+        const auto midpoint = (match_probability + other_probability) / 2;
+        const auto divergence = match_probability * std::log2(match_probability / midpoint) +
+                                other_probability * std::log2(other_probability / midpoint);
+        return divergence > radius;
     }
 };
 
 LagPredictor fit_lag(std::span<const TypeId> training, std::size_t lag, std::size_t alphabet,
                      std::size_t first_target = max_period) {
     if (alphabet == 1) {
-        return {lag, 0, 0, 0};
+        return {lag, 0, 0, 0, 1, 0, true};
     }
     const auto trials = training.size() - first_target;
     std::size_t matches = 0;
@@ -114,9 +133,11 @@ LagPredictor fit_lag(std::span<const TypeId> training, std::size_t lag, std::siz
     const auto match = (static_cast<double>(matches) + 0.5) / denominator;
     const auto mismatch = (static_cast<double>(trials - matches) + 0.5) / denominator;
     const auto match_bits = -std::log2(match);
-    const auto mismatch_bits = -std::log2(mismatch / static_cast<double>(alphabet - 1));
+    const auto other_probability = mismatch / static_cast<double>(alphabet - 1);
+    const auto mismatch_bits = -std::log2(other_probability);
     return {lag, match_bits, mismatch_bits,
-            static_cast<double>(matches) * match_bits + static_cast<double>(trials - matches) * mismatch_bits};
+            static_cast<double>(matches) * match_bits + static_cast<double>(trials - matches) * mismatch_bits,
+            match, other_probability, alphabet * (2 * matches + 1) == 2 * (trials + 1)};
 }
 
 double lag_loss(const LagPredictor& model, std::span<const TypeId> input, std::size_t first_target) {
@@ -125,6 +146,17 @@ double lag_loss(const LagPredictor& model, std::span<const TypeId> input, std::s
         bits += model.bits(input, i);
     }
     return bits;
+}
+
+double occupancy_entropy(std::span<const std::size_t> counts, std::size_t known) {
+    double entropy = 0;
+    for (const auto count : counts) {
+        if (count) {
+            const auto fraction = static_cast<double>(count) / static_cast<double>(known);
+            entropy -= fraction * std::log2(fraction);
+        }
+    }
+    return entropy;
 }
 }
 
@@ -205,7 +237,9 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
     costs.persistence_bits = lag_loss(persistence, test, first_target);
     // Step back whole periods until the target phase falls within the observed history.
     const auto phase_lag = ((horizon + periodic.lag - 1) / periodic.lag) * periodic.lag;
-    costs.periodic_bits = lag_loss(fit_lag(training, phase_lag, alphabet_size, first_target), test, first_target);
+    const auto phase_model = fit_lag(training, phase_lag, alphabet_size, first_target);
+    costs.periodic_bits = lag_loss(phase_model, test, first_target);
+    std::array<std::size_t, categorical_context_max_alphabet> persistence_counts{}, periodic_counts{};
     for (std::size_t i = first_target; i < test.size(); ++i) {
         const auto label = test[i];
         costs.iid_bits += iid.bits(label, alphabet_size);
@@ -224,21 +258,40 @@ CategoricalContextResult score_categorical_context(std::span<const TypeId> train
         if (costs.states) {
             if (chosen->state) {
                 ++costs.states->target_counts[*chosen->state];
+                ++persistence_counts[test[i - persistence.lag]];
+                ++periodic_counts[test[i - phase_model.lag]];
             } else {
                 ++costs.states->unknown_targets;
             }
         }
     }
-    if (costs.states && costs.states->unknown_targets < costs.scored_symbols) {
-        const auto known = static_cast<double>(costs.scored_symbols - costs.states->unknown_targets);
-        double entropy = 0;
-        for (const auto count : costs.states->target_counts) {
-            if (count) {
-                const auto proportion = static_cast<double>(count) / known;
-                entropy -= proportion * std::log2(proportion);
-            }
+    if (costs.states) {
+        auto& states = *costs.states;
+        const auto best = std::min({costs.iid_bits, costs.persistence_bits, costs.periodic_bits});
+        const LagPredictor* lag = nullptr;
+        std::span<std::size_t> counts;
+        if (best == costs.iid_bits) {
+            states.simple_baseline = "iid";
+        } else if (best == costs.persistence_bits) {
+            states.simple_baseline = "persistence";
+            lag = &persistence;
+            counts = persistence_counts;
+        } else {
+            states.simple_baseline = "periodic";
+            lag = &phase_model;
+            counts = periodic_counts;
         }
-        costs.states->known_entropy_bits = entropy;
+        const auto known = costs.scored_symbols - states.unknown_targets;
+        if (known) {
+            const auto radius = static_cast<double>(*state_js_millibits) / 1000;
+            states.known_entropy_bits = occupancy_entropy(states.target_counts, known);
+            states.simple_entropy_bits = 0;
+            if (lag && lag->has_distinct_states(radius)) {
+                std::ranges::sort(counts);
+                states.simple_entropy_bits = occupancy_entropy(counts, known);
+            }
+            states.excess_entropy_bits = std::max(0.0, *states.known_entropy_bits - *states.simple_entropy_bits);
+        }
     }
     return {MetricStatus::valid, "", costs};
 }

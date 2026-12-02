@@ -30,6 +30,7 @@ score_categorical_temporal(IObservationSource& source, TemporalCategoricalSplit 
 inline constexpr std::string_view temporal_categorical_context_id = "categorical.context_one_step.v1";
 inline constexpr std::string_view temporal_categorical_context_horizon_id = "categorical.context_horizon.v1";
 inline constexpr std::string_view temporal_categorical_context_states_id = "categorical.context_states.v1";
+inline constexpr std::string_view temporal_categorical_context_adjustment_id = "categorical.context_adjustment.v1";
 
 struct TemporalCategoricalContextSplit {
     std::size_t train_snapshots{}, guard_snapshots{}, test_snapshots{}, site{};

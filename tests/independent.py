@@ -1676,6 +1676,71 @@ def check_context_states(args, directory):
     }
 
 
+def check_context_adjustment(args, directory):
+    trace = directory / "context-adjustment.cltr"
+    mode = "--categorical-context-adjustment"
+    fields = {"simple_baseline", "simple_entropy_bits", "excess_entropy_bits"}
+
+    def report(training, test, alphabet=2, depth=2, threshold=20, horizon=1):
+        labels = training + [99] + test
+        data = write_temporal_steps(trace, [(label,) for label in labels])
+        flags = (len(training), 1, len(test), 0, alphabet, depth, horizon, threshold)
+        output = run(args.eval, mode, *flags, trace)
+        row, = csv.DictReader(io.StringIO(output))
+        assert None not in row and None not in row.values(), row
+        prior, = csv.DictReader(io.StringIO(run(args.eval, "--categorical-context-states", *flags, trace)))
+        assert {k: v for k, v in row.items() if k not in fields | {"code_id"}} == {
+            k: v for k, v in prior.items() if k != "code_id"
+        }
+        return row, data, output
+
+    alternating, _, _ = report([0, 1] * 128, [0, 1] * 36)
+    assert (alternating["simple_baseline"], alternating["known_state_entropy_bits"],
+            alternating["simple_entropy_bits"], alternating["excess_entropy_bits"]) == (
+        "persistence", "1", "1", "0",
+    )
+    periodic = [0, 0, 0, 1]
+    row, data, output = report(periodic * 128, periodic * 18)
+    assert row["status"] == "valid" and row["code_id"] == "categorical.context_adjustment.v1"
+    assert (row["simple_baseline"], row["fitted_period"], row["known_state_entropy_bits"]) == ("periodic", "4", "1")
+    simple = -sum(p * log2(p) for p in (3/4, 1/4))
+    assert isclose(float(row["simple_entropy_bits"]), simple, rel_tol=0, abs_tol=1e-12)
+    assert isclose(float(row["excess_entropy_bits"]), 1 - simple, rel_tol=0, abs_tol=1e-12)
+    assert float(row["gain_bits_per_symbol"]) < 0
+    renamed, _, _ = report([1 - x for x in periodic * 128], [1 - x for x in periodic * 18])
+    assert renamed == row
+
+    test = periodic * 18
+    test[9] = 2
+    partial, _, _ = report(periodic * 128, test, alphabet=3)
+    assert partial["simple_baseline"] == "periodic" and partial["unknown_targets"] == "1"
+    known_baseline = Counter(test[i - 4] for i in range(8, len(test)) if test[i - 1] != 2)
+    known = sum(known_baseline.values())
+    assert int(partial["known_targets"]) == known
+    baseline_entropy = -sum((n / known) * log2(n / known) for n in known_baseline.values())
+    assert isclose(float(partial["simple_entropy_bits"]), baseline_entropy, rel_tol=0, abs_tol=1e-12)
+    all_unknown, _, _ = report(periodic * 128, periodic * 18, depth=0)
+    assert all_unknown["simple_baseline"] == "periodic" and all_unknown["known_targets"] == "0"
+    assert not all_unknown["simple_entropy_bits"] and not all_unknown["excess_entropy_bits"]
+    merged, _, _ = report(periodic * 128, periodic * 18, threshold=1000)
+    assert (merged["known_state_entropy_bits"], merged["simple_entropy_bits"], merged["excess_entropy_bits"]) == (
+        "0", "0", "0",
+    )
+    singleton, _, _ = report([0] * 100, [0] * 12, alphabet=1)
+    assert (singleton["simple_baseline"], singleton["simple_entropy_bits"], singleton["excess_entropy_bits"]) == (
+        "iid", "0", "0",
+    )
+    short, _, _ = report(periodic * 128, periodic)
+    assert short["status"] == "insufficient_data" and not any(short[key] for key in fields)
+    return {
+        "trace_sha256": hashlib.sha256(data).hexdigest(),
+        "report_sha256": hashlib.sha256(output.encode()).hexdigest(),
+        "periodic_simple_entropy_bits": float(row["simple_entropy_bits"]),
+        "periodic_excess_entropy_bits": float(row["excess_entropy_bits"]),
+        "periodic_gain_bits_per_symbol": float(row["gain_bits_per_symbol"]),
+    }
+
+
 def check_categorical_temporal(args, directory):
     trace = directory / "categorical-temporal.cltr"
     frames = [[9, 3, 0], [9, 9, 0], [700, 701, 0], [9, 3, 0], [100, 9, 0], [800, 801, 0]]
@@ -3071,6 +3136,7 @@ def check(args, directory):
         "context_trace": check_context_trace(args, directory),
         "context_horizon": check_context_horizon(args, directory),
         "context_states": check_context_states(args, directory),
+        "context_adjustment": check_context_adjustment(args, directory),
         "categorical_motif": check_categorical_motif(args, directory),
         "categorical_motif_dictionary": check_categorical_motif_dictionary(args, directory),
         "categorical_motif_heldout": check_categorical_motif_heldout(args, directory),
