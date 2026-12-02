@@ -1,0 +1,86 @@
+{
+  "by_bits": {
+    "16": {
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 0,
+        "ordered_outside_tolerance": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 6
+      },
+      "transitions_from_reference": {
+        "within_tolerance->within_tolerance": 6
+      }
+    },
+    "2": {
+      "outcomes": {
+        "collapsed": 2,
+        "misordered": 1,
+        "ordered_outside_tolerance": 3,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 0
+      },
+      "transitions_from_reference": {
+        "within_tolerance->collapsed": 2,
+        "within_tolerance->misordered": 1,
+        "within_tolerance->ordered_outside_tolerance": 3
+      }
+    },
+    "4": {
+      "outcomes": {
+        "collapsed": 1,
+        "misordered": 1,
+        "ordered_outside_tolerance": 4,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 0
+      },
+      "transitions_from_reference": {
+        "within_tolerance->collapsed": 1,
+        "within_tolerance->misordered": 1,
+        "within_tolerance->ordered_outside_tolerance": 4
+      }
+    },
+    "6": {
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 1,
+        "ordered_outside_tolerance": 3,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 2
+      },
+      "transitions_from_reference": {
+        "within_tolerance->misordered": 1,
+        "within_tolerance->ordered_outside_tolerance": 3,
+        "within_tolerance->within_tolerance": 2
+      }
+    },
+    "8": {
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 0,
+        "ordered_outside_tolerance": 2,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 4
+      },
+      "transitions_from_reference": {
+        "within_tolerance->ordered_outside_tolerance": 2,
+        "within_tolerance->within_tolerance": 4
+      }
+    }
+  },
+  "cross_depth_receipt_rejected": true,
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "independently_checked_baseline_costs": 300,
+  "independently_checked_projections": 60,
+  "missing_pair_kept_as_unstarted": true,
+  "pairs": 30,
+  "projector_sha256": "fa7b362a859fa5d81e19fb3d0bdc45bcddbd2d27afeb6da989e267ea14d1b341",
+  "protocol_sha256": "6c708c36aac972521ca80bf586f448bb2ba70b46569afbc7eb82863628b72d08",
+  "read_only_audit_matches_report": true,
+  "report_sha256": "ddc9afed55f428ce06bdccc81a684710f719d44aaeb6033f4e38bf76c4fe307a"
+}

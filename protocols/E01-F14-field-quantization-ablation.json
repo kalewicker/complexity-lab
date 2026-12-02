@@ -1,0 +1,24 @@
+{
+  "protocol": "E01-F14-field-quantization-ablation-v1",
+  "parent_protocol_sha256": "b7ed79a021e5cfb7ec4057757dbbc07f27f451b6ec7c50edcf9e7ffe85dd66b5",
+  "grid_sites": {"smoke": [32], "ablation": [64, 128, 256]},
+  "amplitudes": [[1, 4], [1, 16], [1, 64]],
+  "origin": [1, 4],
+  "origin_placements": {"from_edge": [0, 1], "across_edge": [1, 2]},
+  "bits": [2, 4, 6, 8, 16],
+  "reference_bits": 16,
+  "field": "origin + amplitude * (parent triangle wave - origin placement), same sampled grids and analytic lag for both frequencies",
+  "decision": {
+    "collapsed": "constant projection has undefined lag correlation",
+    "within_tolerance": "both projected values meet the parent correlation tolerance and preserve the parent ordering",
+    "ordered_outside_tolerance": "projected ordering holds but at least one correlation exceeds the tolerance",
+    "misordered": "both correlations exist but fail the strict parent ordering"
+  },
+  "report": {
+    "cost": "exact minimum over five categorical encodings per field, including family, header and model bits",
+    "paired": "same grids, native amplitudes and placements at every depth; compare each score and cost with its 16-bit reference",
+    "coverage": "retain every pair; report unresolved and unstarted separately from completed collapsed projections"
+  },
+  "timeout_seconds_per_subprocess": 20,
+  "limits": "fixed analytic panels and categorical code costs; no inference about native dynamics or structural scoring"
+}
