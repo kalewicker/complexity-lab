@@ -1,0 +1,189 @@
+{
+  "by_alphabet": {
+    "iid": {
+      "16": {
+        "median_elapsed_ms": 6.1340625,
+        "median_gain_bits_per_symbol": -0.04088082782068783,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          10073,
+          7
+        ]
+      },
+      "2": {
+        "median_elapsed_ms": 5.9386875,
+        "median_gain_bits_per_symbol": -0.0009283661636848098,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          10080
+        ]
+      },
+      "32": {
+        "median_elapsed_ms": 6.7159585,
+        "median_gain_bits_per_symbol": -0.17067424509238682,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          10080,
+          0
+        ]
+      },
+      "8": {
+        "median_elapsed_ms": 6.07525,
+        "median_gain_bits_per_symbol": -0.08234563395895439,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          10080
+        ]
+      }
+    },
+    "second_order": {
+      "16": {
+        "median_elapsed_ms": 6.3475205,
+        "median_gain_bits_per_symbol": -0.05043070812480225,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          10075,
+          5
+        ]
+      },
+      "2": {
+        "median_elapsed_ms": 5.868354,
+        "median_gain_bits_per_symbol": 0.2044570975129988,
+        "status": {
+          "negative": 0,
+          "positive": 20,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          10080
+        ]
+      },
+      "32": {
+        "median_elapsed_ms": 6.8329585,
+        "median_gain_bits_per_symbol": -0.16837541872994521,
+        "status": {
+          "negative": 20,
+          "positive": 0,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          10080,
+          0
+        ]
+      },
+      "8": {
+        "median_elapsed_ms": 6.2164585,
+        "median_gain_bits_per_symbol": 0.1621318917420888,
+        "status": {
+          "negative": 0,
+          "positive": 20,
+          "unresolved": 0,
+          "unstarted": 0
+        },
+        "used_depths": [
+          0,
+          0,
+          10080
+        ]
+      }
+    }
+  },
+  "contrasts_from_reference": {
+    "iid": {
+      "16": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 20
+        },
+        "verified_pairs": 20
+      },
+      "32": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 20
+        },
+        "verified_pairs": 20
+      },
+      "8": {
+        "from_alphabet": 2,
+        "transitions": {
+          "negative->negative": 20
+        },
+        "verified_pairs": 20
+      }
+    },
+    "second_order": {
+      "16": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->negative": 20
+        },
+        "verified_pairs": 20
+      },
+      "32": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->negative": 20
+        },
+        "verified_pairs": 20
+      },
+      "8": {
+        "from_alphabet": 2,
+        "transitions": {
+          "positive->positive": 20
+        },
+        "verified_pairs": 20
+      }
+    }
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "ledger_sha256": "c8aefab14a7e04916ed2ea86d2707b1b4eb9fcdea3b1b4a8966ab30dc828ee78",
+  "manifest_sha256": "7af775a9774e799b6be191bc094d774588d10f928e7d028b8309d9575f1700f2",
+  "matched_targets": {
+    "count": 504,
+    "first_zero_based_index": 4105
+  },
+  "mode": "development",
+  "protocol_sha256": "e82c2fd68f6617db8ff6e78e9e01760297655c656174eae932b49e068c9bfc7b",
+  "registration_commit": "bceaaa20c45bc10e6c1a69349d11af2bee013495",
+  "report_sha256": "300b549b4f6f60aadb0dac67e62b36fd0b16dd0d1f18da3af1fb8d84e265a28b",
+  "verified_scores": 160,
+  "worlds": 40
+}
