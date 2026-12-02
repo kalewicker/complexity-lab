@@ -1,0 +1,153 @@
+{
+  "by_bits": {
+    "16": {
+      "cost_change_from_16_bits": {
+        "equal": 36,
+        "higher": 0,
+        "lower": 0,
+        "maximum": 0,
+        "minimum": 0
+      },
+      "maximum_defined_correlation_error": 0.0003654970760233918,
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 0,
+        "ordered_outside_tolerance": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 18
+      },
+      "selected_families": {
+        "iid_enumerative": 36
+      },
+      "tied_correlations": 0,
+      "transitions_from_reference": {
+        "within_tolerance->within_tolerance": 18
+      }
+    },
+    "2": {
+      "cost_change_from_16_bits": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 36,
+        "maximum": -1296,
+        "minimum": -6050
+      },
+      "maximum_defined_correlation_error": 0.7033730158730159,
+      "outcomes": {
+        "collapsed": 6,
+        "misordered": 3,
+        "ordered_outside_tolerance": 9,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 0
+      },
+      "selected_families": {
+        "iid_enumerative": 6,
+        "run_length": 9,
+        "uniform": 21
+      },
+      "tied_correlations": 3,
+      "transitions_from_reference": {
+        "within_tolerance->collapsed": 6,
+        "within_tolerance->misordered": 3,
+        "within_tolerance->ordered_outside_tolerance": 9
+      }
+    },
+    "4": {
+      "cost_change_from_16_bits": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 36,
+        "maximum": -1104,
+        "minimum": -6050
+      },
+      "maximum_defined_correlation_error": 0.7033730158730159,
+      "outcomes": {
+        "collapsed": 3,
+        "misordered": 3,
+        "ordered_outside_tolerance": 6,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 6
+      },
+      "selected_families": {
+        "iid_enumerative": 14,
+        "run_length": 10,
+        "uniform": 12
+      },
+      "tied_correlations": 3,
+      "transitions_from_reference": {
+        "within_tolerance->collapsed": 3,
+        "within_tolerance->misordered": 3,
+        "within_tolerance->ordered_outside_tolerance": 6,
+        "within_tolerance->within_tolerance": 6
+      }
+    },
+    "6": {
+      "cost_change_from_16_bits": {
+        "equal": 0,
+        "higher": 0,
+        "lower": 36,
+        "maximum": -570,
+        "minimum": -5992
+      },
+      "maximum_defined_correlation_error": 0.7033730158730159,
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 3,
+        "ordered_outside_tolerance": 3,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 12
+      },
+      "selected_families": {
+        "iid_enumerative": 24,
+        "run_length": 9,
+        "uniform": 3
+      },
+      "tied_correlations": 3,
+      "transitions_from_reference": {
+        "within_tolerance->misordered": 3,
+        "within_tolerance->ordered_outside_tolerance": 3,
+        "within_tolerance->within_tolerance": 12
+      }
+    },
+    "8": {
+      "cost_change_from_16_bits": {
+        "equal": 8,
+        "higher": 0,
+        "lower": 28,
+        "maximum": 0,
+        "minimum": -5708
+      },
+      "maximum_defined_correlation_error": 0.027798507462686566,
+      "outcomes": {
+        "collapsed": 0,
+        "misordered": 0,
+        "ordered_outside_tolerance": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "within_tolerance": 18
+      },
+      "selected_families": {
+        "iid_enumerative": 30,
+        "run_length": 6
+      },
+      "tied_correlations": 0,
+      "transitions_from_reference": {
+        "within_tolerance->within_tolerance": 18
+      }
+    }
+  },
+  "evaluator_sha256": "97c871e51d2a30569f26c68061e90a48183c67ccfb38b4c73bf015316a2efec0",
+  "field_pairs": 90,
+  "ledger_sha256": "8afaef965982bf496a46c8b52683a09128952e0404fc4bbbc83fb827280b04bb",
+  "manifest_sha256": "1dcc4f0c714be44a8a3db93b1a10e1a79e94f1b413f450b241e64a173ed07236",
+  "projector_sha256": "fa7b362a859fa5d81e19fb3d0bdc45bcddbd2d27afeb6da989e267ea14d1b341",
+  "protocol_sha256": "6c708c36aac972521ca80bf586f448bb2ba70b46569afbc7eb82863628b72d08",
+  "registration_commit": "8fd194df855c617749e63437735c1247bd48b723",
+  "report_sha256": "4b34242c48b10a531b32e796cfc781ad6beacad4d0bc21113070ced08758f71c",
+  "verified_baseline_costs": 900,
+  "verified_projections": 180
+}

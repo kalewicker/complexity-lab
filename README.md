@@ -75,6 +75,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)
 - [F14 field precision and grid refinement](docs/E01-F14-field-precision.md)
+- [F14 field quantization and code cost ablation](docs/E01-F14-field-quantization-ablation.md)
 - [F19 trace failures and unavailable scores](docs/E01-F19-trace-availability.md)
 - [F23 deterministic transport invariance](docs/E01-F23-transport-invariance.md)
 - [One-step categorical context prediction](docs/E01-T09-categorical-context.md)
