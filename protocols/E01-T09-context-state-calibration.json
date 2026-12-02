@@ -1,0 +1,28 @@
+{
+  "protocol": "E01-T09-context-state-calibration-v1",
+  "scorer": "categorical.context_states.v1",
+  "window": {"train": 1024, "guard": 1, "test": 512, "site": 0, "alphabet": 2, "depth": 2, "horizon": 1},
+  "population": {
+    "strata": ["iid", "sticky"],
+    "generator": "sha256-counter rejection sampler; one fair initial bit; subsequent iid fair bits or sticky transitions that flip with probability 1/8",
+    "seed_namespace": "<protocol>\n<mode>\n<stratum>\n<index>\n",
+    "smoke_per_stratum": 2,
+    "development_per_stratum": 64,
+    "validation_per_stratum": 350
+  },
+  "threshold_millibits": [0, 1, 2, 5, 10, 20, 50, 100, 200, 500],
+  "decision": {
+    "maximum_unknown_fraction": [1, 10],
+    "minimum_sticky_state_share_of_known": [1, 5],
+    "minimum_development_iid_passes": 61,
+    "minimum_development_sticky_passes": 58,
+    "selection": "smallest qualifying threshold; validation unavailable if none qualifies",
+    "family_error": [1, 20],
+    "maximum_iid_failure_rate": [1, 10],
+    "minimum_sticky_success_rate": [4, 5],
+    "minimum_required_validation_iid_passes": 327,
+    "minimum_required_validation_sticky_passes": 295
+  },
+  "execution": {"timeout_seconds_per_score": 20},
+  "limits": "population calls concern one versus two occupied predictive states at one depth, horizon and budget; no per-context semantic recovery, baseline complexity adjustment or D claim"
+}

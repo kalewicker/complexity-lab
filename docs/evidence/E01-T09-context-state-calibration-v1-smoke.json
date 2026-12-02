@@ -1,0 +1,49 @@
+{
+  "development_unstarted": 128,
+  "passes": {
+    "0": {
+      "iid": 0,
+      "sticky": 0
+    },
+    "1": {
+      "iid": 2,
+      "sticky": 0
+    },
+    "10": {
+      "iid": 2,
+      "sticky": 1
+    },
+    "100": {
+      "iid": 2,
+      "sticky": 2
+    },
+    "2": {
+      "iid": 2,
+      "sticky": 1
+    },
+    "20": {
+      "iid": 2,
+      "sticky": 2
+    },
+    "200": {
+      "iid": 2,
+      "sticky": 2
+    },
+    "5": {
+      "iid": 2,
+      "sticky": 1
+    },
+    "50": {
+      "iid": 2,
+      "sticky": 2
+    },
+    "500": {
+      "iid": 2,
+      "sticky": 0
+    }
+  },
+  "protocol_sha256": "2ccd3b11ac229f88d5a01c869b8af5685085e174d3c89b1b30d2cb4e172af940",
+  "report_sha256": "75e92759278fcc2a717e085d3dcced09b2d26aea31e6589374758bc2a84a74bc",
+  "validation_unstarted": 700,
+  "worlds_per_stratum": 2
+}
