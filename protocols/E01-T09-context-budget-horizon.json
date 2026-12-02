@@ -1,0 +1,23 @@
+{
+  "protocol": "E01-T09-context-budget-horizon-v1",
+  "parent_protocol_sha256": "88ea23afecafd13dca54812a9c6022c94c57a1cda3b4e119b05a59ba8ad9ff7b",
+  "scope": "matched descriptive ablation of the fixed gain and excess-entropy gate",
+  "training_snapshots": [64, 256, 1024],
+  "windows": [
+    {"horizon": 1, "guard": 4, "test": 509},
+    {"horizon": 4, "guard": 1, "test": 512}
+  ],
+  "matched_targets": {"first_zero_based_index": 1036, "count": 501},
+  "population": {
+    "smoke_per_stratum": 2,
+    "ablation_per_stratum": 48,
+    "seed_namespace": "<protocol>\n<mode>\n<stratum>\n<index>\n",
+    "matching": "reuse one parent-generator sequence within world; truncate only the beginning for shorter training"
+  },
+  "report": {
+    "cells": "fixed-denominator calls and unavailable outcomes by stratum, budget and horizon",
+    "contrasts": "paired status transitions relative to 1024 training snapshots within horizon; paired one-to-four-step transitions within budget",
+    "runtime": "median elapsed subprocess milliseconds over successful invocations per cell, including process and trace overhead"
+  },
+  "limits": "descriptive fixed-seed panel; does not update the parent calibration or specify confirmation bounds"
+}

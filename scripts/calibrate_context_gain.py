@@ -33,9 +33,8 @@ def roster(mode):
             yield {"id": f"{stratum}-{i:03}", "stratum": stratum, "seed": sha256(namespace.encode()).hexdigest()}
 
 
-def world_trace(slot):
+def binary_labels(slot, size):
     rng = FrameRandom(slot["seed"])
-    size = WINDOW["train"] + WINDOW["guard"] + WINDOW["test"]
     stratum = slot["stratum"]
     if stratum == "iid":
         labels = [rng.below(2) for _ in range(size)]
@@ -53,11 +52,20 @@ def world_trace(slot):
                 numerator = (1, 5, 7, 3)[2 * labels[-2] + labels[-1]]
                 label = int(rng.below(8) < numerator)
             labels.append(label)
+    return labels
+
+
+def encode_world(slot, labels):
     data = bytearray(header(META | {"run_id": slot["id"]}))
     for i, label in enumerate(labels):
         data.extend(chunk(1, i, i, i, struct.pack("<I", label)))
-    data.extend(chunk(0, size, size - 1, size - 1))
+    data.extend(chunk(0, len(labels), len(labels) - 1, len(labels) - 1))
     return data
+
+
+def world_trace(slot):
+    size = WINDOW["train"] + WINDOW["guard"] + WINDOW["test"]
+    return encode_world(slot, binary_labels(slot, size))
 
 
 def call(row):

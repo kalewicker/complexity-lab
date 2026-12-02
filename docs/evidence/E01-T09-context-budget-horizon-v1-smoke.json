@@ -1,0 +1,51 @@
+{
+  "matched_targets": 501,
+  "protocol_sha256": "608b62f599c05effd7b60ab8414b40cbec680f65ed2e72b3c01d10d0fb862bc1",
+  "report_sha256": "c9fde3012aabf1df8386238cec5afb3b9bcece31131946a92802cb86b0c47fba",
+  "scores": 48,
+  "second_order": {
+    "train_1024_h1": {
+      "median_elapsed_ms": 3.640708,
+      "negative": 0,
+      "positive": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "train_1024_h4": {
+      "median_elapsed_ms": 3.3491665,
+      "negative": 2,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "train_256_h1": {
+      "median_elapsed_ms": 3.3018125,
+      "negative": 0,
+      "positive": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "train_256_h4": {
+      "median_elapsed_ms": 3.394042,
+      "negative": 2,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "train_64_h1": {
+      "median_elapsed_ms": 3.850646,
+      "negative": 0,
+      "positive": 0,
+      "unresolved": 2,
+      "unstarted": 0
+    },
+    "train_64_h4": {
+      "median_elapsed_ms": 3.1663335,
+      "negative": 0,
+      "positive": 0,
+      "unresolved": 2,
+      "unstarted": 0
+    }
+  },
+  "worlds": 8
+}
