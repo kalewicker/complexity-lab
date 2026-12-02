@@ -47,18 +47,20 @@ def world_trace(slot):
     return data
 
 
-def case_decision(report, slot, threshold):
+def checked_state_row(report, slot, threshold, protocol=PROTOCOL):
     if report["exit"] != 0:
         raise ValueError(report.get("error") or report.get("stderr", "").strip() or "evaluator failed")
     row, = csv.DictReader(io.StringIO(report["stdout"]))
     if (None in row or None in row.values() or row["status"] != "valid" or row["reason"]
-            or row["run_id"] != slot["id"] or row["code_id"] != PROTOCOL["scorer"]):
+            or row["run_id"] != slot["id"] or row["code_id"] != protocol["scorer"]):
         raise ValueError("unexpected scorer status or identity")
+    window = protocol["window"]
+    args = tuple(window[key] for key in ("train", "guard", "test", "site", "alphabet", "depth", "horizon"))
     expected = dict(zip(("train_seen", "guard_seen", "test_seen", "site", "alphabet_size",
-                         "maximum_depth", "horizon", "state_js_millibits"), (*ARGUMENTS, threshold)))
-    test_start = WINDOW["train"] + WINDOW["guard"]
-    for anchor, stamp in (("train_end", WINDOW["train"] - 1), ("test_start", test_start),
-                          ("test_end", test_start + WINDOW["test"] - 1)):
+                         "maximum_depth", "horizon", "state_js_millibits"), (*args, threshold)))
+    test_start = window["train"] + window["guard"]
+    for anchor, stamp in (("train_end", window["train"] - 1), ("test_start", test_start),
+                          ("test_end", test_start + window["test"] - 1)):
         expected.update({f"{anchor}_{key}": stamp for key in ("sequence", "time", "work")})
     if any(int(row[key]) != value for key, value in expected.items()):
         raise ValueError("scorer arguments or realized windows differ from registration")
@@ -68,10 +70,10 @@ def case_decision(report, slot, threshold):
     )
     counts = list(map(int, row["state_target_counts"].split()))
     depths = list(map(int, row["context_depth_counts"].split()))
-    if (scored != WINDOW["test"] - 8 or len(counts) != trained or not 0 <= trained <= supported
+    if (scored != window["test"] - 7 - window["horizon"] or len(counts) != trained or not 0 <= trained <= supported
             or sum(counts) != known or known + unknown != scored or unknown < 0 or any(count < 0 for count in counts)
             or len(depths) != 9 or depths[0] != unknown or sum(depths) != scored
-            or any(depths[WINDOW["depth"] + 1:]) or any(count < 0 for count in depths)
+            or any(depths[window["depth"] + 1:]) or any(count < 0 for count in depths)
             or not isclose(float(row["unknown_fraction"]), unknown / scored, rel_tol=0, abs_tol=1e-14)):
         raise ValueError("inconsistent state counts or coverage")
     if known:
@@ -80,6 +82,13 @@ def case_decision(report, slot, threshold):
             raise ValueError("entropy disagrees with occupied-state counts")
     elif row["known_state_entropy_bits"]:
         raise ValueError("entropy should be absent without known assignments")
+    return row, counts
+
+
+def case_decision(report, slot, threshold):
+    row, counts = checked_state_row(report, slot, threshold)
+    scored, known, unknown, trained = (int(row[key]) for key in
+        ("scored_symbols", "known_targets", "unknown_targets", "trained_states"))
     occupied = [count for count in counts if count]
     enough_coverage = Fraction(unknown, scored) <= Fraction(*DECISION["maximum_unknown_fraction"])
     if slot["stratum"] == STRATA[0]:

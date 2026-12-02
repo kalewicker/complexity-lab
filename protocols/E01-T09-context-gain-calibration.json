@@ -1,0 +1,30 @@
+{
+  "protocol": "E01-T09-context-gain-calibration-v1",
+  "scorer": "categorical.context_adjustment.v1",
+  "window": {"train": 1024, "guard": 1, "test": 512, "site": 0, "alphabet": 2, "depth": 2, "horizon": 1},
+  "state_js_millibits": 20,
+  "population": {
+    "null_strata": ["iid", "sticky", "periodic"],
+    "plant_stratum": "second_order",
+    "smoke_per_stratum": 2,
+    "validation_per_stratum": 200,
+    "seed_namespace": "<protocol>\n<mode>\n<stratum>\n<index>\n",
+    "generator": "SHA-256 counter rejection sampler",
+    "iid": "independent fair bits",
+    "sticky": "fair initial bit, flip probability 1/8",
+    "periodic": "0001 repeated with independently uniform initial phase and complement",
+    "second_order": "two independent fair initial bits; next-one probabilities 1/8, 5/8, 7/8 and 3/8 in context order 00, 01, 10, 11"
+  },
+  "decision": {
+    "maximum_unknown_fraction": [1, 10],
+    "minimum_gain_bits_per_symbol": [1, 20],
+    "minimum_excess_entropy_bits": [1, 10],
+    "family_error": [1, 20],
+    "maximum_false_positive_rate": [1, 10],
+    "minimum_sensitivity": [4, 5],
+    "maximum_possible_false_positives_per_stratum": 10,
+    "minimum_detected_plants": 173
+  },
+  "execution": {"timeout_seconds_per_score": 20},
+  "limits": "fixed conjunctive gate for these four binary populations and one observation budget; no broad dynamical complexity claim"
+}

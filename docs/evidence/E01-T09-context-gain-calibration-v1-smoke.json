@@ -1,0 +1,113 @@
+{
+  "outcomes": [
+    {
+      "baseline": "iid",
+      "excess_entropy_bits": "0",
+      "gain_bits_per_symbol": "0.00049379041292440206",
+      "id": "iid-000",
+      "seed": "cd1af3f2dd0fd79305f17413537bdd5a5a84ca20fcd4e2f4b4593136de1380d9",
+      "status": "negative",
+      "stratum": "iid",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "iid",
+      "excess_entropy_bits": "0",
+      "gain_bits_per_symbol": "-0.0050611695491138134",
+      "id": "iid-001",
+      "seed": "0be71932cc4abd00d4e2c0735e76850621ce01202727c29fcf07bcd2e174613b",
+      "status": "negative",
+      "stratum": "iid",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "persistence",
+      "excess_entropy_bits": "0",
+      "gain_bits_per_symbol": "-0.0045249073740183214",
+      "id": "sticky-000",
+      "seed": "79309efc49973d0a9f34cdf9c3055e71acf058d835cac7560e67e0272150c4b6",
+      "status": "negative",
+      "stratum": "sticky",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "persistence",
+      "excess_entropy_bits": "1.1102230246251565e-16",
+      "gain_bits_per_symbol": "-0.011149453009339415",
+      "id": "sticky-001",
+      "seed": "214b93fab0a33576a648c749c2058668c3a0890c107ffd488bc544f9662f1ea7",
+      "status": "negative",
+      "stratum": "sticky",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "periodic",
+      "excess_entropy_bits": "0.18872187554086717",
+      "gain_bits_per_symbol": "-0.50070079551841939",
+      "id": "periodic-000",
+      "seed": "e1a67706895387137e817461d22d93553e6c6c0232cc9636fb7409b9724db77b",
+      "status": "negative",
+      "stratum": "periodic",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "periodic",
+      "excess_entropy_bits": "0.18872187554086717",
+      "gain_bits_per_symbol": "-0.50069942501336406",
+      "id": "periodic-001",
+      "seed": "d400f961a5f0c69b37885a2d9329df7247496376acfa1423eaf5e25b0bbe07da",
+      "status": "negative",
+      "stratum": "periodic",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "periodic",
+      "excess_entropy_bits": "0.39413130430805865",
+      "gain_bits_per_symbol": "0.2052700463504703",
+      "id": "second_order-000",
+      "seed": "7104ecb145be5fc0dd930621850318066d552a2eaf9dc614f49dd9907d03e2b8",
+      "status": "positive",
+      "stratum": "second_order",
+      "unknown_targets": 0
+    },
+    {
+      "baseline": "periodic",
+      "excess_entropy_bits": "0.47795489137944713",
+      "gain_bits_per_symbol": "0.25009560382957186",
+      "id": "second_order-001",
+      "seed": "0984196e7cbe680c617b4bc296cd9c97004e1ab6e12e1e9c8fadc0782b12bf19",
+      "status": "positive",
+      "stratum": "second_order",
+      "unknown_targets": 0
+    }
+  ],
+  "protocol_sha256": "88ea23afecafd13dca54812a9c6022c94c57a1cda3b4e119b05a59ba8ad9ff7b",
+  "report_sha256": "9b6f5747b18c1f404031f2edc775ce73efddc31c484544aa39cdfd576f91ece7",
+  "strata": {
+    "iid": {
+      "negative": 2,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "periodic": {
+      "negative": 2,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "second_order": {
+      "negative": 0,
+      "positive": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "sticky": {
+      "negative": 2,
+      "positive": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    }
+  },
+  "validation_unstarted": 800
+}

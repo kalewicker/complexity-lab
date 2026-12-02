@@ -11,3 +11,5 @@ The report computes `excess_entropy_bits = max(0, known_state_entropy_bits - sim
 Alternating labels yielded 1 bit of entropy for both the context predictor and the winning persistence baseline, leaving zero excess. The period-four word `0001` yielded 1 bit for the context predictor and 0.81128 bits for the periodic baseline, giving 0.18872 bits of excess. The context predictor's gain on that fixture was −0.50139 bits per symbol. The baseline's forecast remained stronger even with positive excess entropy.
 
 An independent check reconstructed the baseline reference labels on the known-target subset when a label was unseen in training. Additional checks covered relabeling, a threshold that merges all states, a singleton alphabet, all-unknown assignments, and insufficient input. The original state report reproduced its published digest. [Fixture evidence](evidence/E01-T09-context-baseline-adjustment-v1.json)
+
+A registered calibration tests the joint predictive-gain and excess-entropy gate, including the periodic case where excess entropy is positive despite inferior forecasts. [Calibration design](E01-T09-context-gain-calibration.md)
