@@ -1,0 +1,47 @@
+{
+  "archive_code_match_required": true,
+  "byte_identical_audit": true,
+  "composition_code": "categorical.frozen_composition_select_residual.v1",
+  "independently_refitted_permutations": 396,
+  "malformed_and_missing_cases_preserved": true,
+  "protocol_sha256": "5176a050bf1b159fe87e0e3efaacee646a84b1abba94f23fa577a305b55c053b",
+  "ranks": {
+    "group-000": {
+      "plant_4": [
+        1,
+        100
+      ],
+      "shuffled": [
+        100,
+        100
+      ]
+    },
+    "group-001": {
+      "plant_4": [
+        1,
+        100
+      ],
+      "shuffled": [
+        100,
+        100
+      ]
+    }
+  },
+  "report_sha256": "0554b48c4c2670caf1247d910962c2a79d62b94cd359998eec7ef69deef616ef",
+  "strata": {
+    "plant_4": {
+      "positive_observed_gain": 2,
+      "rejected": 2,
+      "retained": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "shuffled": {
+      "positive_observed_gain": 0,
+      "rejected": 0,
+      "retained": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    }
+  }
+}

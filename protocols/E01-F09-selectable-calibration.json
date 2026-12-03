@@ -1,0 +1,29 @@
+{
+  "protocol": "E01-F09-selectable-calibration-v1",
+  "parent_protocol_sha256": "fb0a8b7486d020c149ac9eecdf1aa1bff9585949a4236c17b360c44886770221",
+  "residual_ablation_sha256": "6c34af186ffd49cc723acac8d1015df8c4b164aeb601937db8dd7d8b3f25d10b",
+  "composition_code": "categorical.frozen_composition_select_residual.v1",
+  "scope": "E01c fresh calibration of the selectable residual code's whole-chain statistic at 16 tiles per split",
+  "rosters": {"smoke": 2, "validation": 350},
+  "copies_per_window": 16,
+  "conditions": ["shuffled", "plant_4"],
+  "seed_namespace": "<protocol>\n<mode>\n<index>\n<fixture or permutation.condition>",
+  "permutation": {
+    "draws": 99,
+    "action": "independently Fisher-Yates shuffle each fold, preserving the histogram and frozen alphabet",
+    "refit": "rerun the full discovery pipeline under the selectable code, including fitted rule costs, charged residual selection, and held-out prefix accounting",
+    "statistic": "charged held-out gain of the supported prefix, or zero without a supported composition",
+    "ties": "include every draw with gain at least the observed gain"
+  },
+  "decision": {
+    "rank_cutoff": [1, 20],
+    "family_error": [1, 20],
+    "maximum_false_positive_rate": [1, 10],
+    "minimum_sensitivity": [4, 5],
+    "maximum_possible_false_positives": 23,
+    "minimum_detected_plants": 295,
+    "missing": "unresolved or unstarted null worlds count as possible false positives; unresolved or unstarted plants count as misses"
+  },
+  "audit_replay_indices": [0, 99, 199, 349],
+  "limits": "whole-chain decision for the registered shuffle null and depth-four alternative at one budget; this support test gives no separate per-level inference"
+}
