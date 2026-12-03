@@ -32,3 +32,5 @@ All 360 cases from registration commit `31e01745bcea582d5297358e6db576e82eb8106e
 Of the 60 shuffled controls, 46 reached depth two and 11 reached depth three. The fixed-width leaf baseline gave the learner room to compress incidental recurring pairs even in independently shuffled streams. Under this baseline, positive held-out gain alone is insufficient for a claim of hierarchical organization. The registered counts preserve that limitation for a future baseline and null comparison.
 
 The read-only audit reproduced the report byte for byte. An independent exhaustive search verified the nominations, matched all 360 CLI results, and rebuilt all 720 bitstreams. The raw archive is at `build/f09-learned-composition-development-v1`. [Summary and digests](evidence/E01-F09-learned-composition-v1-summary.json)
+
+At the 16-tile scale, a fresh whole-chain permutation calibration rejected 9 of 350 shuffled controls and detected all 350 depth-four plants. [Permutation calibration](E01-F09-composition-calibration.md)
