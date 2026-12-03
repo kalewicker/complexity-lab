@@ -1,0 +1,163 @@
+{
+  "audit_rejected_substituted_trace": true,
+  "by_scale": {
+    "2048": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0015580751362169742,
+            "driver_blind": 0.23717571963435835
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 2,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.24170317652655737,
+            "driver_blind": 0.23717571963435835
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.001048360712901819,
+            "driver_blind": -0.00190462859921825
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        }
+      },
+      "paired_equal_driver_blind": 2
+    },
+    "4096": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0005160717448152718,
+            "driver_blind": 0.23924087757787982
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 2,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.2415757863942264,
+            "driver_blind": 0.23924087757787982
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0012819778912159796,
+            "driver_blind": 0.00016994319193563978
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        }
+      },
+      "paired_equal_driver_blind": 2
+    },
+    "512": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0029858962945090717,
+            "driver_blind": 0.2396322402898109
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 2,
+            "driver_blind": 2
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.24467460305988314,
+            "driver_blind": 0.2396322402898109
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.010458432064011203,
+            "driver_blind": -0.003036414987908187
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 2
+          }
+        }
+      },
+      "paired_equal_driver_blind": 2
+    }
+  },
+  "guard_mutation_preserved_score": true,
+  "independent_loss_checks": 72,
+  "missing_trace_kept_in_denominator": true,
+  "protocol_sha256": "14e92e14ae3342a9190a99021a6efd5e99d3851f365193a99eb35b2d746cb547",
+  "read_only_replay_matches_report": true,
+  "report_sha256": "f1ea462f60fb769fa536339fc232fabe86f27b018fc1e7f6a83de3be7e152ccb",
+  "verified_cells": 18,
+  "verified_traces": 6
+}

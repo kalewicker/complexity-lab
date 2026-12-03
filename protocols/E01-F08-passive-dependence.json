@@ -1,0 +1,36 @@
+{
+  "protocol": "E01-F08-passive-dependence-v1",
+  "scope": "three-scale E01a development fixture for the held-out conditional gain reference",
+  "rosters": {"smoke": 2, "development": 20},
+  "seed_namespace": "<protocol>\n<mode>\n<index>\n<stream>",
+  "training_snapshots": [512, 2048, 4096],
+  "guard_snapshots": 1,
+  "test_snapshots": 513,
+  "matched_targets": {"first_zero_based_index": 4098, "count": 512},
+  "generator": {
+    "streams": ["latent", "source_flip", "target_flip", "independent_source", "independent_driver"],
+    "flip_probability": [1, 8],
+    "matching": "a fair latent bit B at t produces shared source X_t = B_t xor E_x and target Y_(t+1) = B_t xor E_y; the flips are mutually independent",
+    "conditions": {
+      "independent": "use an independent fair source, the shared target tape, and the independent fair driver",
+      "coupled": "use the shared source and target tapes and the independent fair driver",
+      "common_drive": "use the shared source and target tapes and observe B as the driver"
+    },
+    "initial_target": "draw the initial target from a separate leading latent bit and target flip"
+  },
+  "forecast": {
+    "method": "binary Jeffreys conditional frequencies frozen on training pairs",
+    "pseudocount_per_target": [1, 2],
+    "conditioning": "compare Y_(t+1) given Y_t,Z_t with Y_(t+1) given Y_t,Z_t,X_t; also score both models without Z_t",
+    "unseen_context": "score the uniform prior and count held-out uses of unseen contexts",
+    "gain_cutoff_bits_per_target": [1, 20]
+  },
+  "development_checks": {
+    "minimum_conditioned_coupled_at_cutoff_per_scale": 18,
+    "maximum_conditioned_independent_at_cutoff_per_scale": 1,
+    "maximum_conditioned_common_drive_at_cutoff_per_scale": 1,
+    "minimum_unconditioned_common_drive_at_cutoff_per_scale": 18,
+    "critical_checks": "all cases verified, matched target tapes, and identical driver-blind losses for coupled and common-drive views"
+  },
+  "limits": "disclosed synthetic development worlds and one-step association given a supplied driver; no population error bounds, inferred driver, or causal intervention"
+}
