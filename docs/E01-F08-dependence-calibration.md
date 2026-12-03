@@ -19,3 +19,17 @@ python3 scripts/calibrate_module_dependence.py audit build/f08-dependence-calibr
 All six smoke worlds and 594 permutations completed. Both coupled worlds ranked 1/100. The four nulls ranked between 18/100 and 95/100. The read-only audit reproduced the report byte for byte, rejected a changed driver margin, and kept a missing case in the denominator. Checks reproduced the original forecast losses, confirmed that exact ties count toward the upper tail, and verified the population count gates. Both Release tests passed. [Smoke evidence](evidence/E01-F08-dependence-calibration-v1-smoke.json)
 
 The `validation` command uses a fresh directory and the reserved roster. This calibration concerns the supplied driver, the declared exchangeable source generators, and the fixed training and test windows.
+
+## Registered results
+
+The panel ran from registration commit `e648ac812f6ffeb00ffa277b562bcdc4453bbd3b`. All 1,050 worlds and 103,950 permutations completed. The three registered population criteria passed. [Per-world ledger](evidence/E01-F08-dependence-calibration-v1-worlds.jsonl)
+
+| Population | Rejections | Observed rate | Simultaneous bound |
+|---|---:|---:|---|
+| Independent | 13 / 350 | 3.71% | False-positive upper bound 6.5032% |
+| Common drive | 13 / 350 | 3.71% | False-positive upper bound 6.5032% |
+| Coupled | 350 / 350 | 100% | Sensitivity lower bound 98.8370% |
+
+Every coupled world ranked 1/100, with a median held-out gain of 0.2319 bits per target. The 26 null rejections had gains between 0.0010 and 0.0117 bits per target. The reported counts use the registered rank cutoff. The ledger retains the signed effect size for each world.
+
+The read-only replay reproduced the report byte for byte. An independent implementation regenerated the traces, recomputed all 103,950 exact rank comparisons, checked the preserved margins in each fold and driver group and the outward-rounded binomial bounds, and replayed the seeds for 1,188 draws on four fixed groups. This result applies to the two declared nulls, the observed driver, the fixed budget, and the planted effect. The raw archive is at `build/f08-dependence-calibration-validation-v1`. [Summary and digests](evidence/E01-F08-dependence-calibration-v1-summary.json)

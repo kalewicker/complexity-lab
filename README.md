@@ -72,6 +72,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [Tier-0 structural fixture checks](docs/E01-tier0-fixtures.md)
 - [G1 evaluator validation status](docs/G1-status.md)
 - [F08 held-out dependence with a measured driver](docs/E01-F08-passive-dependence.md)
+- [F08 driver-conditional permutation calibration](docs/E01-F08-dependence-calibration.md)
 - [F11 categorical label invariance](docs/E01-F11-categorical-relabeling.md)
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)
