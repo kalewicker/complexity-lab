@@ -1,0 +1,15 @@
+{
+  "protocol": "E01-F09-residual-code-ablation-v1",
+  "parent_protocol_sha256": "fb0a8b7486d020c149ac9eecdf1aa1bff9585949a4236c17b360c44886770221",
+  "parent_ledger_sha256": "504652e4a000870e1d5f8bec254e3ec766111fbe188e8a129e2bf96c581efb92",
+  "roster": "all 360 registered F09 development inputs; smoke reuses the disjoint parent smoke roster",
+  "matching": "fixed leaves, reference width, training and held-out streams, and three-rule cap; run the full learner with each code",
+  "codes": {
+    "fixed": "parent fixed-width residual",
+    "selectable": "one bit selects fixed-width residual or exact enumerative residual, preferring fixed width on ties"
+  },
+  "enumerative_residual": "gamma of token count plus one; gamma of occupied count plus one; each occupied reference in ascending order with its gamma count; exact lexicographic arrangement rank",
+  "accounting": "both the leaf-only baseline and the composed code in the selectable arm pay the selector and any chosen histogram; charge the full incremental fitted rule dictionary cost",
+  "report": "compare paired trained and supported depths, charged held-out gains, and leaf-only and supported code lengths; preserve every plant, training-only control, and shuffled control",
+  "limits": "descriptive code ablation on reused development worlds; the original fixed-width permutation calibration applies to its original statistic"
+}
