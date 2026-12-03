@@ -33,3 +33,5 @@ The panel ran from registration commit `e648ac812f6ffeb00ffa277b562bcdc4453bbd3b
 Every coupled world ranked 1/100, with a median held-out gain of 0.2319 bits per target. The 26 null rejections had gains between 0.0010 and 0.0117 bits per target. The reported counts use the registered rank cutoff. The ledger retains the signed effect size for each world.
 
 The read-only replay reproduced the report byte for byte. An independent implementation regenerated the traces, recomputed all 103,950 exact rank comparisons, checked the preserved margins in each fold and driver group and the outward-rounded binomial bounds, and replayed the seeds for 1,188 draws on four fixed groups. This result applies to the two declared nulls, the observed driver, the fixed budget, and the planted effect. The raw archive is at `build/f08-dependence-calibration-validation-v1`. [Summary and digests](evidence/E01-F08-dependence-calibration-v1-summary.json)
+
+A paired stress test degraded the driver measurement while holding the source and target tapes fixed. It found residual predictive association even at a 3.125% driver flip rate. [Driver measurement stress test](E01-F08-noisy-driver.md)

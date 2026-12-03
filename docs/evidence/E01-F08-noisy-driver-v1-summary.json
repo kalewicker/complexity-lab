@@ -1,0 +1,107 @@
+{
+  "by_noise_numerator": {
+    "0": {
+      "conditional_information_bits": 0.0,
+      "counts": {
+        "rejected": 0,
+        "retained": 48,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": -0.004701519121844133,
+      "median_paired_gain_change": 0.0,
+      "paired_rank_transitions": {
+        "retained->retained": 48
+      },
+      "scored_pairs": 48
+    },
+    "1": {
+      "conditional_information_bits": 0.011456506025496579,
+      "counts": {
+        "rejected": 26,
+        "retained": 22,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": 0.005249621587124276,
+      "median_paired_gain_change": 0.010350980416347744,
+      "paired_rank_transitions": {
+        "retained->rejected": 26,
+        "retained->retained": 22
+      },
+      "scored_pairs": 48
+    },
+    "16": {
+      "conditional_information_bits": 0.24212153746160464,
+      "counts": {
+        "rejected": 48,
+        "retained": 0,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": 0.22598394494497548,
+      "median_paired_gain_change": 0.23404495588372531,
+      "paired_rank_transitions": {
+        "retained->rejected": 48
+      },
+      "scored_pairs": 48
+    },
+    "2": {
+      "conditional_information_bits": 0.03312117333920937,
+      "counts": {
+        "rejected": 45,
+        "retained": 3,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": 0.026588821162490395,
+      "median_paired_gain_change": 0.03343058772303925,
+      "paired_rank_transitions": {
+        "retained->rejected": 45,
+        "retained->retained": 3
+      },
+      "scored_pairs": 48
+    },
+    "4": {
+      "conditional_information_bits": 0.08269189094241423,
+      "counts": {
+        "rejected": 48,
+        "retained": 0,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": 0.07903570546878441,
+      "median_paired_gain_change": 0.08384908497223487,
+      "paired_rank_transitions": {
+        "retained->rejected": 48
+      },
+      "scored_pairs": 48
+    },
+    "8": {
+      "conditional_information_bits": 0.16955239902086158,
+      "counts": {
+        "rejected": 48,
+        "retained": 0,
+        "unresolved": 0,
+        "unstarted": 0
+      },
+      "median_gain_bits_per_target": 0.15852056729250913,
+      "median_paired_gain_change": 0.1653138412923803,
+      "paired_rank_transitions": {
+        "retained->rejected": 48
+      },
+      "scored_pairs": 48
+    }
+  },
+  "independently_replayed_seeded_draws": 990,
+  "independently_verified_rank_comparisons": 23760,
+  "ledger_sha256": "4e6386539729bb6867c2cddef4617d525bf841a6af2918cbc6e8674b9444c4c7",
+  "manifest_sha256": "9e4257792fdd5fba317d6a13d08905af2ad27ceb92763bbd58b3b7a4a8bb5a98",
+  "matched_worlds": 48,
+  "new_rank_tests": 240,
+  "parent_ledger_sha256": "688e8df56abad1ce1f97952988b141bf0ba4a6cadb9abe3be96b6bdf8854fe70",
+  "protocol_sha256": "714cde67824e8fafa01462ec71cef7daab1d9c0dca783501ca5a067d457c1bee",
+  "registration_commit": "18c99b0d1ca098f1baed807fd4d8dc0e741c141b",
+  "report_sha256": "09189508e45e3977b7f7a10d77853b1ece2b7ec18ac560983838c1e911253a0c",
+  "verified_cells": 288
+}
