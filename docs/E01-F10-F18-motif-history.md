@@ -28,3 +28,19 @@ python3 scripts/check_motif_history.py audit build/f10-f18-motif-history-smoke
 All six smoke histories matched the authored states, events, and totals across 90 checkpoints, including when invoked through the JSONL CLI. The CLI rejected duplicate checkpoints, duplicate motif and occurrence records, evidence supplied for unknown coverage, and an incompatible model ID. The archive audit caught a substituted stream and retained a missing stream in the denominator. Omitting the earlier retention checkpoint left the lag value unavailable. Both Release tests passed. [Smoke evidence](evidence/E01-F10-F18-motif-history-v1-smoke.json)
 
 Use `development` in place of `smoke` with a fresh output directory for the 20-group roster. It tests occurrence multiplicities 1, 4, and 16 against the same authored timelines. This milestone covers exact identity and lifecycle from supplied support artifacts. Motif discovery, support calibration, and validated composition edges remain separate requirements.
+
+## Development results
+
+All 60 histories from registration commit `bab671c91812e8b72a1d7d950eb1d21d412c5dbc` matched the registered timeline across 900 checkpoints. The read-only audit reproduced the report byte for byte, and the JSONL CLI matched every history digest. Every group gave identical identities, events, and active, retained, and archived totals with 1, 4, or 16 occurrences per motif. [Per-history ledger](evidence/E01-F10-F18-motif-history-v1-histories.jsonl)
+
+| Checkpoint | Active definition bits | Retained definition bits at lag two | Archived definition bits | Event |
+|---:|---:|---:|---:|---|
+| 4 | 166 | Unavailable | 166 | Both motifs confirm |
+| 5 | 99 | 0 | 166 | Motif A becomes dormant |
+| 6 | Unavailable | Unavailable | 166 | Coverage is unknown |
+| 7 | 99 | 99 | 166 | Motif A retires |
+| 8 | 166 | Unavailable | 166 | Motif A returns with its original identity |
+| 12 | 0 | Unavailable | 166 | Both motifs become dormant |
+| 14 | 67 | 0 | 166 | Motif A returns again |
+
+Each history recorded two confirmations, four losses, three retirements, and three reuses. Missing coverage emitted none of those events. At checkpoint 14 the archive still held both confirmed definitions, while the active total accounted only for the motif present in that window. The raw archive is at `build/f10-f18-motif-history-development-v1`. [Summary and checkpoint totals](evidence/E01-F10-F18-motif-history-v1-summary.json)

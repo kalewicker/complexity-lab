@@ -1,0 +1,287 @@
+{
+  "by_scale": {
+    "1": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 20
+    },
+    "16": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 20
+    },
+    "4": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 20
+    }
+  },
+  "event_counts": {
+    "candidate": 120,
+    "confirmed": 120,
+    "lost": 240,
+    "retired": 180,
+    "reused": 180
+  },
+  "example_timeline": [
+    {
+      "active": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "archived": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "checkpoint": 0,
+      "coverage": "complete",
+      "events": [
+        "candidate"
+      ],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "archived": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "checkpoint": 1,
+      "coverage": "complete",
+      "events": [
+        "candidate"
+      ],
+      "retained_at_lag": null
+    },
+    {
+      "active": null,
+      "archived": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "checkpoint": 2,
+      "coverage": "unknown",
+      "events": [],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "archived": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "checkpoint": 3,
+      "coverage": "complete",
+      "events": [],
+      "retained_at_lag": {
+        "definition_bits": 0,
+        "types": 0
+      }
+    },
+    {
+      "active": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 4,
+      "coverage": "complete",
+      "events": [
+        "confirmed",
+        "confirmed"
+      ],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 99,
+        "types": 1
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 5,
+      "coverage": "complete",
+      "events": [
+        "lost"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 0,
+        "types": 0
+      }
+    },
+    {
+      "active": null,
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 6,
+      "coverage": "unknown",
+      "events": [],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 99,
+        "types": 1
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 7,
+      "coverage": "complete",
+      "events": [
+        "retired"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 99,
+        "types": 1
+      }
+    },
+    {
+      "active": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 8,
+      "coverage": "complete",
+      "events": [
+        "reused"
+      ],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 67,
+        "types": 1
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 9,
+      "coverage": "complete",
+      "events": [
+        "lost"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 0,
+        "types": 0
+      }
+    },
+    {
+      "active": null,
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 10,
+      "coverage": "unknown",
+      "events": [],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 11,
+      "coverage": "complete",
+      "events": [
+        "reused"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 67,
+        "types": 1
+      }
+    },
+    {
+      "active": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 12,
+      "coverage": "complete",
+      "events": [
+        "lost",
+        "lost"
+      ],
+      "retained_at_lag": null
+    },
+    {
+      "active": {
+        "definition_bits": 0,
+        "types": 0
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 13,
+      "coverage": "complete",
+      "events": [
+        "retired",
+        "retired"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 0,
+        "types": 0
+      }
+    },
+    {
+      "active": {
+        "definition_bits": 67,
+        "types": 1
+      },
+      "archived": {
+        "definition_bits": 166,
+        "types": 2
+      },
+      "checkpoint": 14,
+      "coverage": "complete",
+      "events": [
+        "reused"
+      ],
+      "retained_at_lag": {
+        "definition_bits": 0,
+        "types": 0
+      }
+    }
+  ],
+  "ledger_sha256": "b64a9469a4ce1829f9b7aa16f76f8ff19d731edd6ac0cc47caedd873aefec24a",
+  "manifest_sha256": "30997a78fdc9551893ec602d8fa03c9cbe9d2f7b4a947ef8c3407129193054eb",
+  "multiplicity_invariant_groups": 20,
+  "pass": true,
+  "protocol_sha256": "1aad1db1762ceba560ee043b8c5dd025f3fab6364e6230aecdf665825a4e17c4",
+  "registration_commit": "bab671c91812e8b72a1d7d950eb1d21d412c5dbc",
+  "report_sha256": "d4a37a93f2356e01d15de355c0993f7ca5b1223ee2a1b0936b7e7d290d5f3ba2",
+  "verified_checkpoints": 900,
+  "verified_histories": 60
+}

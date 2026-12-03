@@ -74,6 +74,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F08 held-out dependence with a measured driver](docs/E01-F08-passive-dependence.md)
 - [F08 driver-conditional permutation calibration](docs/E01-F08-dependence-calibration.md)
 - [F08 sensitivity to driver measurement error](docs/E01-F08-noisy-driver.md)
+- [F10/F18 exact motif history across observation gaps](docs/E01-F10-F18-motif-history.md)
 - [F11 categorical label invariance](docs/E01-F11-categorical-relabeling.md)
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)
