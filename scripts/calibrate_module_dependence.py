@@ -132,12 +132,12 @@ def rank_case(draws, train, test):
             "gain_bits_per_target": (base_loss - rich_loss) / sum(test)}
 
 
-def audit_case(path, slot, condition, frames):
+def audit_case(path, run_id, frames):
     if not path.exists():
         return {"status": "unstarted"}
     try:
         trace = (path / "trace.cltr").read_bytes()
-        if trace != encode_world({"id": trace_id(slot, condition)}, frames):
+        if trace != encode_world({"id": run_id}, frames):
             raise ValueError("trace differs from the registered generator")
         draws = (path / "draws.bin").read_bytes()
         train, test = prepare(frames)
@@ -172,7 +172,8 @@ def audit(output):
     worlds = []
     for slot in manifest["slots"]:
         frames = world_frames(slot, TRAIN + GUARD + TEST)
-        cases = {name: audit_case(output / slot["id"] / name, slot, name, frames[name]) for name in CONDITIONS}
+        cases = {name: audit_case(output / slot["id"] / name, trace_id(slot, name), frames[name])
+                 for name in CONDITIONS}
         worlds.append(slot | {"conditions": cases})
     totals = {}
     for condition in CONDITIONS:
@@ -184,6 +185,16 @@ def audit(output):
     return result
 
 
+def write_case(directory, run_id, frames, seed):
+    directory.mkdir(parents=True)
+    data = encode_world({"id": run_id}, frames)
+    (directory / "trace.cltr").write_bytes(data)
+    rng = FrameRandom(seed)
+    train, test = prepare(frames)
+    draws = b"".join(DRAW.pack(*draw_table(train, rng), *draw_table(test, rng)) for _ in range(DRAWS))
+    (directory / "draws.bin").write_bytes(draws)
+
+
 def run(mode, output):
     manifest = design(mode)
     output.mkdir()
@@ -191,14 +202,8 @@ def run(mode, output):
     for slot in manifest["slots"]:
         frames = world_frames(slot, TRAIN + GUARD + TEST)
         for condition in CONDITIONS:
-            directory = output / slot["id"] / condition
-            directory.mkdir(parents=True)
-            data = encode_world({"id": trace_id(slot, condition)}, frames[condition])
-            (directory / "trace.cltr").write_bytes(data)
-            rng = FrameRandom(slot["permutation_seeds"][condition])
-            train, test = prepare(frames[condition])
-            draws = b"".join(DRAW.pack(*draw_table(train, rng), *draw_table(test, rng)) for _ in range(DRAWS))
-            (directory / "draws.bin").write_bytes(draws)
+            write_case(output / slot["id"] / condition, trace_id(slot, condition), frames[condition],
+                       slot["permutation_seeds"][condition])
     result = audit(output)
     write_json(output / "report.json", result)
     return result

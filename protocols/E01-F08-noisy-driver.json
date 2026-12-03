@@ -1,0 +1,19 @@
+{
+  "protocol": "E01-F08-noisy-driver-v1",
+  "parent_protocol_sha256": "e143ed894a20a9765583406a44276961e1ea8eed01134e46bf59df0939df7fce",
+  "parent_ledger_sha256": "688e8df56abad1ce1f97952988b141bf0ba4a6cadb9abe3be96b6bdf8854fe70",
+  "rosters": {
+    "smoke_group_indices": [348, 349],
+    "stress_group_range": {"start": 0, "count": 48}
+  },
+  "noise": {
+    "denominator": 32,
+    "numerators": [0, 1, 2, 4, 8, 16],
+    "rule": "draw one uniform integer in 0..31 per snapshot and group, and flip only the driver when that integer is below the numerator",
+    "seed_namespace": "<protocol>\n<mode>\n<group id>\n<measurement or permutation.numerator>"
+  },
+  "reference": "reuse the parent common-drive result at zero noise and verify its trace and observed losses",
+  "forecast": "keep the parent folds, likelihood statistic, driver-conditional permutation rule, 99 draws, and rank cutoff",
+  "report": "record realized driver flips in history positions, observed gain and rank, paired changes from zero noise, and analytic conditional mutual information",
+  "limits": "descriptive paired stress test with imperfectly observed common drive; nonzero-noise ranks test residual predictive association under the supplied driver, outside the parent calibrated null"
+}
