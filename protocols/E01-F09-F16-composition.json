@@ -1,0 +1,24 @@
+{
+  "protocol": "E01-F09-F16-composition-v1",
+  "scope": "authored categorical composition chain over a frozen motif alphabet",
+  "rosters": {"smoke": 2, "development": 20},
+  "copies_per_window": [16, 32, 64],
+  "seed_namespace": "<protocol>\n<mode>\n<index>",
+  "reference_bits": 4,
+  "conditions": {
+    "plant_1": {"train_depth": 1, "test_depth": 1, "raw_depth": 1, "trained_depth": 1, "supported_depth": 1},
+    "plant_2": {"train_depth": 2, "test_depth": 2, "raw_depth": 2, "trained_depth": 2, "supported_depth": 2},
+    "plant_3": {"train_depth": 3, "test_depth": 3, "raw_depth": 3, "trained_depth": 3, "supported_depth": 3},
+    "plant_4": {"train_depth": 4, "test_depth": 4, "raw_depth": 4, "trained_depth": 4, "supported_depth": 4},
+    "wrappers": {"train_depth": 1, "test_depth": 1, "raw_depth": 4, "trained_depth": 1, "supported_depth": 1},
+    "training_only": {"train_depth": 4, "test_depth": 4, "raw_depth": 4, "trained_depth": 4, "supported_depth": 1}
+  },
+  "code": "gamma of rule count plus one; each rule gives gamma-coded arity followed by fixed-width backward child references; gamma of the residual stream length plus one and its fixed-width tokens",
+  "registration": {
+    "fit": "admit a candidate only if it strictly reduces the full training code; reject singleton wrappers and duplicate flattened definitions",
+    "heldout": "apply the frozen training chain in order; a level has support only if its predecessor is supported and its gain remains positive after its incremental model cost",
+    "controls": "use a single-child wrapper chain and a matched-histogram test that reverses each training-only tile",
+    "round_trip": "decode fitted training and held-out bitstreams to the original frozen-motif token sequences"
+  },
+  "limits": "development evidence for supplied chain nominations and frozen motif artifacts; baseline is the frozen motif stream at the preceding fitted level"
+}

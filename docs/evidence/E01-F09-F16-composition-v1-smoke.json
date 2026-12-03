@@ -1,0 +1,128 @@
+{
+  "by_scale": {
+    "16": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      }
+    },
+    "32": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      }
+    },
+    "64": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 2
+      }
+    }
+  },
+  "byte_identical_audit": true,
+  "independently_rebuilt_bitstreams": 72,
+  "preserves_missing_cell_denominator": true,
+  "protocol_sha256": "be31706fb3afd4d5788872515618c668316d1d341226c77a3c815271a7b73397",
+  "rejects_changed_leaf_identity": true,
+  "rejects_duplicate_expansion": true,
+  "rejects_forward_reference": true,
+  "rejects_malformed_code": true,
+  "report_sha256": "f584a4003528778ae32b25c4ab716943b1ffa51eb27e4b5c7f90a3a466eb8729",
+  "verified_cells": 36
+}

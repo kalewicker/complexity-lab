@@ -16,6 +16,19 @@ def integer(value, minimum):
     return type(value) is int and value >= minimum
 
 
+def validate_pattern(pattern):
+    if (not isinstance(pattern, (tuple, list)) or not 2 <= len(pattern) <= 6
+            or any(not integer(label, 0) or label >= 2**32 for label in pattern)):
+        raise ValueError("expected a categorical motif of two through six u32 labels")
+
+
+def categorical_definition(pattern):
+    validate_pattern(pattern)
+    payload = json.dumps([MODEL, pattern], separators=(",", ":")).encode()
+    width = len(pattern)
+    return sha256(payload).hexdigest(), 32 * width + 2 * width.bit_length() - 1
+
+
 @dataclass(frozen=True)
 class Policy:
     minimum_support_windows: int
@@ -47,10 +60,7 @@ class Motif:
     complete_absences: int = 0
 
     def __post_init__(self):
-        payload = json.dumps([MODEL, self.pattern], separators=(",", ":")).encode()
-        self.id = sha256(payload).hexdigest()
-        width = len(self.pattern)
-        self.definition_bits = 32 * width + 2 * width.bit_length() - 1
+        self.id, self.definition_bits = categorical_definition(self.pattern)
 
     def observe(self, checkpoint, support, policy):
         self.last_seen = checkpoint
@@ -96,9 +106,9 @@ def read_observations(record):
     observed = {}
     for item in items:
         pattern = item["pattern"]
-        if (not isinstance(pattern, list) or not 2 <= len(pattern) <= 6
-                or any(not integer(label, 0) or label >= 2**32 for label in pattern)):
-            raise ValueError("expected a categorical motif of two through six u32 labels")
+        if not isinstance(pattern, list):
+            raise ValueError("expected a categorical motif label list")
+        validate_pattern(pattern)
         support = item["support_id"]
         occurrences = item["occurrence_ids"]
         if not isinstance(support, str) or not support:
