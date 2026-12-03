@@ -20,3 +20,17 @@ python3 scripts/check_motif_composition.py audit build/f09-f16-composition-smoke
 All 36 smoke cells passed. An independent bitstream builder reproduced both codes for every case through the normal CLI. Readiness checks covered a changed leaf identity, a forward reference, a duplicate expansion, truncated and trailing bits, a substituted fixture, and a missing archive cell. The original F10/F18 history report remained byte-identical after sharing the frozen identity calculation. Both Release tests passed. [Smoke evidence](evidence/E01-F09-F16-composition-v1-smoke.json)
 
 Use `development` in place of `smoke` with a fresh output directory for the 20-group roster. This milestone evaluates supplied nominations over a frozen motif alphabet. Discovery, general composition DAGs, and independent support calibration remain separate work.
+
+## Development results
+
+All 360 cases from registration commit `3ef8b2843fc25ee2200802edf706fa8763c96619` passed. At each scale, all 20 groups recovered supported depths one through four on the corresponding planted chains. The table gives the full charged held-out savings over the leaf-only stream for each case. [Per-case ledger](evidence/E01-F09-F16-composition-v1-cells.jsonl)
+
+| Tile copies per split | Depth two | Depth three | Depth four |
+|---:|---:|---:|---:|
+| 16 | 51 bits | 106 bits | 157 bits |
+| 32 | 115 bits | 234 bits | 349 bits |
+| 64 | 243 bits | 490 bits | 733 bits |
+
+The singleton controls had raw depth four and supported depth one. The training-only control fitted the same three rules as the depth-four plant. It had zero matches in held-out tiles, paid 37 extra bits to encode the fitted dictionary, and retained supported depth one. In the depth-four plant at 16 copies, the same dictionary reduced held-out cost from 334 to 177 bits.
+
+The read-only replay reproduced the report byte for byte. An independent implementation rebuilt all 720 fitted bitstreams and checked all 360 results through the normal CLI. The raw archive is at `build/f09-f16-composition-development-v1`. [Summary and digests](evidence/E01-F09-F16-composition-v1-summary.json)

@@ -1,0 +1,296 @@
+{
+  "by_scale": {
+    "16": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      }
+    },
+    "32": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      }
+    },
+    "64": {
+      "plant_1": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_2": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_3": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "plant_4": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "training_only": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      },
+      "wrappers": {
+        "failed": 0,
+        "unresolved": 0,
+        "unstarted": 0,
+        "verified": 20
+      }
+    }
+  },
+  "common_costs": {
+    "16": {
+      "plant_1": {
+        "base_heldout_bits": 140,
+        "fitted_heldout_bits": 140,
+        "raw_depth": 1,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 140,
+        "trained_depth": 1
+      },
+      "plant_2": {
+        "base_heldout_bits": 204,
+        "fitted_heldout_bits": 153,
+        "raw_depth": 2,
+        "supported_depth": 2,
+        "supported_gain_bits": 51,
+        "supported_heldout_bits": 153,
+        "trained_depth": 2
+      },
+      "plant_3": {
+        "base_heldout_bits": 270,
+        "fitted_heldout_bits": 164,
+        "raw_depth": 3,
+        "supported_depth": 3,
+        "supported_gain_bits": 106,
+        "supported_heldout_bits": 164,
+        "trained_depth": 3
+      },
+      "plant_4": {
+        "base_heldout_bits": 334,
+        "fitted_heldout_bits": 177,
+        "raw_depth": 4,
+        "supported_depth": 4,
+        "supported_gain_bits": 157,
+        "supported_heldout_bits": 177,
+        "trained_depth": 4
+      },
+      "training_only": {
+        "base_heldout_bits": 334,
+        "fitted_heldout_bits": 371,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 334,
+        "trained_depth": 4
+      },
+      "wrappers": {
+        "base_heldout_bits": 140,
+        "fitted_heldout_bits": 140,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 140,
+        "trained_depth": 1
+      }
+    },
+    "32": {
+      "plant_1": {
+        "base_heldout_bits": 270,
+        "fitted_heldout_bits": 270,
+        "raw_depth": 1,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 270,
+        "trained_depth": 1
+      },
+      "plant_2": {
+        "base_heldout_bits": 398,
+        "fitted_heldout_bits": 283,
+        "raw_depth": 2,
+        "supported_depth": 2,
+        "supported_gain_bits": 115,
+        "supported_heldout_bits": 283,
+        "trained_depth": 2
+      },
+      "plant_3": {
+        "base_heldout_bits": 528,
+        "fitted_heldout_bits": 294,
+        "raw_depth": 3,
+        "supported_depth": 3,
+        "supported_gain_bits": 234,
+        "supported_heldout_bits": 294,
+        "trained_depth": 3
+      },
+      "plant_4": {
+        "base_heldout_bits": 656,
+        "fitted_heldout_bits": 307,
+        "raw_depth": 4,
+        "supported_depth": 4,
+        "supported_gain_bits": 349,
+        "supported_heldout_bits": 307,
+        "trained_depth": 4
+      },
+      "training_only": {
+        "base_heldout_bits": 656,
+        "fitted_heldout_bits": 693,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 656,
+        "trained_depth": 4
+      },
+      "wrappers": {
+        "base_heldout_bits": 270,
+        "fitted_heldout_bits": 270,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 270,
+        "trained_depth": 1
+      }
+    },
+    "64": {
+      "plant_1": {
+        "base_heldout_bits": 528,
+        "fitted_heldout_bits": 528,
+        "raw_depth": 1,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 528,
+        "trained_depth": 1
+      },
+      "plant_2": {
+        "base_heldout_bits": 784,
+        "fitted_heldout_bits": 541,
+        "raw_depth": 2,
+        "supported_depth": 2,
+        "supported_gain_bits": 243,
+        "supported_heldout_bits": 541,
+        "trained_depth": 2
+      },
+      "plant_3": {
+        "base_heldout_bits": 1042,
+        "fitted_heldout_bits": 552,
+        "raw_depth": 3,
+        "supported_depth": 3,
+        "supported_gain_bits": 490,
+        "supported_heldout_bits": 552,
+        "trained_depth": 3
+      },
+      "plant_4": {
+        "base_heldout_bits": 1298,
+        "fitted_heldout_bits": 565,
+        "raw_depth": 4,
+        "supported_depth": 4,
+        "supported_gain_bits": 733,
+        "supported_heldout_bits": 565,
+        "trained_depth": 4
+      },
+      "training_only": {
+        "base_heldout_bits": 1298,
+        "fitted_heldout_bits": 1335,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 1298,
+        "trained_depth": 4
+      },
+      "wrappers": {
+        "base_heldout_bits": 528,
+        "fitted_heldout_bits": 528,
+        "raw_depth": 4,
+        "supported_depth": 1,
+        "supported_gain_bits": 0,
+        "supported_heldout_bits": 528,
+        "trained_depth": 1
+      }
+    }
+  },
+  "independently_rebuilt_bitstreams": 720,
+  "ledger_sha256": "717f6dd6bdd525614fd7df8114afedb966330edbc267a18d7795da54b75d76d4",
+  "manifest_sha256": "955d7c4112a0c1dea9ece3132ffb6f05d0e55d800f6c1dea2f9b88f7fa640322",
+  "pass": true,
+  "protocol_sha256": "be31706fb3afd4d5788872515618c668316d1d341226c77a3c815271a7b73397",
+  "registration_commit": "3ef8b2843fc25ee2200802edf706fa8763c96619",
+  "report_sha256": "589e06401b84a1803644823464710dfdd3c5c26b414ca3d372f7c62ed5d24c37",
+  "verified_cells": 360
+}
