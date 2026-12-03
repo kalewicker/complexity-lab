@@ -36,3 +36,5 @@ Every scored target had a supported suffix at all four alphabet sizes. At 16 lab
 All IID scores were negative. At eight labels, every IID target used a two-label suffix and the median gain was −0.0823 bits per target, compared with −0.0009 at the binary reference. These are held-out development results for the declared generators and budget.
 
 The read-only audit reproduced the report byte for byte. An independent implementation regenerated both tapes, verified the nested labels and matched windows, and reproduced the 160 forecasts, losses, state tables, depth counts, and calls. The raw archive is at `build/f21-context-cardinality-development-v1`. [Summary and digests](evidence/E01-F21-context-cardinality-v1-summary.json)
+
+A paired follow-up recovered held-out forecast gain by pooling histories with the known signal-bit map while keeping all targets at their original alphabet size. Equally coarse pooling by an incidental alias bit stayed below the gain cutoff. [History pooling diagnosis](E01-F21-history-pooling.md)

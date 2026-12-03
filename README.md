@@ -78,6 +78,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F14 field quantization and code cost ablation](docs/E01-F14-field-quantization-ablation.md)
 - [F19 trace failures and unavailable scores](docs/E01-F19-trace-availability.md)
 - [F21 high-cardinality context development fixture](docs/E01-F21-context-cardinality.md)
+- [F21 history pooling diagnosis](docs/E01-F21-history-pooling.md)
 - [F23 deterministic transport invariance](docs/E01-F23-transport-invariance.md)
 - [One-step categorical context prediction](docs/E01-T09-categorical-context.md)
 - [Categorical context prediction from a trace](docs/E01-T09-context-trace.md)
