@@ -34,3 +34,5 @@ All 360 cases from registration commit `3ef8b2843fc25ee2200802edf706fa8763c96619
 The singleton controls had raw depth four and supported depth one. The training-only control fitted the same three rules as the depth-four plant. It had zero matches in held-out tiles, paid 37 extra bits to encode the fitted dictionary, and retained supported depth one. In the depth-four plant at 16 copies, the same dictionary reduced held-out cost from 334 to 177 bits.
 
 The read-only replay reproduced the report byte for byte. An independent implementation rebuilt all 720 fitted bitstreams and checked all 360 results through the normal CLI. The raw archive is at `build/f09-f16-composition-development-v1`. [Summary and digests](evidence/E01-F09-F16-composition-v1-summary.json)
+
+A follow-up learned adjacent pairs from training. It recovered the planted depths, and 57 of 60 histogram-matched shuffled controls also improved on the fixed-width leaf code. [Learned composition results](E01-F09-learned-composition.md)
