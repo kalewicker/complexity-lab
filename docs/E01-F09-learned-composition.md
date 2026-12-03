@@ -34,3 +34,5 @@ Of the 60 shuffled controls, 46 reached depth two and 11 reached depth three. Th
 The read-only audit reproduced the report byte for byte. An independent exhaustive search verified the nominations, matched all 360 CLI results, and rebuilt all 720 bitstreams. The raw archive is at `build/f09-learned-composition-development-v1`. [Summary and digests](evidence/E01-F09-learned-composition-v1-summary.json)
 
 At the 16-tile scale, a fresh whole-chain permutation calibration rejected 9 of 350 shuffled controls and detected all 350 depth-four plants. [Permutation calibration](E01-F09-composition-calibration.md)
+
+The paired residual-code ablation then preserved every planted depth and stopped all 60 shuffled controls at depth one during training. [Residual-code ablation](E01-F09-residual-code-ablation.md)

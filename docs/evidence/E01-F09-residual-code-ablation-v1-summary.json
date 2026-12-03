@@ -1,0 +1,606 @@
+{
+  "by_scale": {
+    "16": {
+      "plant_1": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 236.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 236.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 237.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 237.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      },
+      "plant_2": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 348.0,
+            "median_gain_bits": 93.0,
+            "median_supported_bits": 255.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 297.0,
+            "median_gain_bits": 41.0,
+            "median_supported_bits": 256.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "2->2": 20
+        },
+        "pairs": 20
+      },
+      "plant_3": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 462.0,
+            "median_gain_bits": 190.0,
+            "median_supported_bits": 272.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 364.0,
+            "median_gain_bits": 91.0,
+            "median_supported_bits": 273.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "3->3": 20
+        },
+        "pairs": 20
+      },
+      "plant_4": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 574.0,
+            "median_gain_bits": 283.0,
+            "median_supported_bits": 291.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 434.0,
+            "median_gain_bits": 142.0,
+            "median_supported_bits": 292.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "4->4": 20
+        },
+        "pairs": 20
+      },
+      "shuffled": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 574.0,
+            "median_gain_bits": 9.0,
+            "median_supported_bits": 565.0,
+            "positive_gain": 17,
+            "supported_depths": {
+              "1": 3,
+              "2": 17
+            },
+            "trained_depths": {
+              "2": 13,
+              "3": 7
+            }
+          },
+          "selectable": {
+            "median_base_bits": 434.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 434.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 3,
+          "2->1": 17
+        },
+        "pairs": 20
+      },
+      "training_only": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 574.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 574.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 434.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 434.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      }
+    },
+    "32": {
+      "plant_1": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 462.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 462.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 463.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 463.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      },
+      "plant_2": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 686.0,
+            "median_gain_bits": 205.0,
+            "median_supported_bits": 481.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 581.0,
+            "median_gain_bits": 99.0,
+            "median_supported_bits": 482.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "2->2": 20
+        },
+        "pairs": 20
+      },
+      "plant_3": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 912.0,
+            "median_gain_bits": 414.0,
+            "median_supported_bits": 498.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 702.0,
+            "median_gain_bits": 203.0,
+            "median_supported_bits": 499.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "3->3": 20
+        },
+        "pairs": 20
+      },
+      "plant_4": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 1136.0,
+            "median_gain_bits": 619.0,
+            "median_supported_bits": 517.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 832.0,
+            "median_gain_bits": 314.0,
+            "median_supported_bits": 518.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "4->4": 20
+        },
+        "pairs": 20
+      },
+      "shuffled": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 1136.0,
+            "median_gain_bits": 26.5,
+            "median_supported_bits": 1109.5,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 16,
+              "3": 4
+            },
+            "trained_depths": {
+              "3": 19,
+              "4": 1
+            }
+          },
+          "selectable": {
+            "median_base_bits": 832.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 832.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "2->1": 16,
+          "3->1": 4
+        },
+        "pairs": 20
+      },
+      "training_only": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 1136.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 1136.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 832.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 832.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      }
+    },
+    "64": {
+      "plant_1": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 912.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 912.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 913.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 913.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      },
+      "plant_2": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 1360.0,
+            "median_gain_bits": 429.0,
+            "median_supported_bits": 931.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 1175.0,
+            "median_gain_bits": 243.0,
+            "median_supported_bits": 932.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 20
+            },
+            "trained_depths": {
+              "2": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "2->2": 20
+        },
+        "pairs": 20
+      },
+      "plant_3": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 1810.0,
+            "median_gain_bits": 862.0,
+            "median_supported_bits": 948.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 1401.0,
+            "median_gain_bits": 452.0,
+            "median_supported_bits": 949.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "3": 20
+            },
+            "trained_depths": {
+              "3": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "3->3": 20
+        },
+        "pairs": 20
+      },
+      "plant_4": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 2258.0,
+            "median_gain_bits": 1291.0,
+            "median_supported_bits": 967.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 1647.0,
+            "median_gain_bits": 679.0,
+            "median_supported_bits": 968.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "4": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "4->4": 20
+        },
+        "pairs": 20
+      },
+      "shuffled": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 2258.0,
+            "median_gain_bits": 65.0,
+            "median_supported_bits": 2193.0,
+            "positive_gain": 20,
+            "supported_depths": {
+              "2": 13,
+              "3": 7
+            },
+            "trained_depths": {
+              "3": 12,
+              "4": 8
+            }
+          },
+          "selectable": {
+            "median_base_bits": 1647.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 1647.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "1": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "2->1": 13,
+          "3->1": 7
+        },
+        "pairs": 20
+      },
+      "training_only": {
+        "codes": {
+          "fixed": {
+            "median_base_bits": 2258.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 2258.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          },
+          "selectable": {
+            "median_base_bits": 1647.0,
+            "median_gain_bits": 0.0,
+            "median_supported_bits": 1647.0,
+            "positive_gain": 0,
+            "supported_depths": {
+              "1": 20
+            },
+            "trained_depths": {
+              "4": 20
+            }
+          }
+        },
+        "depth_transitions": {
+          "1->1": 20
+        },
+        "pairs": 20
+      }
+    }
+  },
+  "independently_rebuilt_bitstreams": 1440,
+  "ledger_sha256": "a63e8a659c49e96dce799ae749d517163dd85086f3db2bdae297aff8ad2120f4",
+  "matched_cases": 360,
+  "protocol_sha256": "6c34af186ffd49cc723acac8d1015df8c4b164aeb601937db8dd7d8b3f25d10b",
+  "registration_commit": "8325293969ee4fcccf03bbd74f288a7dbf087112",
+  "report_sha256": "c87fe8f20149af477dd2c7a9c1ec9b5af7e85fef0019d2179e189e75fd0cdf2b",
+  "shuffled_positive_gain": {
+    "fixed": 57,
+    "selectable": 0
+  },
+  "verified_fits": 720
+}
