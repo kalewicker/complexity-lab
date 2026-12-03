@@ -17,3 +17,16 @@ python3 scripts/calibrate_composition.py --code selectable audit build/f09-selec
 Both smoke plants ranked 1/100. Both shuffled worlds and every one of their draws had zero gain, giving ranks of 100/100. The independent implementation refitted all 396 smoke draws. The audit matched byte for byte, rejected an archive supplied under the wrong code, and preserved malformed and missing cases in their denominators. The fixed-width validation archive still matched its published report. Both Release tests passed. [Smoke evidence](evidence/E01-F09-selectable-calibration-v1-smoke.json)
 
 Run `validation` in place of `smoke` with a fresh output directory. This panel calibrates one whole-chain decision for the declared null and planted effect. Per-level inference and transfer to other budgets remain separate checks.
+
+## Registered results
+
+All 700 worlds and 69,300 refits completed from registration commit `15608117bbed93e3587315a768a4f7edf6f82d84`. Both registered criteria passed. [Per-world ledger](evidence/E01-F09-selectable-calibration-v1-worlds.jsonl)
+
+| Population | Positive observed gain | Rejections | Simultaneous bound |
+|---|---:|---:|---|
+| Shuffled controls | 0 / 350 | 0 / 350 | False-positive upper bound 1.0485% |
+| Depth-four plants | 350 / 350 | 350 / 350 | Sensitivity lower bound 98.9515% |
+
+Every shuffled control stopped at trained depth one and tied all 99 of its surrogate gains at zero. Every observed plant saved 142 bits and ranked 1/100. All 69,300 surrogate refits had zero supported gain. At this budget, the statistic therefore separated the two populations by whether they saved any bits after the full code charges. This establishes the registered bounds for the declared exchangeable shuffle and planted effect.
+
+The read-only audit reproduced the report byte for byte. An independent implementation regenerated all 700 observed fits, reconciled every archived comparison and the exact binomial bounds, and refitted 792 seeded draws from four registered groups. The raw archive is at `build/f09-selectable-calibration-validation-v1`. [Summary and digests](evidence/E01-F09-selectable-calibration-v1-summary.json)
