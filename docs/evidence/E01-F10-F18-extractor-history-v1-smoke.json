@@ -1,0 +1,28 @@
+{
+  "events": {
+    "candidate": 2,
+    "confirmed": 2,
+    "lost": 2,
+    "retired": 2,
+    "reused": 2
+  },
+  "evidence": {
+    "checked_absence": 4,
+    "incomplete_split": 2,
+    "missing": 2,
+    "present_without_support": 2,
+    "supported": 14
+  },
+  "groups": 2,
+  "groups_passed": 2,
+  "ledger_sha256": "6340f3e5ffa3d17531e473b5aeda4018791810a955381de5ad44efd2d762162f",
+  "manifest": {
+    "extractor_sha256": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "mode": "smoke",
+    "protocol_sha256": "a0e3372e4703d3068605ee5d9b6821f1820f602d86100f117081301f7f4a9030"
+  },
+  "matched_windows": 24,
+  "passed": true,
+  "planned_windows": 24,
+  "protocol": "E01-F10-F18-extractor-history-v1"
+}

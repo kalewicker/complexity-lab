@@ -59,9 +59,16 @@ struct TemporalCategoricalContextResult {
     std::size_t alphabet_size, std::size_t maximum_depth, std::size_t horizon,
     std::optional<std::size_t> state_js_millibits);
 
+struct TemporalMotifEvidence {
+    std::vector<TypeId> pattern;
+    // Zero-based site starts in each held-out snapshot, in split order.
+    std::vector<std::vector<std::size_t>> test_placements;
+};
+
 struct TemporalMotifCosts {
     EncodedCategorical model;
     std::uint64_t test_header_bits{}, placement_bits{}, residual_bits{}, occurrences{};
+    std::optional<TemporalMotifEvidence> evidence;
     [[nodiscard]] std::uint64_t test_bits() const {
         return checked_add(test_header_bits, checked_add(placement_bits, residual_bits));
     }
@@ -142,6 +149,11 @@ score_categorical_motif_permutations(IObservationSource& source, TemporalCategor
 [[nodiscard]] TemporalMotifPermutationResult
 score_categorical_motif_site_permutations(IObservationSource& source, TemporalCategoricalSplit split,
                                           std::size_t draws, std::uint64_t seed, CodeLimits limits = {});
+
+// The same shared-site test, with the observed frozen definition and placements.
+[[nodiscard]] TemporalMotifPermutationResult
+score_categorical_motif_site_evidence(IObservationSource& source, TemporalCategoricalSplit split,
+                                      std::size_t draws, std::uint64_t seed, CodeLimits limits = {});
 
 struct TemporalDictionaryPermutationResult {
     TemporalCategoricalDictionaryResult observed;

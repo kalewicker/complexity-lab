@@ -189,13 +189,20 @@ std::optional<std::int64_t> TemporalCategoricalDictionaryCosts::charged_gain_vs_
 namespace {
 class TemporalMotifScorer {
 public:
+    explicit TemporalMotifScorer(bool record_evidence = false) : record_evidence_(record_evidence) {}
+
     void fit(std::span<const TypeId> training, std::size_t sites,
              CodeLimits limits, TemporalCategoricalMotifCosts& costs) {
         baseline_.emplace(FrozenCategoricalModel::fit(training, limits));
         costs.baseline_model = baseline_->model_code();
         motif_ = FrozenCategoricalMotif::fit_frames(training, sites, limits);
         if (motif_) {
-            costs.motif.emplace(TemporalMotifCosts{motif_->model_code()});
+            auto& fitted = costs.motif.emplace();
+            fitted.model = motif_->model_code();
+            if (record_evidence_) {
+                const auto pattern = motif_->pattern();
+                fitted.evidence.emplace().pattern.assign(pattern.begin(), pattern.end());
+            }
         }
     }
 
@@ -203,16 +210,20 @@ public:
         const auto encoded = baseline_->encode(test, limits);
         costs.baseline_test_bits = checked_add(costs.baseline_test_bits, encoded.code.length.total_bits());
         if (motif_) {
-            const auto frame = motif_->encode(test, limits);
+            auto frame = motif_->encode(test, limits);
             auto& sums = *costs.motif;
             sums.test_header_bits = checked_add(sums.test_header_bits, frame.code.length.header_bits);
             sums.placement_bits = checked_add(sums.placement_bits, frame.placement_bits);
             sums.residual_bits = checked_add(sums.residual_bits, frame.code.length.data_bits - frame.placement_bits);
             sums.occurrences = checked_add(sums.occurrences, frame.placements.size());
+            if (sums.evidence) {
+                sums.evidence->test_placements.push_back(std::move(frame.placements));
+            }
         }
     }
 
 private:
+    bool record_evidence_;
     std::optional<FrozenCategoricalModel> baseline_;
     std::optional<FrozenCategoricalMotif> motif_;
 };
@@ -282,8 +293,10 @@ Result score_motif_window(IObservationSource& source, TemporalCategoricalSplit s
 }
 
 TemporalCategoricalMotifResult score_single_window(IObservationSource& source, TemporalCategoricalSplit split,
-                                                    CodeLimits limits, MotifWindows* windows = nullptr) {
-    auto result = score_motif_window<TemporalCategoricalMotifResult, TemporalMotifScorer>(source, split, limits, windows);
+                                                    CodeLimits limits, MotifWindows* windows = nullptr,
+                                                    bool record_evidence = false) {
+    auto result = score_motif_window<TemporalCategoricalMotifResult>(
+        source, split, limits, windows, TemporalMotifScorer{record_evidence});
     if (result.costs && !result.costs->motif) {
         result.reason = "no_training_motif";
     }
@@ -431,16 +444,35 @@ TemporalMotifPermutationResult score_categorical_motif_permutations(IObservation
                                                                      CodeLimits limits) {
     return score_motif_permutations<TemporalMotifPermutationResult, TemporalMotifScorer>(
         source, split, count, seed, limits, permute_independent_frames,
-        score_single_window, &TemporalCategoricalMotifCosts::charged_gain_bits);
+        [](auto& input, auto window, auto caps, auto* frames) {
+            return score_single_window(input, window, caps, frames);
+        }, &TemporalCategoricalMotifCosts::charged_gain_bits);
+}
+
+namespace {
+TemporalMotifPermutationResult score_site_permutations(IObservationSource& source, TemporalCategoricalSplit split,
+                                                       std::size_t count, std::uint64_t seed, CodeLimits limits,
+                                                       bool record_evidence) {
+    return score_motif_permutations<TemporalMotifPermutationResult, TemporalMotifScorer>(
+        source, split, count, seed, limits, permute_all_shared_sites,
+        [record_evidence](auto& input, auto window, auto caps, auto* frames) {
+            return score_single_window(input, window, caps, frames, record_evidence);
+        }, &TemporalCategoricalMotifCosts::charged_gain_bits);
+}
 }
 
 TemporalMotifPermutationResult score_categorical_motif_site_permutations(IObservationSource& source,
                                                                           TemporalCategoricalSplit split,
                                                                           std::size_t count, std::uint64_t seed,
                                                                           CodeLimits limits) {
-    return score_motif_permutations<TemporalMotifPermutationResult, TemporalMotifScorer>(
-        source, split, count, seed, limits, permute_all_shared_sites,
-        score_single_window, &TemporalCategoricalMotifCosts::charged_gain_bits);
+    return score_site_permutations(source, split, count, seed, limits, false);
+}
+
+TemporalMotifPermutationResult score_categorical_motif_site_evidence(IObservationSource& source,
+                                                                      TemporalCategoricalSplit split,
+                                                                      std::size_t count, std::uint64_t seed,
+                                                                      CodeLimits limits) {
+    return score_site_permutations(source, split, count, seed, limits, true);
 }
 
 TemporalDictionaryPermutationResult score_categorical_motif_dictionary_site_permutations(

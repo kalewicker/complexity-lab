@@ -76,6 +76,8 @@ public:
 
     [[nodiscard]] const EncodedCategorical& model_code() const & { return model_; }
     const EncodedCategorical& model_code() const && = delete;
+    [[nodiscard]] std::span<const TypeId> pattern() const & { return {pattern_.data(), width_}; }
+    std::span<const TypeId> pattern() const && = delete;
     [[nodiscard]] EncodedFrozenMotif encode(std::span<const TypeId> test, CodeLimits limits = {}) const;
     [[nodiscard]] std::vector<TypeId> decode(std::span<const std::uint8_t> bytes,
                                              std::uint64_t bits, CodeLimits limits = {}) const;

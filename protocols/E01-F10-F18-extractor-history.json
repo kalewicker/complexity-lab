@@ -1,0 +1,27 @@
+{
+  "protocol": "E01-F10-F18-extractor-history-v1",
+  "population": {"smoke_groups": 2, "development_groups": 20},
+  "site_calibration": "E01-categorical-motif-site-calibration-v1",
+  "site_calibration_sha256": "9c22e324ee77b444c3e52ff01d2822ce8d212d4cd2bdcb2aa595fdbeb48e3cea",
+  "pattern": [1, 2, 3, 4],
+  "policy": {
+    "minimum_support_windows": 3,
+    "minimum_checkpoint_span": 2,
+    "retire_after_complete_absences": 2,
+    "retention_lag": 2
+  },
+  "timeline": [
+    {"input": "plant", "evidence": "supported", "state": "candidate", "events": ["candidate"], "supports": 1, "absences": 0, "retained": null},
+    {"input": "alias", "evidence": "supported", "state": "candidate", "events": [], "supports": 1, "absences": 0, "retained": null},
+    {"input": "missing", "evidence": "missing", "state": "unknown_coverage", "events": [], "supports": 1, "absences": 0, "retained": null},
+    {"input": "plant", "evidence": "supported", "state": "candidate", "events": [], "supports": 2, "absences": 0, "retained": 0},
+    {"input": "plant", "evidence": "supported", "state": "active", "events": ["confirmed"], "supports": 3, "absences": 0, "retained": null},
+    {"input": "weak", "evidence": "present_without_support", "state": "unknown_coverage", "events": [], "supports": 3, "absences": 0, "retained": null},
+    {"input": "empty", "evidence": "checked_absence", "state": "dormant", "events": ["lost"], "supports": 3, "absences": 1, "retained": 0},
+    {"input": "short", "evidence": "incomplete_split", "state": "unknown_coverage", "events": [], "supports": 3, "absences": 1, "retained": null},
+    {"input": "empty", "evidence": "checked_absence", "state": "retired", "events": ["retired"], "supports": 3, "absences": 2, "retained": 0},
+    {"input": "plant", "evidence": "supported", "state": "active", "events": ["reused"], "supports": 4, "absences": 0, "retained": null},
+    {"input": "plant", "evidence": "supported", "state": "active", "events": [], "supports": 5, "absences": 0, "retained": 0},
+    {"input": "plant", "evidence": "supported", "state": "active", "events": [], "supports": 6, "absences": 0, "retained": 1}
+  ]
+}
