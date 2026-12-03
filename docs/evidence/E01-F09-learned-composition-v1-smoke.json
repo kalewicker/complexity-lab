@@ -1,0 +1,271 @@
+{
+  "by_scale": {
+    "16": {
+      "plant_1": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "1": 2
+        }
+      },
+      "plant_2": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "2": 2
+        },
+        "trained_depths": {
+          "2": 2
+        }
+      },
+      "plant_3": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "3": 2
+        },
+        "trained_depths": {
+          "3": 2
+        }
+      },
+      "plant_4": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "4": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      },
+      "shuffled": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "2": 2
+        },
+        "trained_depths": {
+          "2": 2
+        }
+      },
+      "training_only": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      }
+    },
+    "32": {
+      "plant_1": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "1": 2
+        }
+      },
+      "plant_2": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "2": 2
+        },
+        "trained_depths": {
+          "2": 2
+        }
+      },
+      "plant_3": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "3": 2
+        },
+        "trained_depths": {
+          "3": 2
+        }
+      },
+      "plant_4": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "4": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      },
+      "shuffled": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 1,
+          "2": 1
+        },
+        "trained_depths": {
+          "3": 2
+        }
+      },
+      "training_only": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      }
+    },
+    "64": {
+      "plant_1": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "1": 2
+        }
+      },
+      "plant_2": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "2": 2
+        },
+        "trained_depths": {
+          "2": 2
+        }
+      },
+      "plant_3": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "3": 2
+        },
+        "trained_depths": {
+          "3": 2
+        }
+      },
+      "plant_4": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "4": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      },
+      "shuffled": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "2": 2
+        },
+        "trained_depths": {
+          "3": 1,
+          "4": 1
+        }
+      },
+      "training_only": {
+        "counts": {
+          "failed": 0,
+          "unresolved": 0,
+          "unstarted": 0,
+          "verified": 2
+        },
+        "supported_depths": {
+          "1": 2
+        },
+        "trained_depths": {
+          "4": 2
+        }
+      }
+    }
+  },
+  "independent_cli_and_nomination_checks": 36,
+  "independently_rebuilt_bitstreams": 72,
+  "invalid_budgets_and_premade_candidates_rejected": true,
+  "protocol_sha256": "fb0a8b7486d020c149ac9eecdf1aa1bff9585949a4236c17b360c44886770221",
+  "report_sha256": "5ef8b954a7b1f18edf8c7e5ee509a93ba6151573d27f7fef1cead86b1e79ce53",
+  "substitution_and_missing_cells_preserved": true,
+  "verified_cells": 36
+}

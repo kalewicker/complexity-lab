@@ -22,8 +22,8 @@ def dictionary_bits(rules, width):
     return len(gamma(len(rules) + 1)) + sum(len(gamma(len(rule))) + width * len(rule) for rule in rules)
 
 
-def token_bits(tokens, width):
-    return len(gamma(len(tokens) + 1)) + width * len(tokens)
+def token_bits(count, width):
+    return len(gamma(count + 1)) + width * count
 
 
 def encode(rules, tokens, width):
@@ -132,7 +132,7 @@ def encoded_summary(rules, tokens, width, original, leaves):
     payload = encode(rules, tokens, width)
     if decode(payload, leaves, width) != original:
         raise ValueError("fitted composition code did not reconstruct its input")
-    bits = dictionary_bits(rules, width) + token_bits(tokens, width)
+    bits = dictionary_bits(rules, width) + token_bits(len(tokens), width)
     if len(payload) != bits:
         raise ValueError("encoded length differs from measured composition cost")
     return {"bits": bits, "sha256": sha256(payload.encode("ascii")).hexdigest(), "tokens": len(tokens)}
@@ -144,7 +144,7 @@ def score(data):
     training = original_train = read_tokens(data, "training", codes)
     heldout = original_test = read_tokens(data, "heldout", codes)
     accepted_expansions = {expansions[name] for name in codes}
-    base_test = dictionary_bits([], width) + token_bits(heldout, width)
+    base_test = dictionary_bits([], width) + token_bits(len(heldout), width)
     supported_test = base_test
     rules, rows = [], []
     supported_depth = 1
@@ -167,21 +167,21 @@ def score(data):
         proposed = rules + [parts]
         increment = dictionary_bits(proposed, width) - dictionary_bits(rules, width)
         train_new, train_hits = replace(training, parts, len(codes))
-        train_gain = token_bits(training, width) - token_bits(train_new, width) - increment
+        train_gain = token_bits(len(training), width) - token_bits(len(train_new), width) - increment
         row.update(model_bits=increment, train_hits=train_hits, train_gain_bits=train_gain)
         if train_gain <= 0:
             row["status"] = "no_training_gain"
             continue
 
         test_new, test_hits = replace(heldout, parts, len(codes))
-        test_gain = token_bits(heldout, width) - token_bits(test_new, width) - increment
+        test_gain = token_bits(len(heldout), width) - token_bits(len(test_new), width) - increment
         row.update(test_hits=test_hits, test_gain_bits=test_gain)
         row["status"] = "no_heldout_gain" if test_gain <= 0 else "unsupported_predecessor"
         if supported_depth == depths[name] - 1 and test_gain > 0:
             row["status"] = "supported"
             supported_depth = depths[name]
             supported_gain += test_gain
-            supported_test = dictionary_bits(proposed, width) + token_bits(test_new, width)
+            supported_test = dictionary_bits(proposed, width) + token_bits(len(test_new), width)
 
         accepted_expansions.add(expansions[name])
         codes[name] = len(codes)
@@ -196,12 +196,70 @@ def score(data):
             "heldout_code": encoded_summary(rules, heldout, width, original_test, leaves)}
 
 
+def adjacent_pairs(tokens):
+    """Count disjoint matches separately for each ordered pair."""
+    counts, next_position = {}, {}
+    for index, pair in enumerate(zip(tokens, tokens[1:])):
+        if index >= next_position.get(pair, 0):
+            counts[pair] = counts.get(pair, 0) + 1
+            next_position[pair] = index + 2
+    return counts
+
+
+def discover(data, max_rules):
+    if data["candidates"]:
+        raise ValueError("discovery requires an empty candidate list")
+    width, codes, leaf_expansions, _ = read_design(data)
+    if not integer(max_rules, 0) or len(codes) + max_rules > 2**width:
+        raise ValueError("discovery rule budget exceeds reference capacity")
+    names = list(codes)
+    expansions = [leaf_expansions[name] for name in names]
+    known = set(expansions)
+    tokens = read_tokens(data, "training", codes)
+    candidates, rules, rounds = [], [], []
+    for _ in range(max_rules):
+        gains = {}
+        before = dictionary_bits(rules, width) + token_bits(len(tokens), width)
+        for pair, hits in adjacent_pairs(tokens).items():
+            if rules and len(names) - 1 not in pair:
+                continue
+            a, b = pair
+            expansion = expansions[a] + expansions[b]
+            if expansion in known or len(expansion) > TOKEN_LIMIT:
+                continue
+            after = dictionary_bits(rules + [pair], width) + token_bits(len(tokens) - hits, width)
+            gains[pair] = before - after
+        if not gains:
+            break
+        winner = max(gains, key=gains.get)
+        if gains[winner] <= 0:
+            break
+        code = len(names)
+        name = f"composition-{code}"
+        while name in names:
+            name += "-"
+        children = [names[child] for child in winner]
+        candidates.append({"name": name, "children": children})
+        rounds.append({"eligible_pairs": len(gains), "train_gain_bits": gains[winner]})
+        tokens, _ = replace(tokens, winner, code)
+        rules.append(winner)
+        a, b = winner
+        expansions.append(expansions[a] + expansions[b])
+        known.add(expansions[-1])
+        names.append(name)
+    report = score(data | {"candidates": candidates})
+    return report | {"discovery": {"max_rules": max_rules, "rounds": rounds,
+                                   "stop": "rule_budget" if len(rules) == max_rules else "no_positive_candidate"}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fixture", type=Path)
+    parser.add_argument("--discover", type=int, metavar="MAX_RULES")
     args = parser.parse_args()
     try:
-        report = score(json.loads(args.fixture.read_bytes()))
+        data = json.loads(args.fixture.read_bytes())
+        report = score(data) if args.discover is None else discover(data, args.discover)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(report, indent=2, sort_keys=True))

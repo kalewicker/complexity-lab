@@ -1,0 +1,22 @@
+{
+  "protocol": "E01-F09-learned-composition-v1",
+  "scope": "training-only discovery of an ordered binary composition chain over frozen categorical motifs",
+  "rosters": {"smoke": 2, "development": 20},
+  "copies_per_window": [16, 32, 64],
+  "seed_namespace": "<protocol>\n<mode>\n<index>",
+  "reference_bits": 7,
+  "maximum_rules": 3,
+  "candidate_rule": "enumerate ordered adjacent pairs in the training stream; after the first merge each pair must contain the last fitted rule",
+  "selection": "discard duplicate flattened expansions; maximize positive complete training code reduction with leftmost disjoint matches, breaking ties by first training occurrence",
+  "conditions": {
+    "plant_1": {"tile_width": 1, "trained_depth": 1, "supported_depth": 1},
+    "plant_2": {"tile_width": 2, "trained_depth": 2, "supported_depth": 2},
+    "plant_3": {"tile_width": 3, "trained_depth": 3, "supported_depth": 3},
+    "plant_4": {"tile_width": 4, "trained_depth": 4, "supported_depth": 4},
+    "training_only": {"tile_width": 4, "trained_depth": 4, "supported_depth": 1},
+    "shuffled": {"tile_width": 4}
+  },
+  "matching": "use a fixed alphabet of four tile motifs and 64 separator motifs; use each chosen separator once per fold; training_only reverses each held-out tile; shuffled independently permutes the full train and test streams from plant_4 without changing their histograms",
+  "decision": "planted depths and absent transfer must match the declared values; retain every shuffled case and report depth and gains descriptively",
+  "limits": "development evidence for greedy binary chains against the fixed-width leaf code; shuffled diagnostics carry no calibration or population error claim"
+}
