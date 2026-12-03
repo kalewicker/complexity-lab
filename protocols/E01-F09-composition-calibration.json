@@ -1,0 +1,27 @@
+{
+  "protocol": "E01-F09-composition-calibration-v1",
+  "parent_protocol_sha256": "fb0a8b7486d020c149ac9eecdf1aa1bff9585949a4236c17b360c44886770221",
+  "scope": "E01c calibration of a single whole-chain statistic at the smallest F09 development scale",
+  "rosters": {"smoke": 2, "validation": 350},
+  "copies_per_window": 16,
+  "conditions": ["shuffled", "plant_4"],
+  "seed_namespace": "<protocol>\n<mode>\n<index>\n<fixture or permutation.condition>",
+  "permutation": {
+    "draws": 99,
+    "action": "independently Fisher-Yates shuffle the training and held-out leaf tokens on each draw, preserving each fold's histogram and frozen alphabet",
+    "refit": "rerun the full parent discovery, fitting and held-out accounting, including the trained chain and supported-prefix selection",
+    "statistic": "total charged held-out gain of the supported prefix, or zero when the prefix has no fitted composition",
+    "ties": "count every null gain at least as large as the observed gain"
+  },
+  "decision": {
+    "rank_cutoff": [1, 20],
+    "family_error": [1, 20],
+    "maximum_false_positive_rate": [1, 10],
+    "minimum_sensitivity": [4, 5],
+    "maximum_possible_false_positives": 23,
+    "minimum_detected_plants": 295,
+    "missing": "unresolved or unstarted null worlds count as possible false positives; unresolved or unstarted plants count as misses"
+  },
+  "audit_replay_indices": [0, 99, 199, 349],
+  "limits": "applies to the declared exchangeable shuffle null and planted effect at 16 copies; calibrated rank belongs to the whole chain and gives no separate decision for an individual level"
+}
