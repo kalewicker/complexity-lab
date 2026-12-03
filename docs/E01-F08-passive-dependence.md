@@ -19,3 +19,17 @@ python3 scripts/check_module_dependence.py audit build/f08-passive-dependence-sm
 All 18 smoke cells completed. Both coupled cases cleared the conditioned cutoff and both controls stayed below it at all three scales. The read-only audit reproduced the report byte for byte, rejected a substituted trace, and retained a missing trace in the denominator. Changing the guard preserved the scores. An independent calculation verified the generators, matched targets, and all 72 model losses. Both Release tests passed. [Smoke evidence](evidence/E01-F08-passive-dependence-v1-smoke.json)
 
 Use `development` in place of `smoke` with a fresh output directory for the reserved roster. This fixture tests a supplied driver and fixed binary modules. It provides development evidence for the reference forecast, with population calibration and blind evaluation as separate stages.
+
+## Development results
+
+The panel ran from registration commit `87f18b047b380a6ca47f939e395555d87e1a30d0`. All 180 cells completed and every registered check passed. Each count below is out of 20 groups. [Per-cell ledger](evidence/E01-F08-passive-dependence-v1-cells.jsonl)
+
+| Training snapshots | Coupled above cutoff with driver | Common drive above cutoff without driver | Common drive above cutoff with driver | Independent above cutoff with driver |
+|---:|---:|---:|---:|---:|
+| 512 | 20 | 20 | 0 | 0 |
+| 2,048 | 20 | 20 | 0 | 0 |
+| 4,096 | 20 | 20 | 0 | 0 |
+
+The coupled and common-drive pairs had exactly equal driver-blind losses at every scale. With 4,096 training snapshots, their shared median gain without the driver was 0.2398 bits per target. Including the driver left a median gain of 0.2412 bits in the coupled condition and reduced the common-drive median to −0.0006 bits. Every scored history appeared in training in all four models on all three scales.
+
+The read-only replay reproduced the report byte for byte. An independent implementation regenerated the 60 traces, checked matching and the training and test windows, and reproduced all 720 held-out model losses and the registered decisions. The raw archive is at `build/f08-passive-dependence-development-v1`. The result is specific to the declared binary generators, one-step horizon, and observed driver. [Summary and digests](evidence/E01-F08-passive-dependence-v1-summary.json)

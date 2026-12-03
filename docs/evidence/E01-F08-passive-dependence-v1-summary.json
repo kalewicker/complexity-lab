@@ -1,0 +1,196 @@
+{
+  "by_scale": {
+    "2048": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0016472598706606667,
+            "driver_blind": 0.23969282431936717
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 20,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.24016497404985498,
+            "driver_blind": 0.23969282431936717
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0005369652866756836,
+            "driver_blind": 7.62261729747582e-05
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        }
+      },
+      "paired_equal_driver_blind": 20
+    },
+    "4096": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0006254141303896343,
+            "driver_blind": 0.2398028973071455
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 20,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.24124645389263555,
+            "driver_blind": 0.2398028973071455
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0004009060179811508,
+            "driver_blind": -5.877634553841382e-06
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        }
+      },
+      "paired_equal_driver_blind": 20
+    },
+    "512": {
+      "conditions": {
+        "common_drive": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.004843243613190273,
+            "driver_blind": 0.23610232697094935
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "coupled": {
+          "at_cutoff": {
+            "conditioned": 20,
+            "driver_blind": 20
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": 0.2384026317644053,
+            "driver_blind": 0.23610232697094935
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        },
+        "independent": {
+          "at_cutoff": {
+            "conditioned": 0,
+            "driver_blind": 0
+          },
+          "median_gain_bits_per_target": {
+            "conditioned": -0.0055683176027579995,
+            "driver_blind": -0.0017446988458214019
+          },
+          "status_counts": {
+            "unresolved": 0,
+            "unstarted": 0,
+            "verified": 20
+          }
+        }
+      },
+      "paired_equal_driver_blind": 20
+    }
+  },
+  "development_checks": {
+    "by_scale": {
+      "2048": {
+        "all_worlds_verified": true,
+        "conditioned_common_drive_control": true,
+        "conditioned_coupled_detected": true,
+        "conditioned_independent_control": true,
+        "driver_blind_common_drive_detected": true,
+        "paired_driver_blind_equivalence": true
+      },
+      "4096": {
+        "all_worlds_verified": true,
+        "conditioned_common_drive_control": true,
+        "conditioned_coupled_detected": true,
+        "conditioned_independent_control": true,
+        "driver_blind_common_drive_detected": true,
+        "paired_driver_blind_equivalence": true
+      },
+      "512": {
+        "all_worlds_verified": true,
+        "conditioned_common_drive_control": true,
+        "conditioned_coupled_detected": true,
+        "conditioned_independent_control": true,
+        "driver_blind_common_drive_detected": true,
+        "paired_driver_blind_equivalence": true
+      }
+    },
+    "pass": true
+  },
+  "independently_checked_model_losses": 720,
+  "ledger_sha256": "70b4ad5e2336749888696c2ada9c2dce9bcd13f72bf019d79221f3595aac26a3",
+  "manifest_sha256": "5ede9779de1b307c99c1ac9b4f3560132f1036dc91b6fa290c95df953f334199",
+  "matched_targets": {
+    "count": 512,
+    "first_zero_based_index": 4098
+  },
+  "protocol_sha256": "14e92e14ae3342a9190a99021a6efd5e99d3851f365193a99eb35b2d746cb547",
+  "registration_commit": "87f18b047b380a6ca47f939e395555d87e1a30d0",
+  "report_sha256": "c3ea1e3704600d383d4433c07bfe9e4e5e2636c1cf695f695b26360cb8877c8b",
+  "verified_cells": 180,
+  "verified_groups": 20,
+  "verified_traces": 60
+}
