@@ -1,0 +1,60 @@
+{
+  "audit_rejected_changed_driver_margin": true,
+  "checked_population_count_gates": true,
+  "exact_ties_preserved": true,
+  "protocol_sha256": "e143ed894a20a9765583406a44276961e1ea8eed01134e46bf59df0939df7fce",
+  "ranks": {
+    "group-000": {
+      "common_drive": [
+        77,
+        100
+      ],
+      "coupled": [
+        1,
+        100
+      ],
+      "independent": [
+        18,
+        100
+      ]
+    },
+    "group-001": {
+      "common_drive": [
+        95,
+        100
+      ],
+      "coupled": [
+        1,
+        100
+      ],
+      "independent": [
+        67,
+        100
+      ]
+    }
+  },
+  "report_sha256": "3f67c1e507ef23d44b1fef61900a972153de17c7f997f1ea2cf94f71a42e4146",
+  "strata": {
+    "common_drive": {
+      "rejected": 0,
+      "retained": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "coupled": {
+      "rejected": 2,
+      "retained": 0,
+      "unresolved": 0,
+      "unstarted": 0
+    },
+    "independent": {
+      "rejected": 0,
+      "retained": 2,
+      "unresolved": 0,
+      "unstarted": 0
+    }
+  },
+  "unstarted_case_preserved": true,
+  "verified_permutations": 594,
+  "verified_worlds": 6
+}

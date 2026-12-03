@@ -1,0 +1,27 @@
+{
+  "protocol": "E01-F08-dependence-calibration-v1",
+  "parent_protocol_sha256": "14e92e14ae3342a9190a99021a6efd5e99d3851f365193a99eb35b2d746cb547",
+  "split": {"train": 512, "guard": 1, "test": 513, "sites": 3},
+  "matched_targets": {"first_zero_based_index": 514, "count": 512},
+  "rosters": {"smoke": 2, "validation": 350},
+  "seed_namespace": "<protocol>\n<mode>\n<group index>\n<parent stream or permutation.condition>",
+  "permutation": {
+    "draws": 99,
+    "action": "shuffle source bits independently within each fold and driver value over the history positions that have a scored successor",
+    "rng": "SHA-256 counter rejection sampling, selecting the minority label positions by partial Fisher-Yates",
+    "refit": "refit the rich binary Jeffreys model from each shuffled training fold and score its shuffled test fold; the conditioned base is fixed under the shuffle",
+    "statistic": "signed held-out gain in bits per target; rank by exact rational likelihood of the rich fit since the base loss is fixed",
+    "ties": "include every equal likelihood in the upper tail",
+    "archive": "each draw stores 16 train counts followed by 16 test counts as little-endian u16, ordered by driver, current target, source, next target"
+  },
+  "decision": {
+    "rank_cutoff": [1, 20],
+    "family_error": [1, 20],
+    "maximum_false_positive_rate": [1, 10],
+    "minimum_sensitivity": [4, 5],
+    "maximum_possible_false_positives_per_null": 23,
+    "minimum_detected_plants": 297,
+    "missing": "unstarted or unresolved nulls count as possible false positives; unstarted or unresolved plants count as misses"
+  },
+  "limits": "conditional source exchangeability within driver and fold for the two parent null generators; fixed binary one-step forecast at one budget and one planted effect"
+}
