@@ -1,0 +1,33 @@
+{
+  "protocol": "E01-F10-F18-motif-history-v1",
+  "scope": "development fixture for exact categorical motif confirmation, loss, retirement, reuse, and unknown coverage",
+  "rosters": {"smoke": 2, "development": 20},
+  "scales": [1, 4, 16],
+  "seed_namespace": "<protocol>\n<mode>\n<index>",
+  "policy": {
+    "minimum_support_windows": 3,
+    "minimum_checkpoint_span": 2,
+    "retire_after_complete_absences": 2,
+    "retention_lag": 2
+  },
+  "weights": {"A": 67, "B": 99},
+  "schedule": [
+    {"checkpoint": 0, "coverage": "complete", "support": {"A": "a0"}, "states": {"A": "candidate"}, "events": ["candidate:A"]},
+    {"checkpoint": 1, "coverage": "complete", "support": {"A": "a0", "B": "b1"}, "states": {"A": "candidate", "B": "candidate"}, "events": ["candidate:B"]},
+    {"checkpoint": 2, "coverage": "unknown", "support": {}, "states": {"A": "unknown_coverage", "B": "unknown_coverage"}, "events": []},
+    {"checkpoint": 3, "coverage": "complete", "support": {"A": "a3", "B": "b3"}, "states": {"A": "candidate", "B": "candidate"}, "events": []},
+    {"checkpoint": 4, "coverage": "complete", "support": {"A": "a4", "B": "b4"}, "states": {"A": "active", "B": "active"}, "events": ["confirmed:A", "confirmed:B"]},
+    {"checkpoint": 5, "coverage": "complete", "support": {"B": "b5"}, "states": {"A": "dormant", "B": "active"}, "events": ["lost:A"]},
+    {"checkpoint": 6, "coverage": "unknown", "support": {}, "states": {"A": "unknown_coverage", "B": "unknown_coverage"}, "events": []},
+    {"checkpoint": 7, "coverage": "complete", "support": {"B": "b7"}, "states": {"A": "retired", "B": "active"}, "events": ["retired:A"]},
+    {"checkpoint": 8, "coverage": "complete", "support": {"A": "a8", "B": "b8"}, "states": {"A": "active", "B": "active"}, "events": ["reused:A"]},
+    {"checkpoint": 9, "coverage": "complete", "support": {"A": "a9"}, "states": {"A": "active", "B": "dormant"}, "events": ["lost:B"]},
+    {"checkpoint": 10, "coverage": "unknown", "support": {}, "states": {"A": "unknown_coverage", "B": "unknown_coverage"}, "events": []},
+    {"checkpoint": 11, "coverage": "complete", "support": {"A": "a11", "B": "b11"}, "states": {"A": "active", "B": "active"}, "events": ["reused:B"]},
+    {"checkpoint": 12, "coverage": "complete", "support": {}, "states": {"A": "dormant", "B": "dormant"}, "events": ["lost:A", "lost:B"]},
+    {"checkpoint": 13, "coverage": "complete", "support": {}, "states": {"A": "retired", "B": "retired"}, "events": ["retired:A", "retired:B"]},
+    {"checkpoint": 14, "coverage": "complete", "support": {"A": "a14"}, "states": {"A": "active", "B": "retired"}, "events": ["reused:A"]}
+  ],
+  "acceptance": "reproduce every registered state and event; preserve active, archived and lag-retained unit and bit totals across occurrence multiplicity; validate coverage and immutable identities",
+  "limits": "exact authored support artifacts in one scope per stream; motif discovery, support calibration, composition edges, and approximate identity are separate"
+}

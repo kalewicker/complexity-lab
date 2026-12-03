@@ -1,0 +1,37 @@
+{
+  "malformed_inputs_rejected": [
+    "duplicate_checkpoint",
+    "duplicate_definition",
+    "duplicate_occurrence",
+    "unexpected_model",
+    "unknown_with_evidence"
+  ],
+  "missing_retention_anchor_is_unknown": true,
+  "missing_stream_unstarted": true,
+  "normal_cli_matches": 6,
+  "protocol_sha256": "1aad1db1762ceba560ee043b8c5dd025f3fab6364e6230aecdf665825a4e17c4",
+  "report_sha256": "3d9b894d10d0b4bcf4d34e98ee8ece195ac82beff1f86c7cd9290c7a2fdeae16",
+  "substituted_stream_unresolved": true,
+  "verified_cells": 6,
+  "verified_checkpoints": 90,
+  "verified_scales": {
+    "1": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 2
+    },
+    "16": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 2
+    },
+    "4": {
+      "failed": 0,
+      "unresolved": 0,
+      "unstarted": 0,
+      "verified": 2
+    }
+  }
+}
