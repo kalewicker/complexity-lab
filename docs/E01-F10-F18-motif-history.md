@@ -44,3 +44,5 @@ All 60 histories from registration commit `bab671c91812e8b72a1d7d950eb1d21d412c5
 | 14 | 67 | 0 | 166 | Motif A returns again |
 
 Each history recorded two confirmations, four losses, three retirements, and three reuses. Missing coverage emitted none of those events. At checkpoint 14 the archive still held both confirmed definitions, while the active total accounted only for the motif present in that window. The raw archive is at `build/f10-f18-motif-history-development-v1`. [Summary and checkpoint totals](evidence/E01-F10-F18-motif-history-v1-summary.json)
+
+The extractor-linked follow-up uses held-out trace output as the source of support artifacts. [Extractor history results](E01-F10-F18-extractor-history.md)

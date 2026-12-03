@@ -1,0 +1,37 @@
+{
+  "audit": {
+    "aliased_folds_verified": 20,
+    "draws_verified": 19800,
+    "legacy_scores_matched": 220,
+    "placements_verified": 440,
+    "ranks_verified": 200,
+    "report_byte_equal": true
+  },
+  "events": {
+    "candidate": 20,
+    "confirmed": 20,
+    "lost": 18,
+    "retired": 18,
+    "reused": 18
+  },
+  "evidence": {
+    "checked_absence": 40,
+    "incomplete_split": 20,
+    "missing": 20,
+    "present_without_support": 24,
+    "supported": 136
+  },
+  "groups": 20,
+  "groups_passed": 17,
+  "ledger_sha256": "f011755a4e82f1ee1556b67cc44e61b393b6edfa9dd3cd25aaa788f10ab7a789",
+  "manifest": {
+    "extractor_sha256": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "mode": "development",
+    "protocol_sha256": "a0e3372e4703d3068605ee5d9b6821f1820f602d86100f117081301f7f4a9030"
+  },
+  "matched_windows": 221,
+  "passed": false,
+  "planned_windows": 240,
+  "protocol": "E01-F10-F18-extractor-history-v1",
+  "registration_commit": "494d90fb3afeab30dacde39cf72f0838a4bcba76"
+}
