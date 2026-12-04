@@ -1,0 +1,25 @@
+{
+  "protocol": "E01-F10-F18-confirmation-calibration-v1",
+  "extractor_history_sha256": "a0e3372e4703d3068605ee5d9b6821f1820f602d86100f117081301f7f4a9030",
+  "population": {
+    "histories_per_stratum": 240,
+    "smoke_histories_per_stratum": 2,
+    "strata": {
+      "independent_order": {"planted_checkpoints": [], "share_shuffled_order": false},
+      "shared_order": {"planted_checkpoints": [], "share_shuffled_order": true},
+      "two_plants": {"planted_checkpoints": [0, 2], "share_shuffled_order": false},
+      "persistent_plant": {"planted_checkpoints": [0, 2, 3, 5, 6], "share_shuffled_order": false}
+    },
+    "plant_stratum": "persistent_plant"
+  },
+  "schedule": {"scored_checkpoints": [0, 2, 3, 5, 6], "alias_checkpoint": 1, "alias_of": 0, "gap_checkpoint": 4},
+  "decision": {
+    "family_error": [1, 20],
+    "maximum_false_confirmation_rate": [1, 10],
+    "minimum_sensitivity": [9, 10],
+    "planning_false_confirmation_rate": [1, 50],
+    "planning_sensitivity": [49, 50]
+  },
+  "execution": {"workers": 4},
+  "limits": "The history is the sampling unit. Confirm any definition in a control for a false confirmation. Confirm exactly the planted definition for detection. All scheduled scored windows must resolve. Count unresolved or unstarted histories as possible false confirmations in controls and misses in plants. The fixed schedule permits no replacements or outcome-dependent rescoring."
+}
