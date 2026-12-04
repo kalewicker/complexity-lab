@@ -3,13 +3,19 @@
   "status": "development_candidate",
   "core_score": {
     "estimand": "Total charged definition bits of supported unique ordered categorical motifs, measured per exact observation window",
-    "code_id": "categorical.frozen_two_motif.v1",
-    "entry_point": "--categorical-motif-dictionary-temporal-evidence",
+    "code_ids": {
+      "single": "categorical.frozen_motif.v1",
+      "pair": "categorical.frozen_two_motif.v1"
+    },
+    "entry_points": {
+      "single": "--categorical-motif-temporal",
+      "pair": "--categorical-motif-dictionary-temporal"
+    },
     "decision_adapter": "E01-categorical-repetition-conditional-support-v1",
     "maximum_definitions": 2,
     "split": {"train": 4, "guard": 1, "test": 3},
     "inputs": "Exact fixed-site categorical traces, declared six-label slot layout, and a known first motif",
-    "second_entry": "Positive charged held-out gain versus the fitted baseline and versus the first entry, with exact conditional tail at most 1/20",
+    "second_entry": "Both held-out bits and total charged bits must improve over the Huffman baseline, the pair scorer first entry, and the independently fitted single entry when present. Exact conditional tail must be at most 1/20.",
     "null": "Two independent uniform permutations of the six labels excluding the first motif per held-out frame, conditional on the training nominee and the declared layout",
     "definition_cost": "32 bits per label plus the Elias gamma code length of the definition width",
     "scales": [
@@ -22,6 +28,7 @@
   "blind_criteria": {
     "fixture_seed_indices": {"first": 1000, "last": 1049},
     "groups_per_scale": 50,
+    "fixture_custody": "An independent operator instantiates the roster after the evaluator and fixture recipes are frozen. Keep the seed namespace and concrete fixtures sealed until the frozen evaluator has been submitted.",
     "early_condition": "The supported early dictionary must contain a single definition for the known first motif. Otherwise both comparisons fail.",
     "requirements_per_group": [
       "The diversified condition adds positive definition bits relative to early.",

@@ -1,0 +1,142 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "maximum_possible_false_pairs": 12,
+    "minimum_detected_pairs": 228,
+    "protocol": "E01-F10-F18-learned-families-v1",
+    "protocol_sha256": "80fe552fe0ac38bd6f6fa28d80803b285092cb8d8a835c2dac72c8688af582c5",
+    "reserved_scores": 6000,
+    "tail_error_per_bound": "1/200",
+    "window_tail_cutoff": "1/30"
+  },
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "histories": 1200,
+  "ledger_sha256": "7e0b46d01bdcec0088bb130f85fdfe8a258b6a7d948cd9a04c651ecd0a05011a",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "0e43b5d221705fc3478209105487665126b537e7",
+  "strata": {
+    "independent_null": {
+      "arms": {
+        "learned": {
+          "false_pair_upper_millionths": 21835,
+          "passed": true,
+          "statuses": {
+            "clear": 240
+          }
+        },
+        "supplied": {
+          "false_pair_upper_millionths": 21835,
+          "passed": true,
+          "statuses": {
+            "clear": 240
+          }
+        }
+      },
+      "histories": 240,
+      "injected_faults": {
+        "rejected": 1200
+      },
+      "matched_histories": 240,
+      "passed": true
+    },
+    "joint_independent": {
+      "arms": {
+        "learned": {
+          "passed": true,
+          "sensitivity_lower_millionths": 978165,
+          "statuses": {
+            "detected": 240
+          }
+        },
+        "supplied": {
+          "passed": true,
+          "sensitivity_lower_millionths": 978165,
+          "statuses": {
+            "detected": 240
+          }
+        }
+      },
+      "histories": 240,
+      "injected_faults": {
+        "rejected": 1200
+      },
+      "matched_histories": 240,
+      "passed": true
+    },
+    "joint_shared": {
+      "arms": {
+        "learned": {
+          "passed": true,
+          "sensitivity_lower_millionths": 978165,
+          "statuses": {
+            "detected": 240
+          }
+        },
+        "supplied": {
+          "passed": true,
+          "sensitivity_lower_millionths": 978165,
+          "statuses": {
+            "detected": 240
+          }
+        }
+      },
+      "histories": 240,
+      "injected_faults": {
+        "rejected": 1200
+      },
+      "matched_histories": 240,
+      "passed": true
+    },
+    "shared_one_plant": {
+      "arms": {
+        "learned": {
+          "false_pair_upper_millionths": 21835,
+          "passed": true,
+          "statuses": {
+            "clear": 240
+          }
+        },
+        "supplied": {
+          "false_pair_upper_millionths": 21835,
+          "passed": true,
+          "statuses": {
+            "clear": 240
+          }
+        }
+      },
+      "histories": 240,
+      "injected_faults": {
+        "rejected": 1200
+      },
+      "matched_histories": 240,
+      "passed": true
+    },
+    "two_second_plants": {
+      "arms": {
+        "learned": {
+          "false_pair_upper_millionths": 30548,
+          "passed": true,
+          "statuses": {
+            "clear": 239,
+            "false_pair": 1
+          }
+        },
+        "supplied": {
+          "false_pair_upper_millionths": 30548,
+          "passed": true,
+          "statuses": {
+            "clear": 239,
+            "false_pair": 1
+          }
+        }
+      },
+      "histories": 240,
+      "injected_faults": {
+        "rejected": 1200
+      },
+      "matched_histories": 240,
+      "passed": true
+    }
+  }
+}

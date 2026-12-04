@@ -1,0 +1,60 @@
+[
+  {
+    "arms": {
+      "learned": {
+        "confirmations": {
+          "b85da9538f0314699d776ce524c0cc64a25047c73b9a4fd05e8263849861f196": 3,
+          "d6d16fbdbb96ac8e79a2268bace1b446a94708803413f320c7cb99aca6f57c4d": 6
+        },
+        "status": "false_pair"
+      },
+      "supplied": {
+        "confirmations": {
+          "b85da9538f0314699d776ce524c0cc64a25047c73b9a4fd05e8263849861f196": 3,
+          "d6d16fbdbb96ac8e79a2268bace1b446a94708803413f320c7cb99aca6f57c4d": 6
+        },
+        "status": "false_pair"
+      }
+    },
+    "folds": [
+      {
+        "checkpoint": 0,
+        "correct_groups": true,
+        "fault": "rejected",
+        "layout": "accepted",
+        "matched_support": true
+      },
+      {
+        "checkpoint": 2,
+        "correct_groups": true,
+        "fault": "rejected",
+        "layout": "accepted",
+        "matched_support": true
+      },
+      {
+        "checkpoint": 3,
+        "correct_groups": true,
+        "fault": "rejected",
+        "layout": "accepted",
+        "matched_support": true
+      },
+      {
+        "checkpoint": 5,
+        "correct_groups": true,
+        "fault": "rejected",
+        "layout": "accepted",
+        "matched_support": true
+      },
+      {
+        "checkpoint": 6,
+        "correct_groups": true,
+        "fault": "rejected",
+        "layout": "accepted",
+        "matched_support": true
+      }
+    ],
+    "id": "two_second_plants-150",
+    "paired": true,
+    "stratum": "two_second_plants"
+  }
+]
