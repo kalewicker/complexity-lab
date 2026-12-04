@@ -81,6 +81,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F09 fresh calibration of the selectable composition code](docs/E01-F09-selectable-calibration.md)
 - [F10/F18 exact motif history across observation gaps](docs/E01-F10-F18-motif-history.md)
 - [F10/F18 history from held-out motif extraction](docs/E01-F10-F18-extractor-history.md)
+- [F10/F18 history-level confirmation calibration](docs/E01-F10-F18-confirmation-calibration.md)
 - [F11 categorical label invariance](docs/E01-F11-categorical-relabeling.md)
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)

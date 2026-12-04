@@ -23,3 +23,20 @@ python3 scripts/calibrate_confirmation.py audit build/f10-f18-confirmation-v1
 ```
 
 The smoke roster exercises five scores, one alias, and one gap in each of eight histories. The run roster reserves 4,800 scores and 475,200 permutation draws. Each scheduled score uses one attempt. The calibration concerns confirmation for these generators at one observation budget. Loss, retirement, reuse, and retention rates need their own history-level checks.
+
+## Calibration result
+
+The panel failed its simultaneous gate because the shared-order control produced 15 false confirmations. The registered limit was 13. All 960 histories resolved. [Run and audit summary](evidence/E01-F10-F18-confirmation-calibration-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-confirmation-calibration-v1-histories.jsonl)
+
+| Population | Confirmations by fifth window | One-sided rate bound | Gate |
+|---|---:|---:|---|
+| Independent shuffled order | 0/240 false | ≤1.81% | Pass |
+| Shared shuffled order | 15/240 false | ≤10.69% | Fail |
+| Two plants | 1/240 false | ≤2.63% | Pass |
+| Persistent plant | 240/240 correct | ≥98.19% | Pass |
+
+The extra two opportunities increased plant detections from 229 to 240. In the shared-order control they increased false confirmations from 12 to 15. Twelve of the 15 confirmed shared-order motifs passed the rank cutoff in all five distinct folds. The other three passed in three or four. All were ordered tuples of three or four persistent categorical labels. In the two-plant control, one shuffled fold supplied a third support for the target after both planted folds supported it.
+
+The shared-order generator holds the layout fixed while changing nuisance labels between scored folds. Consequently, distinct fold bytes can carry repeated evidence of the same arrangement even when exact aliases contribute zero new support. The result leaves confirmation under shared layouts unqualified. A subsequent calibration needs a history-level null or a support rule that accounts for those shared layouts.
+
+The read-only audit reproduced the failed report byte for byte. A separate scan of the archived traces and receipts rederived all 960 histories, 4,800 ranks, and four confidence bounds. It verified 12,039 placements and 960 aliased folds. Both Release tests passed.

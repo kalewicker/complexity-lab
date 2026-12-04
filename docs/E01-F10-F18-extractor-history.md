@@ -29,3 +29,5 @@ The registered gate failed. Seventeen of 20 histories and 221 of 240 checkpoints
 Each missed plant had its exact three placements and positive charged gain. The two delayed histories were still candidates at both complete absences, so neither emitted a loss, retirement, or reuse. All 19 aliases that passed the rank used the original support ID and added zero confirmation credit.
 
 The read-only audit reproduced the failed report byte for byte. A separate scan of archived CLTR bytes verified 440 reported placements and all 20 aliased folds. Recomputed ranks agreed across 200 completed tests and 19,800 draws. The ordinary shared-site command reproduced every shared field on the 220 available traces. The fixed synthetic roster exposes how per-window rank failures propagate through a history. History-level calibration remains open.
+
+The follow-up tested confirmation on fresh histories with five scheduled opportunities and a shared-order control. [Confirmation calibration](E01-F10-F18-confirmation-calibration.md)

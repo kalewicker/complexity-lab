@@ -1,0 +1,96 @@
+{
+  "design": {
+    "draws_per_window": 99,
+    "histories_per_stratum": 240,
+    "maximum_possible_false_confirmations": 13,
+    "minimum_detected_histories": 227,
+    "planning_control_pass_probability": 0.99960122,
+    "planning_plant_pass_probability": 0.99960122,
+    "protocol": "E01-F10-F18-confirmation-calibration-v1",
+    "protocol_sha256": "b5670133d5df52ab6f32b861f7949f3f0b50eaad6ab20bb30a2faeaa36a95da4",
+    "scored_windows_per_history": 5,
+    "tail_error_per_bound": "1/80"
+  },
+  "evaluator_sha256": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+  "histories": 960,
+  "ledger_sha256": "32f41650866d823e12860bc36954acb7dd36a845a36fbe71108606c1b1409876",
+  "mode": "run",
+  "passed": false,
+  "registration_commit": "c262c3b383dfeb5160f9332fc19f53f2accab2b1",
+  "strata": {
+    "independent_order": {
+      "evidence": {
+        "checked_absence": 376,
+        "missing": 240,
+        "present_without_support": 1014,
+        "supported": 50
+      },
+      "false_confirmation_upper_millionths": 18093,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 240
+      }
+    },
+    "persistent_plant": {
+      "detected_by_fifth": 240,
+      "detected_by_third": 229,
+      "evidence": {
+        "missing": 240,
+        "present_without_support": 17,
+        "supported": 1423
+      },
+      "histories": 240,
+      "passed": true,
+      "sensitivity_lower_millionths": 981907,
+      "statuses": {
+        "detected": 240
+      }
+    },
+    "shared_order": {
+      "evidence": {
+        "checked_absence": 354,
+        "missing": 240,
+        "present_without_support": 987,
+        "supported": 99
+      },
+      "false_confirmation_upper_millionths": 106889,
+      "histories": 240,
+      "passed": false,
+      "possible_false_confirmations": 15,
+      "statuses": {
+        "clear": 225,
+        "false_confirmation": 15
+      }
+    },
+    "two_plants": {
+      "evidence": {
+        "checked_absence": 173,
+        "missing": 240,
+        "present_without_support": 535,
+        "supported": 732
+      },
+      "false_confirmation_upper_millionths": 26292,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 1,
+      "statuses": {
+        "clear": 239,
+        "false_confirmation": 1
+      }
+    }
+  },
+  "verification": {
+    "checked": {
+      "aliases": 960,
+      "bounds": 4,
+      "histories": 960,
+      "permutation_draws": 475200,
+      "placements": 12039,
+      "ranked_folds": 4800
+    },
+    "report_byte_equal": true,
+    "runtime_failures": {}
+  }
+}
