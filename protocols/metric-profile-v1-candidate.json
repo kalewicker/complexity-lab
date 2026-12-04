@@ -61,7 +61,7 @@
     "inclusion_dependency": "Validate confirmation assumptions and lifecycle estimands on fresh fixtures at the claimed scales and verify observation identity, loss, reuse, retirement and interval coverage."
   },
   "limitations": [
-    "One 168-site development scale has a completed conditional support calibration.",
+    "The original development calibration used 168 sites.",
     "Exact synthetic slot layouts and exchangeable orders are input assumptions.",
     "Definition bits describe the supported two-entry dictionary. Short or unique structures and unseen observation classes can escape detection.",
     "Any eventual partial profile permits comparisons within its validated views and scopes. Cross-dimension scalar comparisons remain out of scope."

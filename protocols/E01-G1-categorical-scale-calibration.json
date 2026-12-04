@@ -1,0 +1,51 @@
+{
+  "protocol": "E01-G1-categorical-scale-calibration-v1",
+  "inputs": {
+    "candidate": {
+      "file": "metric-profile-v1-candidate.json",
+      "sha256": "b9d9567ff2fb1634e6e9e9808282c27e81670ad74b02905f499dcdce147a3b26"
+    },
+    "parent": {
+      "file": "E01-categorical-repetition-conditional-support.json",
+      "sha256": "f2540366add183169e538277fde6943307f494e4a11e0fec80e5aa592db12619"
+    }
+  },
+  "scales": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "population": {
+    "matched_groups_per_scale": 200,
+    "smoke_groups_per_scale": 3,
+    "seed_namespace": "<protocol>\\n<mode>\\n<scale>\\n<index>\\n",
+    "conditions": [
+      "early",
+      "repeat",
+      "diversify"
+    ]
+  },
+  "decision": {
+    "simultaneous_error": [
+      1,
+      20
+    ],
+    "maximum_false_support_rate": [
+      1,
+      10
+    ],
+    "minimum_plant_sensitivity": [
+      4,
+      5
+    ],
+    "null_adverse": "Any admitted second definition, unresolved score or unstarted early condition.",
+    "plant_detection": "Support the declared first motif and exact reverse-order second motif. Unresolved and unstarted outcomes count as misses.",
+    "development_orderings": "Report both candidate comparisons per group by scale. Both require support for exactly the known first motif in the early condition. Unresolved or unstarted comparison endpoints fail. Orderings are descriptive in this calibration."
+  },
+  "execution": {
+    "workers": 4,
+    "attempts_per_score": 1,
+    "timeout_seconds_per_score": 20
+  },
+  "scope": "Development seeds, fixed independently shuffled probe slots, six labels, exact categorical windows. Work varies repetition and nuisance length at one probe budget."
+}

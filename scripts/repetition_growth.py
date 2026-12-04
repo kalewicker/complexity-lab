@@ -21,16 +21,20 @@ SCORERS = {
 }
 
 
+def fixture_layout(rng, population):
+    motif_a = population["labels"].copy()
+    rng.shuffle(motif_a)
+    positions = list(range(population["slots"]))
+    rng.shuffle(positions)
+    return motif_a, set(positions[:population["early_motif_slots"]])
+
+
 def matched_traces(seed, pair_id, protocol):
     population = protocol["population"]
     slots = population["slots"]
-    motif_a = population["labels"].copy()
     rng = FrameRandom(seed)
-    rng.shuffle(motif_a)
+    motif_a, a_positions = fixture_layout(rng, population)
     motif_b = motif_a[::-1]
-    positions = list(range(slots))
-    rng.shuffle(positions)
-    a_positions = set(positions[:population["early_motif_slots"]])
     excluded = (motif_a, motif_b) if population.get("exclude_reverse_in_background", True) else (motif_a,)
     conditions = population["conditions"]
     traces = {condition: bytearray(header(META | {"run_id": f"{pair_id}-{condition}"}))
