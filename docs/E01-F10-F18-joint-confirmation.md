@@ -51,3 +51,5 @@ The one false pair was `shared_one_plant-056`. Its null family's random training
 The read-only audit reproduced the report byte for byte. A separate raw trace audit checked 23,067 placements, reproduced all 12,000 conditional tails by enumerating the compatible orders, and reproduced the confirmation outcomes and five confidence bounds. The earlier two-motif lifecycle report also reproduced byte for byte, and both Release tests passed.
 
 The result covers order confirmation for declared disjoint families with independently drawn held-out null orders. It leaves learned family membership, nulls that share the training order, and later lifecycle probes following joint admission uncalibrated.
+
+The lifecycle follow-up carries the confirmed definitions into later mixed probes and checks stale copies and unconfirmed candidates. [Joint lifecycle calibration](E01-F10-F18-joint-lifecycle.md)

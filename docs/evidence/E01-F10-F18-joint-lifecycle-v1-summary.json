@@ -1,0 +1,119 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "minimum_correct_histories": 227,
+    "prefix_tail_cutoff": "1/30",
+    "protocol": "E01-F10-F18-joint-lifecycle-v1",
+    "protocol_sha256": "f7c09631b729154e23fab22a984c06643c1837295e25657d8997423bc6bc4280",
+    "tail_error_per_bound": "1/100"
+  },
+  "histories": 1200,
+  "ledger_sha256": "f79a175ee20f36a8902bbb23c426d81111a8fb9bcaa689206ed9c365202dc776",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "afc2edb49117fa18a1f42a7a13b42af6eb1602aa",
+  "strata": {
+    "crossed_gaps": {
+      "correct_rate_lower_millionths": 980994,
+      "events": {
+        "A:lost": 240,
+        "A:retired": 240,
+        "A:reused": 240,
+        "B:lost": 240,
+        "B:reused": 240
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 240
+      }
+    },
+    "late_candidate": {
+      "correct_rate_lower_millionths": 972662,
+      "events": {
+        "A:lost": 240,
+        "A:retired": 240,
+        "A:reused": 240,
+        "a6bc48c8dd030ce462649c4494f92f93180b017d1b4861021906221c5c06573b:lost": 1,
+        "a6bc48c8dd030ce462649c4494f92f93180b017d1b4861021906221c5c06573b:retired": 1
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 239,
+        "unexpected_admission": 1
+      }
+    },
+    "late_unadmitted": {
+      "correct_rate_lower_millionths": 980994,
+      "events": {
+        "A:lost": 240,
+        "A:retired": 240,
+        "A:reused": 240
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 240
+      }
+    },
+    "prefix_copy": {
+      "correct_rate_lower_millionths": 980994,
+      "events": {
+        "A:lost": 240,
+        "A:retired": 240,
+        "A:reused": 240,
+        "B:lost": 240,
+        "B:retired": 240,
+        "B:reused": 240
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 240
+      }
+    },
+    "whole_gaps": {
+      "correct_rate_lower_millionths": 980994,
+      "events": {
+        "A:lost": 240,
+        "A:reused": 240,
+        "B:lost": 240,
+        "B:reused": 240
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 240
+      }
+    }
+  },
+  "tools_sha256": {
+    "clab-eval": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+    "clab-inspect": "8b6e71ddf58276888f027ab829c9f69fbd6cdecbeb14740c0a2e6c592712dd11"
+  },
+  "verification": {
+    "A:lost": 1200,
+    "A:retired": 960,
+    "A:reused": 1200,
+    "B:lost": 720,
+    "B:retired": 240,
+    "B:reused": 720,
+    "a6bc48c8dd030ce462649c4494f92f93180b017d1b4861021906221c5c06573b:lost": 1,
+    "a6bc48c8dd030ce462649c4494f92f93180b017d1b4861021906221c5c06573b:retired": 1,
+    "bounded_retention": 2640,
+    "confidence_bounds": 5,
+    "enumerated_orders": 720,
+    "exact_retention": 3360,
+    "fresh_unadmitted_B_presence": 2400,
+    "histories": 1200,
+    "prefix_copies": 240,
+    "prefix_folds": 6000,
+    "prefix_tails": 12000,
+    "probe_checkpoints": 8400,
+    "probe_copies": 720,
+    "probe_inspections": 8160,
+    "report_byte_equal": true,
+    "two_support_candidates": 240
+  }
+}

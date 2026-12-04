@@ -86,6 +86,7 @@ For attributed relational traces, `clab-inspect --metadata` lists the schema and
 - [F10/F18 loss, retirement, reuse, and retention calibration](docs/E01-F10-F18-lifecycle-calibration.md)
 - [F10/F18 lifecycle with motif-specific coverage](docs/E01-F10-F18-multi-motif-lifecycle.md)
 - [F10/F18 joint confirmation from mixed motif traces](docs/E01-F10-F18-joint-confirmation.md)
+- [F10/F18 lifecycle after joint motif confirmation](docs/E01-F10-F18-joint-lifecycle.md)
 - [F11 categorical label invariance](docs/E01-F11-categorical-relabeling.md)
 - [F12 common view for rectangular lattices](docs/E01-F12-rectangular-lattice.md)
 - [F13 common view for graph-encoded hyperedges](docs/E01-F13-hyperedge-gadgets.md)

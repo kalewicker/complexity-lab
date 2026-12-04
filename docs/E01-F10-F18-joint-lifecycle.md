@@ -31,3 +31,21 @@ python3 scripts/motif_history.py build/f10-f18-joint-lifecycle-v1/prefix_copy-00
 ```
 
 The separate smoke roster matched all 10 histories and 70 probe checkpoints. The fixtures use separate CLTR files for individual folds and bind them to the history scope in the archive. Learned family membership and fresh observation identity in external traces require further validation.
+
+## Calibration result
+
+All five populations passed. The prefix and every registered probe matched in 1,199 of 1,200 histories. All scheduled scores and inspections resolved. [Run and audit summary](evidence/E01-F10-F18-joint-lifecycle-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-joint-lifecycle-v1-histories.jsonl)
+
+| Population | Correct histories | One-sided lower bound |
+|---|---:|---:|
+| Crossed gaps | 240/240 | 98.09% |
+| Prefix copy | 240/240 | 98.09% |
+| Whole gaps | 240/240 | 98.09% |
+| Late unadmitted motif | 240/240 | 98.09% |
+| Late candidate | 239/240 | 97.26% |
+
+In `late_candidate-175`, all three shared null folds repeated the same chance match between the random training and held-out order `[12, 7, 11, 10, 9, 8]`. That definition confirmed at checkpoint 6 alongside A. The probe replay recorded its loss at checkpoint 7 and retirement at checkpoint 8. Its 197 bits remained in the archive. The intended B definition stayed a candidate with its original two supports.
+
+All 240 prefix copies and 720 probe copies emitted zero transitions. In both late-presence populations, the intended B definition remained unconfirmed across 2,400 fresh probes containing it in all three held-out frames. The 6,000 tested retention pairs yielded 3,360 exact totals and 2,640 intervals.
+
+The read-only audit reproduced the report byte for byte. A separate raw trace audit checked 12,000 conditional tails, 8,160 inspection receipts, the admission and lifecycle decisions, and all five bounds. Both Release tests passed. Each ledger probe lists the checkpoint, target states and evidence in A and B order, events, active type bounds, and retained type bounds. A null evidence entry denotes a target outside the frozen probe registry.
