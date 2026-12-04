@@ -16,10 +16,13 @@
 #include <filesystem>
 #include <iostream>
 #include <iterator>
+#include <string_view>
 #include <tuple>
 #include <utility>
 
 void lattice_view_fixtures(const std::filesystem::path& directory);
+void project_g1_lattice(const std::filesystem::path& source, const std::filesystem::path& output,
+                        std::size_t height, std::size_t width);
 void hyperedge_gadget_fixtures(const std::filesystem::path& directory);
 void field_quantization_fixtures(const std::filesystem::path& directory);
 void categorical_context_fixtures();
@@ -1082,8 +1085,18 @@ void replay() {
 #endif
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     try {
+        if (argc == 5 && std::string_view(argv[1]) == "--project-g1-lattice") {
+            const std::string_view input_width(argv[4]);
+            std::size_t width{};
+            const auto result = std::from_chars(input_width.data(), input_width.data() + input_width.size(), width);
+            require(result.ec == std::errc{} && result.ptr == input_width.data() + input_width.size(),
+                    "invalid G1 fixture width");
+            project_g1_lattice(argv[2], argv[3], 3, width);
+            return 0;
+        }
+        require(argc == 1, "unexpected core test arguments");
         TempDirectory temp;
         round_trips(temp.path);
         relational_round_trip(temp.path);

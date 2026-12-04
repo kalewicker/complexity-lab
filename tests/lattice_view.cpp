@@ -144,17 +144,33 @@ void reject_invalid_lattices() {
     require(std::ranges::equal(view.symbols(), std::array{9u}), "singleton lattice projection");
 }
 
-void project_trace(const std::filesystem::path& source, const std::filesystem::path& output,
-                   const SiteMap& map, const clab::Metadata& meta) {
-    clab::TraceReader reader(source);
+void project_trace(clab::TraceReader& reader, const std::filesystem::path& output,
+                   std::size_t height, std::size_t width,
+                   std::span<const clab::EntityId> map, const clab::Metadata& meta) {
     clab::TraceWriter writer(output, meta);
     while (auto record = reader.next()) {
         const auto& incidence = std::get<clab::RelationalSnapshot>(record->payload);
-        writer.append({record->stamp, clab::categorical_lattice_view(incidence, rows, columns, map)});
+        writer.append({record->stamp, clab::categorical_lattice_view(incidence, height, width, map)});
     }
     require(reader.status() == clab::TraceStatus::complete, "incomplete relational lattice fixture");
     writer.finish();
 }
+}
+
+void project_g1_lattice(const std::filesystem::path& source, const std::filesystem::path& output,
+                        std::size_t height, std::size_t width) {
+    // The development fixture uses three rows and an affine site map.
+    require(height == 3 && (width == 42 || width == 56 || width == 112), "unsupported G1 fixture dimensions");
+    std::vector<clab::EntityId> map;
+    for (std::size_t i = 0; i < height * width; ++i) {
+        map.push_back(1009 + 17 * i);
+    }
+    clab::TraceReader reader(source);
+    auto meta = reader.metadata();
+    require(meta.exact && meta.encoding == "fixture-graph", "expected an exact G1 lattice trace");
+    meta.encoding = "categorical-u32";
+    meta.fixed_sites = true;
+    project_trace(reader, output, height, width, map, meta);
 }
 
 void lattice_view_fixtures(const std::filesystem::path& directory) {
@@ -184,8 +200,9 @@ void lattice_view_fixtures(const std::filesystem::path& directory) {
     dense.finish();
     graph.finish();
     hypergraph.finish();
-    project_trace(graph_path, common_graph, graph_ids, meta);
-    project_trace(hypergraph_path, common_hypergraph, hypergraph_ids, meta);
+    clab::TraceReader graph_source(graph_path), hypergraph_source(hypergraph_path);
+    project_trace(graph_source, common_graph, rows, columns, graph_ids, meta);
+    project_trace(hypergraph_source, common_hypergraph, rows, columns, hypergraph_ids, meta);
     const auto reference = bytes(dense_path);
     require(bytes(graph_path) != bytes(hypergraph_path), "distinct native lattice representations");
     require(bytes(common_graph) == reference && bytes(common_hypergraph) == reference,

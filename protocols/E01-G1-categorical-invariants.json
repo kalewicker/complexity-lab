@@ -1,0 +1,14 @@
+{
+  "protocol": "E01-G1-categorical-invariants-v1",
+  "scale_calibration": "E01-G1-small-scale-repair.json",
+  "scales": [126, 168, 336],
+  "groups_per_scale": 2,
+  "smoke_groups_per_scale": 1,
+  "conditions": ["early", "repeat", "diversify"],
+  "relabelings": ["reverse-u32", "toggle-high-bit", "odd-affine"],
+  "transport": ["grouped", "fragmented"],
+  "availability": ["missing-end", "bad-post-window-checksum", "short-window", "short-sites", "variable-sites", "approximate"],
+  "lattice": {"rows": 3, "entity_id_start": 1009, "entity_id_stride": 17},
+  "decision": "Require every registered comparison. Compare the charged support result, scorer costs and fitted pattern evidence across valid representations. For missing or corrupt windows require explicit errors or unavailable rows with blank costs. Approximate rows must fail the exact candidate adapter. For cache comparisons require exact Tier-0 CSV and a cache diagnostic.",
+  "scope": "Development fixtures for the exact categorical candidate. Open rectangular lattice with a supplied row-major site map. Optional framing preserves logical observations. Tier-0 histogram cache is exercised alongside the temporal scorer, which has no cache interface."
+}
