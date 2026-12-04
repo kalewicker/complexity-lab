@@ -48,3 +48,5 @@ All six registered populations passed, and all 1,440 histories resolved. The sha
 A descriptive replay of the original 0.05 cutoff on these same traces gave six false confirmations in the shared-order control and three in the two-plant control with a shared null layout. Both plant populations confirmed in 240/240 histories at the original cutoff. The original cutoff also would have met the registered count limits on this fresh roster. The earlier failed calibration and the current result therefore reflect both the rank rule and differences between rosters.
 
 The read-only audit reproduced the report byte for byte. A separate scan of archived traces and receipts rederived 1,440 outcomes, 7,200 ranks, and six confidence bounds. It verified 18,468 placements and 1,440 aliased folds. Both Release tests passed. Loss, retirement, reuse, and retention still need history-level calibration.
+
+The follow-up measures those lifecycle endpoints after a fresh confirmation prefix. [Lifecycle calibration](E01-F10-F18-lifecycle-calibration.md)

@@ -1,0 +1,128 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "minimum_correct_histories": 227,
+    "prefix_rank_cutoff": "1/30",
+    "prefix_scores_per_history": 5,
+    "protocol": "E01-F10-F18-lifecycle-calibration-v1",
+    "protocol_sha256": "5d730b044cc48cb7a898fe7c68be1afc97a0d4b612f19914b4cc9a8c32f6a9fb",
+    "tail_error_per_bound": "1/80"
+  },
+  "histories": 960,
+  "ledger_sha256": "724737e5dd9f234c2aefb304f3154afe19eeb1ceeb87e1cf4704425188c3abb4",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "2959c656581660026c94208d682092483ae80213",
+  "strata": {
+    "intermittent": {
+      "admitted_and_resolved": 236,
+      "correct": 236,
+      "correct_rate_lower_millionths": 953711,
+      "events": {
+        "lost": 472,
+        "reused": 472
+      },
+      "histories": 240,
+      "passed": true,
+      "probe_evidence": {
+        "absent": 472,
+        "mixed": 236,
+        "no_confirmed_definition": 28,
+        "present": 944,
+        "stale_copy": 240
+      },
+      "statuses": {
+        "correct": 236,
+        "unconfirmed": 4
+      }
+    },
+    "persistence": {
+      "admitted_and_resolved": 234,
+      "correct": 234,
+      "correct_rate_lower_millionths": 941794,
+      "events": {},
+      "histories": 240,
+      "passed": true,
+      "probe_evidence": {
+        "gap": 240,
+        "mixed": 234,
+        "no_confirmed_definition": 42,
+        "present": 1404
+      },
+      "statuses": {
+        "correct": 234,
+        "unconfirmed": 6
+      }
+    },
+    "retire_reuse": {
+      "admitted_and_resolved": 233,
+      "correct": 233,
+      "correct_rate_lower_millionths": 936059,
+      "events": {
+        "lost": 233,
+        "retired": 233,
+        "reused": 233
+      },
+      "histories": 240,
+      "passed": true,
+      "probe_evidence": {
+        "absent": 466,
+        "gap": 240,
+        "no_confirmed_definition": 42,
+        "present": 932,
+        "stale_copy": 240
+      },
+      "statuses": {
+        "correct": 233,
+        "unconfirmed": 7
+      }
+    },
+    "retire_stays_absent": {
+      "admitted_and_resolved": 237,
+      "correct": 237,
+      "correct_rate_lower_millionths": 959985,
+      "events": {
+        "lost": 237,
+        "retired": 237
+      },
+      "histories": 240,
+      "passed": true,
+      "probe_evidence": {
+        "absent": 1185,
+        "no_confirmed_definition": 18,
+        "present": 237,
+        "short": 240,
+        "stale_copy": 240
+      },
+      "statuses": {
+        "correct": 237,
+        "unconfirmed": 3
+      }
+    }
+  },
+  "tools_sha256": {
+    "clab-eval": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "clab-inspect": "8b6e71ddf58276888f027ab829c9f69fbd6cdecbeb14740c0a2e6c592712dd11"
+  },
+  "verification": {
+    "absent": 2123,
+    "confidence_bounds": 4,
+    "gap": 480,
+    "histories": 960,
+    "lost": 942,
+    "mixed": 470,
+    "no_confirmed_definition": 130,
+    "prefix_ranks": 4800,
+    "present": 3517,
+    "probe_checkpoints": 7680,
+    "probe_inspections": 7200,
+    "report_byte_equal": true,
+    "retention_positive": 1173,
+    "retention_unknown": 3175,
+    "retention_zero": 1412,
+    "retired": 470,
+    "reused": 705,
+    "short": 240,
+    "stale_copy": 720
+  }
+}

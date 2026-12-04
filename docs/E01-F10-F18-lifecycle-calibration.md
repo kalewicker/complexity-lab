@@ -31,3 +31,18 @@ python3 scripts/calibrate_lifecycle.py audit build/f10-f18-lifecycle-v1
 ```
 
 The smoke run matched all eight histories and 64 probes. The registered run has 4,800 prefix scores with 99 permutations each and 7,200 probe inspections. Each scheduled operation gets one attempt. The result concerns one exact definition under these sampled fixture schedules.
+
+## Calibration result
+
+All four populations passed. Of the 960 registered histories, 940 confirmed the target and matched every registered probe. The remaining 20 missed prefix confirmation and stayed in the denominator. All scheduled scores and inspections resolved. [Run and audit summary](evidence/E01-F10-F18-lifecycle-calibration-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-lifecycle-calibration-v1-histories.jsonl)
+
+| Population | Correct histories | One-sided lower bound |
+|---|---:|---:|
+| Persistence | 234/240 | 94.17% |
+| Retirement and return | 233/240 | 93.60% |
+| Retirement and continued absence | 237/240 | 95.99% |
+| Intermittence | 236/240 | 95.37% |
+
+The confirmed histories recorded 942 losses, 470 retirements, and 705 reuses. All 720 copied observations gave unknown coverage and emitted no transitions. The lag-two comparison had 1,173 positive, 1,412 zero, and 3,175 unavailable results across the 5,760 checked endpoint pairs.
+
+The read-only audit reproduced the report byte for byte. A separate oracle decoded the archived CLTR payloads, recalculated 4,800 ranks, checked 7,200 inspection receipts, and reproduced the transitions, retention values, and four confidence bounds. Both Release tests passed. Each ledger probe lists its checkpoint, evidence, state, events, and retained type count in that order. A null retained count denotes unavailable comparison.
