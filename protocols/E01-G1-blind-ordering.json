@@ -1,0 +1,15 @@
+{
+  "protocol": "E01-G1-blind-ordering-v1",
+  "base_calibration": "E01-G1-categorical-scale-calibration.json",
+  "small_scale_amendment": "E01-G1-small-scale-repair.json",
+  "invariant_protocol": "E01-G1-categorical-invariants.json",
+  "required_invariant_checks": {"F11": 54, "F12": 18, "F19": 36, "F23": 42, "reference": 18},
+  "scales": [126, 168, 336],
+  "first_index": 1000,
+  "last_index": 1049,
+  "conditions": ["early", "repeat", "diversify"],
+  "orderings": ["growth_ordering", "repetition_ordering"],
+  "minimum_orderings_per_scale": 90,
+  "execution": {"workers": 4, "attempts_per_score": 1, "timeout_seconds_per_score": 20},
+  "custody": "An operator independent of scorer development freezes the submitted binary and source, then privately creates a uniform 32-byte namespace. Publish the roster commitment before starting the attempt. Keep the namespace and fixtures private until the attempt closes. A public rehearsal uses its own domain and cannot establish G1 admission."
+}
