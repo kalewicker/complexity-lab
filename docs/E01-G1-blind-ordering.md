@@ -6,6 +6,8 @@ The roster fixes 50 matched groups at each of 126, 168, and 336 sites. Each grou
 
 ## Independent operator handoff
 
+The verified operator kit contains the frozen macOS arm64 evaluator, its freeze receipt, a Git bundle of public source, checksums, and step-by-step instructions. It runs on macOS 15 or later with Python 3.10 or later and Git. The clean checkout reproduced the published public rehearsal and audit byte for byte without downloading dependencies. The artifact manifest records the exact archive and component digests. [Operator kit verification](evidence/E01-G1-blind-ordering-v1-operator-kit.json)
+
 1. Receive the frozen source and exact submitted evaluator build. The linked freeze receipt is for the macOS arm64 Release binary and binds that binary to the passing invariance evidence. For a build on another platform, use the frozen source, repeat the registered invariance panel with that build, and create its freeze receipt before creating the private namespace.
 2. On a machine or in a directory controlled by the independent operator, create a private file containing 32 random bytes. Keep it and the concrete fixtures private through scoring. A recorded public seed hash and roster commitment are sufficient for the pre-run record.
 3. Run `seal` and record the resulting `seal.json` before observing any scores. The commitment binds the frozen submission, namespace digest, all 150 slot IDs and all 450 expected trace digests. Keep that sealed bundle as the one attempt location. The operator's record establishes the provenance and ordering of the freeze, seal and run.

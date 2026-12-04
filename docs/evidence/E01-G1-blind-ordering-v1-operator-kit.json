@@ -1,0 +1,26 @@
+{
+  "architecture": "macOS arm64",
+  "archive": "G1-operator-handoff-v1-macos-arm64.tar.gz",
+  "archive_bytes": 2403387,
+  "archive_sha256": "ba5ddb0e8d1affea58e17c81366df54fcc93ed193d112d9ab67b10df8269b16f",
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "freeze_sha256": "6ade5089c5ad907cf87413053aa07ec7fc640d75355432f6a0446b0b455ea57c",
+  "minimum_macos": "15.0",
+  "minimum_python": "3.10",
+  "packaged_files": [
+    "OPERATOR.md",
+    "SHA256SUMS",
+    "clab-eval",
+    "freeze.json",
+    "source.bundle"
+  ],
+  "source_bundle_sha256": "b41732569a884dda9620d2a3c02280e6afb1d7e3faef54e108b248d2383b3311",
+  "source_commit": "b678eb323c5b406f746ad0b8dbd3de1fe456ca4d",
+  "source_ref": "refs/heads/main",
+  "verified_public_rehearsal_orderings": {
+    "126": 98,
+    "168": 100,
+    "336": 100
+  },
+  "verified_public_rehearsal_sha256": "d761daa0405c22a4d94894fb5c7d58b32cf25e551f5a7ee6208768680cad4737"
+}
