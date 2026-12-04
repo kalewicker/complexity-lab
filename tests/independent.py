@@ -1938,6 +1938,13 @@ def check_categorical_dictionary_temporal(args, directory):
 
     # Each 84-symbol test pays gamma(85)=13. The two placement streams cost 38 and 42 bits per matched frame.
     check_costs(row, [matched, matched], 160, (14, 14), 2790)
+    evidence_mode = "--categorical-motif-dictionary-temporal-evidence"
+    evidence, = csv.DictReader(io.StringIO(run(args.eval, evidence_mode, *split, trace)))
+    for name, pattern, start in (("first", a, 0), ("second", b, 6)):
+        assert evidence.pop(f"{name}_pattern") == " ".join(map(str, pattern))
+        matches = [f"{frame}:{site}" for frame in range(2) for site in range(start, 84, 12)]
+        assert evidence.pop(f"{name}_test_placements").split() == matches
+    assert evidence == row
     single, = csv.DictReader(io.StringIO(run(args.eval, "--categorical-motif-temporal", *split, trace)))
     assert single["reason"] == "no_training_motif"
 
@@ -1964,6 +1971,9 @@ def check_categorical_dictionary_temporal(args, directory):
     assert (absent["status"], absent["reason"]) == ("valid", "no_training_dictionary")
     assert all(absent[key] for key in baseline_fields)
     assert not any(absent[key] for key in fields if key not in baseline_fields)
+    absent_evidence, = csv.DictReader(io.StringIO(run(args.eval, evidence_mode, *split, trace)))
+    assert all(not absent_evidence[f"{name}_{suffix}"]
+               for name in ("first", "second") for suffix in ("pattern", "test_placements"))
 
     def missing(status, reason, sizes=split):
         actual = evaluate(sizes)

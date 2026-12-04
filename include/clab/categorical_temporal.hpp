@@ -99,6 +99,7 @@ struct TemporalMotifDictionaryCosts {
     CodeLength test;
     std::uint64_t placement_bits{}, first_test_bits{};
     std::array<std::uint64_t, 2> occurrences{};
+    std::optional<std::array<TemporalMotifEvidence, 2>> evidence;
 };
 
 struct TemporalCategoricalDictionaryCosts {
@@ -119,6 +120,10 @@ struct TemporalCategoricalDictionaryResult {
 
 [[nodiscard]] TemporalCategoricalDictionaryResult
 score_categorical_motif_dictionary_temporal(IObservationSource& source, TemporalCategoricalSplit split,
+                                            CodeLimits limits = {});
+
+[[nodiscard]] TemporalCategoricalDictionaryResult
+score_categorical_motif_dictionary_evidence(IObservationSource& source, TemporalCategoricalSplit split,
                                             CodeLimits limits = {});
 
 inline constexpr std::size_t temporal_motif_permutation_limit = 199;

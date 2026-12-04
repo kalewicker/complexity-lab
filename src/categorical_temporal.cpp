@@ -230,7 +230,9 @@ private:
 
 class TemporalDictionaryScorer {
 public:
-    explicit TemporalDictionaryScorer(std::optional<CategoricalMotifAnchor> anchor = std::nullopt) : anchor_(anchor) {}
+    explicit TemporalDictionaryScorer(std::optional<CategoricalMotifAnchor> anchor = std::nullopt,
+                                      bool record_evidence = false)
+        : anchor_(anchor), record_evidence_(record_evidence) {}
 
     void fit(std::span<const TypeId> training, std::size_t sites,
              CodeLimits limits, TemporalCategoricalDictionaryCosts& costs) {
@@ -242,6 +244,9 @@ public:
             auto& dictionary = costs.dictionary.emplace();
             dictionary.model = model_->model_code();
             dictionary.first_model = model_->first_entry().model_code();
+            if (record_evidence_) {
+                dictionary.evidence.emplace();
+            }
         }
     }
 
@@ -252,7 +257,7 @@ public:
             return;
         }
         auto& sums = *costs.dictionary;
-        const auto pair = model_->encode(test, limits);
+        auto pair = model_->encode(test, limits);
         const auto first = model_->first_entry().encode(test, limits);
         sums.test.header_bits = checked_add(sums.test.header_bits, pair.encoded.length.header_bits);
         sums.test.data_bits = checked_add(sums.test.data_bits, pair.encoded.length.data_bits);
@@ -260,11 +265,19 @@ public:
         sums.first_test_bits = checked_add(sums.first_test_bits, first.code.length.total_bits());
         for (std::size_t i = 0; i < pair.entries.size(); ++i) {
             sums.occurrences[i] = checked_add(sums.occurrences[i], pair.entries[i].placements.size());
+            if (sums.evidence) {
+                auto& entry = (*sums.evidence)[i];
+                if (entry.pattern.empty()) {
+                    entry.pattern = std::move(pair.entries[i].pattern);
+                }
+                entry.test_placements.push_back(std::move(pair.entries[i].placements));
+            }
         }
     }
 
 private:
     std::optional<CategoricalMotifAnchor> anchor_;
+    bool record_evidence_;
     std::optional<FrozenCategoricalModel> baseline_;
     std::optional<FrozenCategoricalMotifDictionary> model_;
 };
@@ -305,9 +318,9 @@ TemporalCategoricalMotifResult score_single_window(IObservationSource& source, T
 
 TemporalCategoricalDictionaryResult score_dictionary_window(
     IObservationSource& source, TemporalCategoricalSplit split, CodeLimits limits, MotifWindows* windows = nullptr,
-    std::optional<CategoricalMotifAnchor> anchor = std::nullopt) {
+    std::optional<CategoricalMotifAnchor> anchor = std::nullopt, bool record_evidence = false) {
     auto result = score_motif_window<TemporalCategoricalDictionaryResult, TemporalDictionaryScorer>(
-        source, split, limits, windows, TemporalDictionaryScorer{anchor});
+        source, split, limits, windows, TemporalDictionaryScorer{anchor, record_evidence});
     if (result.costs && !result.costs->dictionary) {
         result.reason = "no_training_dictionary";
     }
@@ -436,6 +449,11 @@ TemporalCategoricalMotifResult score_categorical_motif_temporal(IObservationSour
 TemporalCategoricalDictionaryResult score_categorical_motif_dictionary_temporal(
     IObservationSource& source, TemporalCategoricalSplit split, CodeLimits limits) {
     return score_dictionary_window(source, split, limits);
+}
+
+TemporalCategoricalDictionaryResult score_categorical_motif_dictionary_evidence(
+    IObservationSource& source, TemporalCategoricalSplit split, CodeLimits limits) {
+    return score_dictionary_window(source, split, limits, nullptr, std::nullopt, true);
 }
 
 TemporalMotifPermutationResult score_categorical_motif_permutations(IObservationSource& source,

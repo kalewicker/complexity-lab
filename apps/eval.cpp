@@ -57,6 +57,7 @@ int usage() {
               << "       clab-eval --categorical-motif-dictionary-temporal TRAIN GUARD TEST SITES TRACE.cltr\n"
               << "       clab-eval --categorical-motif-dictionary-site-permutation TRAIN GUARD TEST SITES DRAWS SEED TRACE.cltr\n"
               << "       clab-eval --categorical-motif-dictionary-anchored-permutation TRAIN GUARD TEST SITES ANCHOR_START ANCHOR_WIDTH DRAWS SEED TRACE.cltr\n"
+              << "       clab-eval --categorical-motif-dictionary-temporal-evidence TRAIN GUARD TEST SITES TRACE.cltr\n"
               << "       clab-eval --categorical-heldout TRAIN GUARD TEST TRACE.cltr\n"
               << "       clab-eval --categorical-motif-temporal TRAIN GUARD TEST SITES TRACE.cltr\n"
               << "       clab-eval --categorical-motif-permutation TRAIN GUARD TEST SITES DRAWS SEED TRACE.cltr\n"
@@ -643,8 +644,26 @@ void write_permutation_costs(std::ostream& out, const Result& result, Permutatio
     }
 }
 
+void write_motif_evidence(std::ostream& out, const clab::TemporalMotifEvidence& observed) {
+    out << ',';
+    for (std::size_t i = 0; i < observed.pattern.size(); ++i) {
+        if (i) {
+            out << ' ';
+        }
+        out << observed.pattern[i];
+    }
+    out << ',';
+    const char* separator = "";
+    for (std::size_t frame = 0; frame < observed.test_placements.size(); ++frame) {
+        for (const auto site : observed.test_placements[frame]) {
+            out << separator << frame << ':' << site;
+            separator = " ";
+        }
+    }
+}
+
 void report_dictionary_temporal(clab::TraceReader& trace, std::ostream& out, clab::TemporalCategoricalSplit split,
-                                std::optional<PermutationOptions> options) {
+                                std::optional<PermutationOptions> options, bool evidence) {
     const auto evaluation = [&] {
         if (options && options->anchor) {
             return clab::score_categorical_motif_dictionary_anchored_permutations(
@@ -654,7 +673,8 @@ void report_dictionary_temporal(clab::TraceReader& trace, std::ostream& out, cla
             return clab::score_categorical_motif_dictionary_site_permutations(trace, split, options->count, options->seed);
         }
         return clab::TemporalDictionaryPermutationResult{
-            clab::score_categorical_motif_dictionary_temporal(trace, split), {}, {}};
+            evidence ? clab::score_categorical_motif_dictionary_evidence(trace, split)
+                     : clab::score_categorical_motif_dictionary_temporal(trace, split), {}, {}};
     }();
     const auto& result = evaluation.observed;
     std::string columns(dictionary_cost_columns);
@@ -663,6 +683,9 @@ void report_dictionary_temporal(clab::TraceReader& trace, std::ostream& out, cla
             columns += ",anchor_start,anchor_width";
         }
         append_permutation_columns(columns, "draws_no_training_dictionary");
+    }
+    if (evidence) {
+        columns += ",first_pattern,first_test_placements,second_pattern,second_test_placements";
     }
     write_temporal_prefix(out, trace.metadata(), split, result, clab::categorical_frozen_dictionary_code_id, columns);
     out << ',' << clab::categorical_frozen_code_id << ',';
@@ -686,6 +709,15 @@ void report_dictionary_temporal(clab::TraceReader& trace, std::ostream& out, cla
                                         : clab::temporal_dictionary_site_permutation_id;
         write_permutation_costs(out, evaluation, *options, id,
                                 &clab::TemporalCategoricalDictionaryCosts::charged_gain_vs_first_bits);
+    }
+    if (evidence) {
+        if (result.costs && result.costs->dictionary) {
+            for (const auto& entry : *result.costs->dictionary->evidence) {
+                write_motif_evidence(out, entry);
+            }
+        } else {
+            out << ",,,,";
+        }
     }
     out << ',' << status_name(result.status) << ',' << result.reason << '\n';
     checked_flush(out);
@@ -732,25 +764,10 @@ void report_motif_temporal(clab::TraceReader& trace, std::ostream& out, clab::Te
         write_permutation_costs(out, evaluation, *options, id, &clab::TemporalCategoricalMotifCosts::charged_gain_bits);
     }
     if (evidence) {
-        out << ',';
         if (result.costs && result.costs->motif) {
-            const auto& observed = *result.costs->motif->evidence;
-            for (std::size_t i = 0; i < observed.pattern.size(); ++i) {
-                if (i) {
-                    out << ' ';
-                }
-                out << observed.pattern[i];
-            }
-            out << ',';
-            const char* separator = "";
-            for (std::size_t frame = 0; frame < observed.test_placements.size(); ++frame) {
-                for (const auto site : observed.test_placements[frame]) {
-                    out << separator << frame << ':' << site;
-                    separator = " ";
-                }
-            }
+            write_motif_evidence(out, *result.costs->motif->evidence);
         } else {
-            out << ',';
+            out << ",,";
         }
     }
     out << ',' << status_name(result.status) << ',' << result.reason << '\n';
@@ -815,10 +832,12 @@ int main(int argc, char** argv) {
         const bool anchored = mode == "--categorical-motif-dictionary-anchored-permutation";
         const bool dictionary_permutation = mode == "--categorical-motif-dictionary-site-permutation" || anchored;
         const bool motif_evidence = mode == "--categorical-motif-site-evidence";
+        const bool dictionary_evidence = mode == "--categorical-motif-dictionary-temporal-evidence";
         const bool shared_site_permutation = mode == "--categorical-motif-site-permutation" ||
                                              motif_evidence || dictionary_permutation;
         const bool permutation = shared_site_permutation || mode == "--categorical-motif-permutation";
-        const bool dictionary_temporal = mode == "--categorical-motif-dictionary-temporal" || dictionary_permutation;
+        const bool dictionary_temporal = mode == "--categorical-motif-dictionary-temporal" ||
+                                         dictionary_permutation || dictionary_evidence;
         if (mode == "--categorical-temporal" || mode == "--categorical-motif-temporal" ||
             dictionary_temporal || permutation) {
             const int draw_arg = anchored ? 8 : 6;
@@ -852,7 +871,7 @@ int main(int argc, char** argv) {
             clab::TraceReader trace(argv[permutation ? draw_arg + 2 : 6]);
             const clab::TemporalCategoricalSplit split{*train, *guard, *test, *sites};
             if (dictionary_temporal) {
-                report_dictionary_temporal(trace, out, split, options);
+                report_dictionary_temporal(trace, out, split, options, dictionary_evidence);
             } else if (mode != "--categorical-temporal") {
                 report_motif_temporal(trace, out, split, options, motif_evidence);
             } else {

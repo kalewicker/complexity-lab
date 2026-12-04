@@ -254,10 +254,14 @@ def score_receipt(evaluator, trace, slot, protocol):
     command = [str(evaluator), protocol.command,
                *map(str, (*protocol.split, *protocol.anchor, draws, slot["permutation_seed"])),
                str(trace)]
+    return evaluator_receipt(command, protocol.data["execution"]["timeout_seconds_per_world"])
+
+
+def evaluator_receipt(command, timeout_seconds):
     receipt = {}
     try:
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                timeout=protocol.data["execution"]["timeout_seconds_per_world"])
+                                timeout=timeout_seconds)
         receipt.update(status="exited", returncode=result.returncode, stdout=result.stdout, stderr=result.stderr)
     except subprocess.TimeoutExpired as error:
         receipt.update(status="timeout", stdout=(error.stdout or b"").decode("utf-8", "replace"),
