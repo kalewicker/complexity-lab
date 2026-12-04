@@ -1,0 +1,90 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "minimum_correct_histories": 227,
+    "prefix_rank_cutoff": "1/30",
+    "prefix_scores_per_history": 5,
+    "protocol": "E01-F10-F18-lifecycle-calibration-v1",
+    "protocol_sha256": "5d730b044cc48cb7a898fe7c68be1afc97a0d4b612f19914b4cc9a8c32f6a9fb",
+    "tail_error_per_bound": "1/80"
+  },
+  "histories": 8,
+  "ledger_sha256": "70e6994caf294462dd3cc0b391fd923a317c1a33b87edf62d88a42f10bdfdafd",
+  "mode": "smoke",
+  "passed": true,
+  "strata": {
+    "intermittent": {
+      "admitted_and_resolved": 2,
+      "correct": 2,
+      "events": {
+        "lost": 4,
+        "reused": 4
+      },
+      "histories": 2,
+      "probe_evidence": {
+        "absent": 4,
+        "mixed": 2,
+        "present": 8,
+        "stale_copy": 2
+      },
+      "statuses": {
+        "correct": 2
+      }
+    },
+    "persistence": {
+      "admitted_and_resolved": 2,
+      "correct": 2,
+      "events": {},
+      "histories": 2,
+      "probe_evidence": {
+        "gap": 2,
+        "mixed": 2,
+        "present": 12
+      },
+      "statuses": {
+        "correct": 2
+      }
+    },
+    "retire_reuse": {
+      "admitted_and_resolved": 2,
+      "correct": 2,
+      "events": {
+        "lost": 2,
+        "retired": 2,
+        "reused": 2
+      },
+      "histories": 2,
+      "probe_evidence": {
+        "absent": 4,
+        "gap": 2,
+        "present": 8,
+        "stale_copy": 2
+      },
+      "statuses": {
+        "correct": 2
+      }
+    },
+    "retire_stays_absent": {
+      "admitted_and_resolved": 2,
+      "correct": 2,
+      "events": {
+        "lost": 2,
+        "retired": 2
+      },
+      "histories": 2,
+      "probe_evidence": {
+        "absent": 10,
+        "present": 2,
+        "short": 2,
+        "stale_copy": 2
+      },
+      "statuses": {
+        "correct": 2
+      }
+    }
+  },
+  "tools_sha256": {
+    "clab-eval": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "clab-inspect": "8b6e71ddf58276888f027ab829c9f69fbd6cdecbeb14740c0a2e6c592712dd11"
+  }
+}

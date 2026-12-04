@@ -2393,6 +2393,14 @@ def check_trace_availability(args, directory):
     stream = {"tier0": ("--metric", "state.symbol_count.v1"), **streaming_categorical_modes()}
     temporal = temporal_categorical_modes(split)
     complete = write_temporal_steps(trace, frames)
+    exported = run(args.inspect, "--categorical-snapshots", trace)
+    labels = [(int(row["sequence"]), tuple(map(int, row["labels"].split())))
+              for row in csv.DictReader(io.StringIO(exported))]
+    assert [frame for _, frame in labels] == [tuple(frame) for frame in frames]
+    assert [seq for seq, _ in labels] == sorted({seq for seq, _ in labels})
+    approximate = directory / "f19-approximate-categorical.cltr"
+    approximate.write_bytes(header(META | {"exact": False}) + chunk(0, 0, 0, 0))
+    assert run(args.inspect, "--categorical-snapshots", approximate, code=1) == ""
     references = {mode: run(args.eval, *argv, trace) for mode, argv in (stream | temporal).items()}
     assert all(tuple(csv.DictReader(io.StringIO(output))) for output in references.values())
     for mode in temporal:
@@ -2427,6 +2435,7 @@ def check_trace_availability(args, directory):
             expected_output = references[mode] if has_prefix and mode in stream else ""
             assert result.stdout == expected_output, (case, mode)
         recovered = run(args.inspect, "--recover-prefix", invalid, code=recover_code)
+        run(args.inspect, "--categorical-snapshots", invalid, code=1)
         assert recovered.splitlines() == (["status=incomplete", "records=11", "chunks=11"]
                                           if recover_code == 3 else []), case
         results[case] = {"evaluator_exit": 1, "recovery_exit": recover_code,

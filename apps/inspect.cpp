@@ -11,7 +11,7 @@
 #include <utility>
 
 namespace {
-enum class Output { summary, index, checkpoints, metadata, attributes };
+enum class Output { summary, index, checkpoints, metadata, attributes, categorical_snapshots };
 
 int verify_checkpoint(std::string_view sequence_arg, const std::filesystem::path& target,
                       const std::filesystem::path& trace_path) {
@@ -62,8 +62,21 @@ void print_attributes(const clab::RelationalSnapshot& graph, const clab::Stamp& 
     }
 }
 
+void print_categorical_snapshot(const clab::Snapshot& snapshot, const clab::Stamp& stamp) {
+    std::cout << stamp.sequence << ',';
+    const auto labels = snapshot.symbols();
+    for (std::size_t i = 0; i < labels.size(); ++i) {
+        if (i) {
+            std::cout << ' ';
+        }
+        std::cout << labels[i];
+    }
+    std::cout << '\n';
+}
+
 void usage() {
-    std::cerr << "usage: clab-inspect [--recover-prefix] [--index|--checkpoints|--metadata|--attributes] TRACE.cltr\n"
+    std::cerr << "usage: clab-inspect [--recover-prefix] "
+                 "[--index|--checkpoints|--metadata|--attributes|--categorical-snapshots] TRACE.cltr\n"
               << "       clab-inspect --verify-checkpoint SEQUENCE CHECKPOINT_FILE TRACE.cltr\n";
 }
 }
@@ -96,6 +109,8 @@ int main(int argc, char** argv) {
             output = Output::metadata;
         } else if (flag == "--attributes" && output == Output::summary) {
             output = Output::attributes;
+        } else if (flag == "--categorical-snapshots" && output == Output::summary) {
+            output = Output::categorical_snapshots;
         } else {
             break;
         }
@@ -125,6 +140,12 @@ int main(int argc, char** argv) {
             std::cout.imbue(std::locale::classic());
             std::cout << std::setprecision(std::numeric_limits<double>::max_digits10)
                       << "sequence,column,owner,owner_id,value,status\n";
+        } else if (output == Output::categorical_snapshots) {
+            if (trace.metadata().encoding != "categorical-u32" || !trace.metadata().exact) {
+                throw clab::Error(clab::ErrorCode::invalid, "categorical snapshot export requires exact u32 labels");
+            }
+            std::cout.imbue(std::locale::classic());
+            std::cout << "sequence,labels\n";
         }
         std::uint64_t records = 0;
         while (auto record = trace.next()) {
@@ -142,6 +163,10 @@ int main(int argc, char** argv) {
             } else if (output == Output::attributes) {
                 if (const auto* graph = std::get_if<clab::RelationalSnapshot>(&record->payload)) {
                     print_attributes(*graph, record->stamp);
+                }
+            } else if (output == Output::categorical_snapshots) {
+                if (const auto* snapshot = std::get_if<clab::Snapshot>(&record->payload)) {
+                    print_categorical_snapshot(*snapshot, record->stamp);
                 }
             }
         }

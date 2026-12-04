@@ -125,6 +125,8 @@ A complete trace has a checked end marker. Recovery exposes only the complete va
 
 `clab-inspect --attributes TRACE.cltr` streams relational attribute slots as CSV with sequence, zero-based schema column, owner kind, owner ID, value and status. Pair column numbers with the descriptors from `--metadata`. Missing slots have an empty value and status `missing`. Categorical values are numeric codes. Continuous values use enough digits to round-trip a binary64 value. As with the index, check the exit status before using the CSV.
 
+`clab-inspect --categorical-snapshots TRACE.cltr` streams exact categorical snapshots as CSV with the record sequence and a space-separated list of u32 labels in site order. Pair the rows with the trace metadata to determine the observation scope. Exit 0 indicates a validated, complete trace. Exit 3 in recovery mode identifies a verified incomplete prefix. A strict read can emit earlier rows before detecting an invalid tail, so consumers that require complete observations must check the exit status.
+
 ## Tier 0 output
 
 `clab-eval` streams CSV with trace identity, stamp, encoding, coverage flag, metric ID, optional symbol, value and status. The exit status must be checked before using the CSV. A suffix error can occur after earlier rows were written. Missing values are empty with an explicit status. Counts on sampled traces describe the supplied sample.
