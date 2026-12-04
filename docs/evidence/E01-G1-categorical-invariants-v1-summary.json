@@ -1,0 +1,42 @@
+{
+  "checked": 168,
+  "failures": [],
+  "groups": 6,
+  "ledger_sha256": "de907c1f9825fcde52c05828296f0345d239f2e13c2779e906745d4dbd8033dd",
+  "mode": "run",
+  "passed": true,
+  "passed_counts": {
+    "F11": 54,
+    "F12": 18,
+    "F19": 36,
+    "F23": 42,
+    "reference": 18
+  },
+  "protocol_sha256": "9b4f7ec0b1d21c256f172663d303bfff1419fcaa0a6535f63b9c78342f475eb3",
+  "registration_commit": "54e167af9332ef170d32f227c698cf46cc9b269a",
+  "scale_repair_protocol_sha256": "81f6663430d02e3eeab6729a69b416969a516b4a920b7df313ac7f7e492e9c23",
+  "scales": [
+    {
+      "first_motif_slots": 16,
+      "name": "small",
+      "sites": 126,
+      "slots": 18
+    },
+    {
+      "first_motif_slots": 22,
+      "name": "medium",
+      "sites": 168,
+      "slots": 24
+    },
+    {
+      "first_motif_slots": 46,
+      "name": "large",
+      "sites": 336,
+      "slots": 48
+    }
+  ],
+  "tools_sha256": {
+    "core": "be17101a56d5d8781a9a18035e7c02534e8e68dd68f88da2c8bdb9c7236cb6f5",
+    "eval": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3"
+  }
+}

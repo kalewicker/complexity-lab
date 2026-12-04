@@ -1,0 +1,1364 @@
+[
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "c8e93f5bdd4176f468df7164cb3c1d99b86005a055e2cba509b97def309c30b3",
+          "selection": "single",
+          "trace_sha256": "c82fb8871c93bafc8931de8adbaaedbf51f68c6425e650a973284ca16450c7f8"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "8693b482cc49231a93454004a1092b525917216a26db08c9d6faede4c6ecb327"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "179e7a670738659bec237ea3243d09b11cf670867c5960b938f488c2c89423f7"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "d8fede1dc3deb36d7eacc8a86b1c887574efe13ca918d1ba2a3326cdd4099601"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "4aec9ae04d902dbf467ee0e9c04a8461910d668de6e80d260eb9fc3eaddeaa2e",
+          "trace_sha256": "08402d629c35e1af69fe0167fa6c874506f90c4e02615c80d9baab008423d26e"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "e9dbe8970dc7e83da8582d39f7cd231de98f5bd1d762b81356c80db356f04487"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "e5ae1f1037c5051e52d0dce5b55d25c61589a15c31fb6366b550322604b2ea90"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "abf68bbee0250e6f094b04352bae24a2922a7af0a2c1bcbe15914b59872d8066",
+          "selection": "single",
+          "trace_sha256": "bd8e5a6b6877d8b8b069d932c0cfcc01fcec699fb304f34f735e8ff605ebd107"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "cd8f62b12e05c4b948101528ea85533964b8e80bc60236b94e8b34acda34370a"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "81fa724fe16237a1b5185712892dc3c36c4a6e942951e2165baac860434fc7ab"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "d613b859ef3f3653480a565c8ac6eff64cf894aa9fcb6a27d8f2432d81b2d3d3"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "a4f502109f2620fa16ee252d67ce032a9ff598621f13b31cde4fc4cfdde3513c",
+          "trace_sha256": "b9ef957ebf0f174506d599531c1d1a45f7d296daae4511ee65d18f0a75c8da97"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "8a285fc4865cdb5744019a1e8887a024409a59317bcbd899e653a2edaefe4673"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "651bd9382f3fdd0beaa3f11f8dc58eff92855a1c2ff8c8df8cb9e6ecd0383e2f"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "70976e0cd559c1fe2715e3deed6e82a81ee328c1d15aa17af0d8a188f93601c2",
+          "selection": "pair",
+          "trace_sha256": "34459e9d0d08731db98a2d5b99b467a7a520d15f2635141d2dd511333cd12eb1"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "befcf47006c9b450112f2ebb28b65eb5a64d4cb44a90f081d6b90d7a1b0961dc"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "102512cb40d2b80dc114927c46b44ee3abb8c9e910eb720ecbf61741154368d4"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "acdedc76ca775fdc10debcfca938ebb98745efd317e36a334edf319d142655c2"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "d87c714e9a374179538583c4650e0b032b7b1fe825b6586d1a46bd7c7357726f",
+          "trace_sha256": "451a46aa10b350a4eaf39e09ce9c1435d6e96af675f851eb353acc0df5fce640"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "9c596bc9fc8e22c4e7316f6fe134d6a6dc0131cffd2c9b2b6f5a0d35bfa0a885"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "8d3db932755b8c5eb2e5221f4d5f4de0d18b970d3147c9f78ea0f4776424c7b4"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "bb5374fc60f93d339711362d12f3f280d11f2ec4ca6d088a988a4ed73b3ebb94"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "small-000",
+    "sites": 126
+  },
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "73e960f71b263237af120071caeaf5936a123b3bca1644d47ab2e2a601a6c772",
+          "selection": "single",
+          "trace_sha256": "87f0b3db7c54866f9ce01025f7cf948ae7a8e836ed108bc8deac4d2c203e77d9"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "d26d7beff13a4f448d2522b0e0da469e51a267d33b65a2d23300d23f864c53f7"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "4634c8eab26f58e1c0055ae2ef63be46c9256a9253efb2c598f9acf52b420fd5"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "cb8e324f31b72e8666ecc9f5b0e358805711ab80c959e7ea8c9fcf9fab5275a6"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "dec2ecacb9cf7da7d7881689b288a757ec6ebb319c8aaf867bd2cc675fb84f23",
+          "trace_sha256": "fcd75e2cde5ff00d2732e17159c0f15002891582f17c9f7a7d07b97bea1fe5b6"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "5c4f1d46182c03a18ec9662475a2586b71f5db91b7092dec96234081629f8821"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "6905f9437756929bf15800cc13e0cc7dd3a2b7eee9366adfca3eccd8fff26583"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "ba2d26dfe4da7d5c677827fbe9b6eaf7fe0a9c0a0a48082400da73d59055ce55",
+          "selection": "single",
+          "trace_sha256": "6adac0f68ab293a47fcd388c73804faed4bbfab063ffa132830012319c37e8a7"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "1bd9b65544637456fc434f60388b4a6b7a0b9b66ed19a9ba602e355940f776ad"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "17a59996589c75193f491dc920d7b39c2fa9cd9c6a5d93bfaecbb00feb956b6a"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "0f55d53527fe5bb48e18c70e7045a63c6bf104122d7fa1e6e01a0fcf2dbdc41e"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "e049f145c9a91a4718687479dfeb648446861681b2f4ab56e01c5f6bd165661b",
+          "trace_sha256": "b6e1af8bc82846409e7092c7eea21f827573f5fdf00398beedd7492d081d117b"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "93ab8823d71e4df1e202b5bb2d35e43bbcc256ebcd0692d06a2d078e3ccee2b1"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "2063fc75ce400972672fba592d03bcfd6f0ede3d0044f8bf23cf6c003a36e868"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "3ef150920c85b044de64223ddfbef7d3556ef2b683e0796eb5565e6e88fee80d",
+          "selection": "pair",
+          "trace_sha256": "e076800235fba218995a7c81ea306fd395ad82dda099d9075387139f2211a48a"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "9203835c2c0f7dac5219251b3abe7b1996895a1562e9746b91460e8a3ba1cad0"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "4c6ba836eb83890dc7b4be9be0766d0ba5a511e3c69fd4f31184b541afda5378"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "3e50a65806d2a835aaaae705db43b37f5d892da0fac0feee95fe149ca117f10a"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "926fcd2f71e9413666ca60734d2d95dfc2a3c61f7a0293820902c7d64b684fd4",
+          "trace_sha256": "08e12d6dcbac655a11995a518bb93553513bcc29acd4b45fa2ec723c5c7ed3cf"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "8c92d8734ce3a64b2b37bf133be757cadcb5f3da4495ef5a11243a773a1667a6"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "24a577b3b632ed4a63660b1a38489d77c39e11c9177bf08686a7f9cf17392a68"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "933db9d3071f9f2463af2a8d3fc16f004df8d8dd5fd2a13f33557a07b13f6308"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "small-001",
+    "sites": 126
+  },
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "93484534139dfad6c818e5399cf30418e86acd4dd8bd620c0c1b1c0a47012911",
+          "selection": "single",
+          "trace_sha256": "ce11331c1bf4afe0fa3565f2fb79262e647e8f405791b0edb6baef360ce25239"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "f16c83e052d090999147b0a7850868365b3ae9a14908947b3b9434ffac6912b2"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "52f295d1be34fef389f5fbf3018c91e64cf5cce264f9f87472f09bd9bf5ae632"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "02d42272cbf240fc859a8e0d9413c22131913189cfb0b70bf00cd61249d6c024"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "efe5b1ebe2c04e3c1b8c44d46244f1c05ff9449ba1d82e63c637ce9b7c24e0c6",
+          "trace_sha256": "b5db2f153717be1fe8eee767d90aa10f5adc4f87202309e252a86f883af5dc54"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "95f41039081a21530e2d5a50e82667ff38ae0c89252b8cf93b71a3f82d1959a7"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "5d3e6a7156bc999f05b28f3903fb5891be15ac36dcaf2de5e4bd66e389c76b44"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "13820b57437f41404a29a236a5d0a1d6ea46d7ac6ea4c1ca0a4b3bae085b54e3",
+          "selection": "single",
+          "trace_sha256": "289e549a9433e78b1ff82f0c165723d56ff11a6c2c1b3a021f57d47fc7181e82"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "3586bc5107a3957a743b9cbe2ae0d4b41eca5d01bfffa6554d2e1194eebecfcd"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "dd2c6d209f878f4b2325d075d76a32ed98640091d32608c282128af881372103"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "07fb830f277e85604d0b2dea71053d9a1253bb65912c8be899bf664d590e25bb"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "f2dd7d04deb93d357aa732f32befc184ae31cd0003a098dc8768d753f39edc84",
+          "trace_sha256": "88a15f47138bb7525dd2cf798fa6a544e9cc79c3089f7d9f6e141c4ffbb44ad6"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "420fca10773166de226f47f86ca33bf474b7b1a29715c99c3c56b3bf6b18020f"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "0a0a1db715f2381b1f54cebaf91f8a9546b545f1ca7dd86569d2e32f414aebd1"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "980ead3253a71751c7379e84ff85d86b92b1881eec6ee5359a1f7c2aab0ed2df",
+          "selection": "pair",
+          "trace_sha256": "6e5ff01ae9b45319bf5349b90f7a8f72c573c55fa50ecdc4629743b658782f74"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "91db3e6c76a876ddef8fb4b691f64454218fb01eb0ba06900d0d545c682d9da7"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "7c3c05f8ed0a933f1e7a39d414052a43ebdeba2810fe04def97d995805e955a1"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "ed5649ef81f08126fdf96a989605ef22aa70a9f3fe98d838f968f44fb679a1fd"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "7f042bb2454543df339890bc2321f5a0f55f0379b91604621258c94def807c94",
+          "trace_sha256": "9ccf66a0a382abf914dbbed19a875c699e714a299d6232da8062aa607617ddff"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "913388ca7a66a2cdced05d7d2751db486fcf90c79948f7800bc64dc9497fb433"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "eda39e79709e0bf6de350a9ee1eeafe45486164cd720783ed87992e76d498158"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "975ac489e5f27c4d1551c1cd1a1f5dc4cbfdad24a57cf13b0acd4bbf9852b125"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "medium-000",
+    "sites": 168
+  },
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "6cbe82b54121a5639dfc955f7f3238fbab43f55fb9a7f899da569ebde58095fb",
+          "selection": "single",
+          "trace_sha256": "78002135b9f35b0c2584eca5e7098fec32a50f93e237419d92aa9b351cf1a9e9"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "8d096bb0643c0076ec68d35cf2443b3c5b3bf0277060a6e311f6d7ea74dad395"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "7d899a6f4ee600c221b4769b9479eadce7e6430b6f7cf7f533201112c896a86c"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "439ff86c3e50d9afa214a01ac5b481484d183195df6ed952b29d410d5d55bfe4"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "fbf6a3df0ca08810e11bda4e24eebd66703a7162806f1ec66923dc7c04121d3e",
+          "trace_sha256": "c6e056533fd72e812bab0b08c6ff40e0f4914807f048c76054db7d6373116df2"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "9f39634c883e7c1ab7180ffd4beed1cfff22b2cb3e151961eaf4e9240d629bf2"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "fb5488ab33d33bc5cc6ae17064ef4ea3f7ffbb3b54f79c9bb7b50d5fa5e57642"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "fe351519da679c72ec0454ed540db4cb1576ec093dc3e5b0f4dc606a9dcc375f",
+          "selection": "single",
+          "trace_sha256": "69deadebbac595c6f6fb55c5a0dbffe0d359648ed65d5d312656ea5d4728bc1c"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "59009b90fb52970bd08ca4409016909e33b13e2f0f6f72653ecc006eaf96532e"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "24a2801bc1066ce68b77adb273d8a7e2b6d027d801d6868f704e308424e96d62"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "006ab37061dee0932ca4cf0c482494b2365b9db1c2927838d4ee5e67163c0c6c"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "741ac7c0926d0559edcdd47f2c2eaa043fa0240e718db9fa3d13a16108585f4a",
+          "trace_sha256": "d6b3593b494c003ae57a2a98abe68c70fe5e33135ac4bfb593377de70a8a8b54"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "72e9a9bff90cac63812bb0035815fe30da0c17f1f52b7ab0d75e7769ce63bd41"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "e7654141f6f77b625900ad2f0d73e5d61e0bfa6b40e050211ee414a8f53ed0bf"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "01e81af862325a4d0c1104736749fa0f70ad6725c828d16b9774f3226a1b91ac",
+          "selection": "pair",
+          "trace_sha256": "658d5ca29211e47dc312ce833969931765392c9618499e916f14a1c395a509db"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "1088f69e56d4c0e971f75689a1a177554f0831f7788cb55197a95cc8bb20c92e"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "1c4953c8def7971299b14bac29724765c2798e21328d22de49825c2bf979a126"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "067521851299809d21c7adb4083a6b7825eebbceae8961ef33a5eeb9891724ee"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "9cee634893767e2e56ec038b1cc723c2e1c387353fe0fcd839794c4a7b7612b6",
+          "trace_sha256": "c33753f86ca8183498eb1e7b7663a2e03ccfa01b678ad6c8612a7e5ed96ba235"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "50fb4089dc223cf4acb9a01b7dd95b18177ea5407259e37ffce5e2a4973494e8"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "2ef32aa97f4a3cee0c40e1f0bf4eb889199ab9844fd8c9d556374e7bac9ab276"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "94d4a1216d66dc46672babeb5d294584ba46d39216b6ab586e448b44359067e5"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "medium-001",
+    "sites": 168
+  },
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "5c4431ee1eb5f5c44cc94035b7e5aca813e41a62340283223fa6fc8f5bc41016",
+          "selection": "single",
+          "trace_sha256": "c4caaa46e455cd27edbbed62766fb6fc03909b3b10e099e06495276843fe4a68"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "dcb98ef65b0074ab9bca13aeaba1cc731e44620f4973fb04d27b428691d40c72"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "3668cb53a336f870ab6498a9961e7620d0d3ace0ba115b9b9c6d7e59a0fb1b2e"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "5e731e37740a71194c22a76247c9184175366068d3395e18aa740361b646129d"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "d34a9b482b18e57bc8b677102d5c61dc236df48eb75b40f77354dc2817213420",
+          "trace_sha256": "5e2ec1468892b82c14394685441391c0e3b2f1907e4f5b7d8dddf9b90d2ec0c0"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "7df0a509fac640631f47dc70df4e2ab5269fcd4f39d2d185937f87e4a1397a7a"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "6d5de806490fb03bb0d754bec0f0b8798aa763974d3aec2f6023b274034b0ef6"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "8b48107ece0a57f0cc437c461f589427a5d3ab7a858b8f287aabf67f3f57a5f5",
+          "selection": "single",
+          "trace_sha256": "6e87e75d1116589570e6320fd2aa093a4c331e4d095d8f35706516967f982b6a"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "aa2025c583aa8f1e7df5fe9d7a1235275e8bd2c24cc48d35d6f6f5ad78bffb9d"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "de013ba6c104502010184838673a51cc4f7acc2b1056aae92d1d7daa08afbd71"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "d4c9caa0e2b4027dd781f36fe1a7bd8e3050c576fb8ebd6465c85b849a5e94e2"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "4bf89717ed4fa1ffc8c18fbfc67c1c58f16873a53c3abf48b5b1257cadeefd6d",
+          "trace_sha256": "8fd85770db2859b38f22490d5d6b70909111b7abd8a8f7816552d2f28a45e563"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "5a8beb066a1b63f5e9342390b7a57e69b91035bc7331ec73cff961254d82181c"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "26ec7035a991f21160290759eadb4da914c7aa2c4990f6c3ca2021147f619b29"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "78216156fa0e50bb5fca2dc6b97e94f7d0c69b78d68fdc81f5527e4e6d52fb6b",
+          "selection": "pair",
+          "trace_sha256": "405afc75f65fa3585b40bc3146d9595bb8b4d06fa1dd319938a86c1a428e471b"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "806f66018e7e70a8180963320032a24d461f8d49f92acf933036137670208050"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "d484f96dea6ad5b016d5af5f2470e691b6e5d46f892f85fd16cde7c4ee2ac06b"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "fcec36df5a00adfc15b024c092149cea1fad212d851735988d762280700068b8"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "ff81c7ed8ede770fd95e5142265a62fc50c177dde530cc795475e13b70c27358",
+          "trace_sha256": "b91fc2813d41bdac2d2d71bf480b4e67b681271a0757a801579c6680a924bb2f"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "db1188cec4062fa916f91a8c1896057269895f763e24503570a38b33a050e036"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "9ac8e58060b2c4d698f2cd43dac4550bc3dbab20140fdf5aac58f5af70c6ef86"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "e47718d842dd1055b12ceb00ec370ff0097ebbb42daeb1af3560d053f395cb99"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "large-000",
+    "sites": 336
+  },
+  {
+    "checks": [
+      {
+        "case": "early",
+        "evidence": {
+          "digest": "286efc5518d3d3c8956454aa97504f1ae904bdc96c6fbae55697c6f727043fef",
+          "selection": "single",
+          "trace_sha256": "4e859080ff7c808412b6118e1a80d8a71dd9c31886ed06041357d41c34ece5b2"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "early/reverse-u32",
+        "evidence": {
+          "trace_sha256": "2286eefe407956dd61523fab5c7a9d072de61d1fe0297b5e1c90a5e40586062c"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "268eb5fb335848dbb44d5ecc09e081acf316bb4b0c83fd8cffeaa10c49587a7b"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early/odd-affine",
+        "evidence": {
+          "trace_sha256": "cbde4b7ce922bc944f545adbcc75cd7ac5b707f01ba407140a14f87b0ce25949"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "early",
+        "evidence": {
+          "native_sha256": "f817a592ef90fbf29e3504ea22479f3c19337ad08ef51a9537a1987ece3196ec",
+          "trace_sha256": "5590b235ddc5e5c2133135c9724134b48d16f9b6e3acfdf36402686818b9c0b7"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "early/grouped",
+        "evidence": {
+          "trace_sha256": "ff45a9451d652a7cb6e6d9e6c23c56c392f4e2704afb9793afe37a71908795a5"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "early/fragmented",
+        "evidence": {
+          "trace_sha256": "39e0d42ebd54a2dfd463dca07ab3c5e210e92ccdbddbd52d70792192e6b93478"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "digest": "5876f5721db456bdcaab335e26dfcb5ee0a52938ec710767417f2dc6fad6b54f",
+          "selection": "single",
+          "trace_sha256": "7b792b2b4ddcc9919d13da7ff24ca4be21be839ae38981602b8a2962b8d05495"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "repeat/reverse-u32",
+        "evidence": {
+          "trace_sha256": "e94fc5d7efdc9fe4e9eafa65ce9f4bb07bb4e41e1d6f8ac02cbfaa093e441b94"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "c5663d80462910ce83a937583d576af573708a6e33467f724005797e57a1cb95"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat/odd-affine",
+        "evidence": {
+          "trace_sha256": "d78f1195b9c3d6fa641fb11a11b0ba0d7327e3a33b03d22f813e15607bdd7059"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "repeat",
+        "evidence": {
+          "native_sha256": "b29e3e07353a2aea7499a243914536a3a3d63c337fee7903776a41338065b901",
+          "trace_sha256": "7d9ec0ebdd9942509f9b3883362da0464e52c22216374e1df4734f8705741cf5"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "repeat/grouped",
+        "evidence": {
+          "trace_sha256": "ea93c9fa4549aa032623b584c82b93e8776e25c7aab10a298619fbdca87627f7"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "repeat/fragmented",
+        "evidence": {
+          "trace_sha256": "d54a589783dd28120256da5a486039c36bc0d06441b554dfdaa177ad08c5a0b2"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "digest": "a0706d6d6aa58f580873f7f4c3cdae67e67151044c2a775df4d9fc1c88952b25",
+          "selection": "pair",
+          "trace_sha256": "13de43112bc376b3d8b181f4035edafc2df8560dedff11e04c048240d76e6c61"
+        },
+        "family": "reference",
+        "passed": true
+      },
+      {
+        "case": "diversify/reverse-u32",
+        "evidence": {
+          "trace_sha256": "c93b443c5c8c70deaa105345923fcd09192692e43cfbf8bf1b4c84afcab9b756"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/toggle-high-bit",
+        "evidence": {
+          "trace_sha256": "4c29aa039092f8f4d6976ac1203197650ca2c6b90825d2f6e4e89ebede973a2d"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify/odd-affine",
+        "evidence": {
+          "trace_sha256": "66e45d3d96144a8d136c7955d98e90f63485c4c5c189636c80130ee764721383"
+        },
+        "family": "F11",
+        "passed": true
+      },
+      {
+        "case": "diversify",
+        "evidence": {
+          "native_sha256": "fb1de4c8a4bb24fe2ff07ab7a4d7279427104f4b5dad06d037cdf807d524bdda",
+          "trace_sha256": "2a6e529b66f141373762b17820483733bbe06b5af42a21c3b69d743f370f6b9a"
+        },
+        "family": "F12",
+        "passed": true
+      },
+      {
+        "case": "diversify/grouped",
+        "evidence": {
+          "trace_sha256": "9b3b2b2fbf633d364fc7f53d9ac10752fd7c298ad295bc4dfa6bb95e2d5f70ef"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "diversify/fragmented",
+        "evidence": {
+          "trace_sha256": "2f3d26b3c49e09b041269155ee825de95796a4db8bc357698de14fff71ebc134"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "tier0-cache",
+        "evidence": {
+          "csv_sha256": "0e7d65c224702d6e9a68d316e1ace86440033683458586b55cf214f54f7d69d7"
+        },
+        "family": "F23",
+        "passed": true
+      },
+      {
+        "case": "missing-end",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "bad-post-window-checksum",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-window",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "short-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "variable-sites",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      },
+      {
+        "case": "approximate",
+        "evidence": null,
+        "family": "F19",
+        "passed": true
+      }
+    ],
+    "group": "large-001",
+    "sites": 336
+  }
+]
