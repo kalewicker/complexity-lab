@@ -27,6 +27,7 @@ python3 scripts/calibrate_joint_lifecycle.py plan
 python3 scripts/calibrate_joint_lifecycle.py smoke build/f10-f18-joint-lifecycle-smoke --evaluator build/release/clab-eval --inspector build/release/clab-inspect
 python3 scripts/calibrate_joint_lifecycle.py run build/f10-f18-joint-lifecycle-v1 --evaluator build/release/clab-eval --inspector build/release/clab-inspect
 python3 scripts/calibrate_joint_lifecycle.py audit build/f10-f18-joint-lifecycle-v1
+python3 scripts/audit_joint_lifecycle.py build/f10-f18-joint-lifecycle-v1
 python3 scripts/motif_history.py build/f10-f18-joint-lifecycle-v1/prefix_copy-000/windows.jsonl
 ```
 
@@ -48,4 +49,4 @@ In `late_candidate-175`, all three shared null folds repeated the same chance ma
 
 All 240 prefix copies and 720 probe copies emitted zero transitions. In both late-presence populations, the intended B definition remained unconfirmed across 2,400 fresh probes containing it in all three held-out frames. The 6,000 tested retention pairs yielded 3,360 exact totals and 2,640 intervals.
 
-The read-only audit reproduced the report byte for byte. A separate raw trace audit checked 12,000 conditional tails, 8,160 inspection receipts, the admission and lifecycle decisions, and all five bounds. Both Release tests passed. Each ledger probe lists the checkpoint, target states and evidence in A and B order, events, active type bounds, and retained type bounds. A null evidence entry denotes a target outside the frozen probe registry.
+The read-only audit reproduced the report byte for byte. The [independent raw-trace checker](../scripts/audit_joint_lifecycle.py) reads the completed run directory produced by the command above. It checked 12,000 conditional tails, 8,160 inspection receipts, the admission and lifecycle decisions, and all five bounds. Both Release tests passed. Each ledger probe lists the checkpoint, target states and evidence in A and B order, events, active type bounds, and retained type bounds. A null evidence entry denotes a target outside the frozen probe registry.

@@ -117,7 +117,7 @@ def family_evidence(frames, pattern, family, hit):
     return Fraction(starts, perm(len(family), len(pattern))) if hit else Fraction(1)
 
 
-def evidence(row, gains, frames, scope, cutoff):
+def evidence(row, gains, frames, scope, cutoff, *, families=FAMILIES):
     if gains is None:
         return [], {"evidence": "no_dictionary"}
     train, guard, _, _ = PANEL.split
@@ -138,10 +138,10 @@ def evidence(row, gains, frames, scope, cutoff):
                 starts.append(candidate)
         if starts != row[f"{kind}_test_placements"].split() or len(starts) != int(row[f"{kind}_occurrences"]):
             raise ValueError("dictionary placements disagree with the held-out frames")
-        role = next((name for name, labels in FAMILIES.items()
+        role = next((name for name, labels in families.items()
                      if set(pattern) <= set(labels) and len(set(pattern)) == len(pattern)), None)
         entries.append({"role": role, "pattern": pattern, "charged_gain_bits": gain, "placements": starts})
-    if {item["role"] for item in entries} != FAMILIES.keys():
+    if {item["role"] for item in entries} != families.keys():
         return [], {"evidence": "mixed_nominee", "entries": entries}
     fold = digest(compact(["categorical.mixed_heldout.v1", scope, test]).encode())
     observations = []
@@ -149,7 +149,7 @@ def evidence(row, gains, frames, scope, cutoff):
         matches = len(item["placements"])
         if matches not in (0, len(test)):
             raise ValueError("held-out occurrence varied across a fixed family layout")
-        tail = family_evidence(test, item["pattern"], FAMILIES[item["role"]], matches)
+        tail = family_evidence(test, item["pattern"], families[item["role"]], matches)
         item["tail"] = str(tail)
         item["supported"] = bool(matches and item["charged_gain_bits"] > 0 and tail <= cutoff)
         if item["supported"]:
@@ -157,7 +157,7 @@ def evidence(row, gains, frames, scope, cutoff):
     return observations, {"evidence": "scored_pair", "entries": entries}
 
 
-def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff, namespace):
+def read_score(directory, mode, history, checkpoint, evaluator, namespace):
     slot, frames = fixture(mode, history, checkpoint, namespace=namespace)
     trace = directory / f"{checkpoint:02}.cltr"
     receipt = trace.with_suffix(".json")
@@ -174,6 +174,11 @@ def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff, namespa
     if scored["status"] != "exited" or scored["returncode"] != 0:
         raise ValueError("joint dictionary score did not complete")
     parsed, gains = checked_costs(scored["stdout"], slot)
+    return parsed, gains, frames
+
+
+def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff, namespace):
+    parsed, gains, frames = read_score(directory, mode, history, checkpoint, evaluator, namespace)
     return evidence(parsed, gains, frames, history["id"], cutoff)
 
 

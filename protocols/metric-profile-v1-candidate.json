@@ -1,0 +1,62 @@
+{
+  "profile": "metric-profile-v1-candidate",
+  "status": "development_candidate",
+  "core_score": {
+    "estimand": "Total charged definition bits of supported unique ordered categorical motifs, measured per exact observation window",
+    "code_id": "categorical.frozen_two_motif.v1",
+    "entry_point": "--categorical-motif-dictionary-temporal-evidence",
+    "decision_adapter": "E01-categorical-repetition-conditional-support-v1",
+    "maximum_definitions": 2,
+    "split": {"train": 4, "guard": 1, "test": 3},
+    "inputs": "Exact fixed-site categorical traces, declared six-label slot layout, and a known first motif",
+    "second_entry": "Positive charged held-out gain versus the fitted baseline and versus the first entry, with exact conditional tail at most 1/20",
+    "null": "Two independent uniform permutations of the six labels excluding the first motif per held-out frame, conditional on the training nominee and the declared layout",
+    "definition_cost": "32 bits per label plus the Elias gamma code length of the definition width",
+    "scales": [
+      {"name": "small", "slots": 12, "first_motif_slots": 10, "sites": 84},
+      {"name": "medium", "slots": 24, "first_motif_slots": 22, "sites": 168},
+      {"name": "large", "slots": 48, "first_motif_slots": 46, "sites": 336}
+    ],
+    "development_report": "docs/E01-categorical-repetition-conditional-support.md"
+  },
+  "blind_criteria": {
+    "fixture_seed_indices": {"first": 1000, "last": 1049},
+    "groups_per_scale": 50,
+    "early_condition": "The supported early dictionary must contain a single definition for the known first motif. Otherwise both comparisons fail.",
+    "requirements_per_group": [
+      "The diversified condition adds positive definition bits relative to early.",
+      "The absolute repetition change is at most one tenth of the positive diversification change."
+    ],
+    "minimum_passing_orderings_per_scale": 90,
+    "registered_orderings_per_scale": 100,
+    "missing_policy": "Unavailable comparisons fail in the fixed denominator. Publish the result for each seed, condition, ordering and invariant with score, status, coverage, provenance and version.",
+    "critical_invariants": [
+      "F11: categorical label bijections preserve code lengths and support and map motif identities exactly.",
+      "F12: equivalent common views preserve ordered categorical labels and yield identical scores where that view is claimed.",
+      "F19: corrupt, incomplete or unavailable observations preserve their explicit status and do not produce supported definition bits.",
+      "F23: transport, optional framing and cache paths preserve observation identity and scores."
+    ],
+    "calibration_before_blind": {
+      "minimum_fresh_null_and_plant_groups_each_per_scale": 200,
+      "simultaneous_one_sided_error": [1, 20],
+      "maximum_false_support_upper_bound": [1, 10],
+      "minimum_plant_sensitivity_lower_bound": [4, 5],
+      "missing_policy": "Unresolved or unstarted nulls count as possible false support and unresolved or unstarted plants count as misses."
+    },
+    "failure_policy": "Keep each failed check. Repair on development seeds and use fresh blind fixtures for any new version."
+  },
+  "conditional_extension": {
+    "dimension": "Categorical motif lifecycle",
+    "status": "development_only",
+    "candidate_estimands": ["active definition bits", "retained definition bits at lag two"],
+    "protocol": "E01-F10-F18-joint-lifecycle-v1",
+    "development_report": "docs/E01-F10-F18-joint-lifecycle.md",
+    "inclusion_dependency": "Validate confirmation assumptions and lifecycle estimands on fresh fixtures at the claimed scales and verify observation identity, loss, reuse, retirement and interval coverage."
+  },
+  "limitations": [
+    "One 168-site development scale has a completed conditional support calibration.",
+    "Exact synthetic slot layouts and exchangeable orders are input assumptions.",
+    "Definition bits describe the supported two-entry dictionary. Short or unique structures and unseen observation classes can escape detection.",
+    "Any eventual partial profile permits comparisons within its validated views and scopes. Cross-dimension scalar comparisons remain out of scope."
+  ]
+}
