@@ -1,0 +1,87 @@
+{
+  "design": {
+    "groups_per_scale": 200,
+    "maximum_possible_false_supports": 10,
+    "minimum_plant_detections": 174,
+    "protocol": "E01-G1-categorical-scale-calibration-v1",
+    "protocol_sha256": "0373e10e108c9ac9682e69be230b4cce5810bcf631493b66cffb41162a42a98d",
+    "reserved_scores": 3600,
+    "scales": [
+      {
+        "first_motif_slots": 10,
+        "name": "small",
+        "sites": 84,
+        "slots": 12
+      },
+      {
+        "first_motif_slots": 22,
+        "name": "medium",
+        "sites": 168,
+        "slots": 24
+      },
+      {
+        "first_motif_slots": 46,
+        "name": "large",
+        "sites": 336,
+        "slots": 48
+      }
+    ],
+    "tail_error_per_bound": "1/120"
+  },
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "groups": 600,
+  "independent_checks": {
+    "bounds": 6,
+    "raw_conditions": 1800,
+    "small_residual_exceeds_baseline": 200,
+    "tails": 672
+  },
+  "ledger_sha256": "29e8d08e2db74896ad8471bd085ce6d54ffcd9153b72e74fd1149704fc4e5fc8",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "7da4231e676b0a526c27ab4f64117bd03b95ce8e",
+  "scales": {
+    "large": {
+      "conditions": {
+        "complete": 600
+      },
+      "false_support_upper_millionths": 50535,
+      "gain_only_nulls": 33,
+      "groups": 200,
+      "growth_orderings": 197,
+      "passed": true,
+      "plant_detections": 200,
+      "plant_sensitivity_lower_millionths": 976346,
+      "possible_false_supports": 3,
+      "repetition_orderings": 197
+    },
+    "medium": {
+      "conditions": {
+        "complete": 600
+      },
+      "false_support_upper_millionths": 50535,
+      "gain_only_nulls": 39,
+      "groups": 200,
+      "growth_orderings": 197,
+      "passed": true,
+      "plant_detections": 200,
+      "plant_sensitivity_lower_millionths": 976346,
+      "possible_false_supports": 3,
+      "repetition_orderings": 197
+    },
+    "small": {
+      "conditions": {
+        "complete": 600
+      },
+      "false_support_upper_millionths": 23654,
+      "gain_only_nulls": 0,
+      "groups": 200,
+      "growth_orderings": 0,
+      "passed": true,
+      "plant_detections": 200,
+      "plant_sensitivity_lower_millionths": 976346,
+      "possible_false_supports": 0,
+      "repetition_orderings": 0
+    }
+  }
+}
