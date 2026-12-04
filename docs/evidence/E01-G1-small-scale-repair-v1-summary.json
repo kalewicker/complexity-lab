@@ -1,0 +1,52 @@
+{
+  "design": {
+    "groups_per_scale": 200,
+    "maximum_possible_false_supports": 10,
+    "minimum_passing_ordering_groups": 180,
+    "minimum_plant_detections": 174,
+    "protocol": "E01-G1-small-scale-repair-v1",
+    "protocol_sha256": "81f6663430d02e3eeab6729a69b416969a516b4a920b7df313ac7f7e492e9c23",
+    "reserved_scores": 1200,
+    "scales": [
+      {
+        "first_motif_slots": 16,
+        "name": "small",
+        "sites": 126,
+        "slots": 18
+      }
+    ],
+    "tail_error_per_bound": "1/120"
+  },
+  "early_single_gain_vs_huffman_bits": {
+    "maximum": 87,
+    "minimum": 57
+  },
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "groups": 200,
+  "independent_checks": {
+    "bounds": 2,
+    "raw_conditions": 600,
+    "tails": 239
+  },
+  "ledger_sha256": "ec800beb7df27926af179ce3f2258898214c3a3c981f1c48a3d0520183ec1306",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "b54bd04229ab645ac2075043c7cb60a704fffc65",
+  "scales": {
+    "small": {
+      "conditions": {
+        "complete": 600
+      },
+      "false_support_upper_millionths": 33743,
+      "gain_only_nulls": 39,
+      "groups": 200,
+      "growth_orderings": 199,
+      "passed": true,
+      "passing_ordering_groups": 199,
+      "plant_detections": 200,
+      "plant_sensitivity_lower_millionths": 976346,
+      "possible_false_supports": 1,
+      "repetition_orderings": 199
+    }
+  }
+}

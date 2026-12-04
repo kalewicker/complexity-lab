@@ -22,7 +22,7 @@ At 168 and 336 sites, held-out coding gains alone favored a two-entry dictionary
 
 At 84 sites, the single-entry fit found the first motif in every early trace, with 30 held-out matches and a 197-bit definition. The two shuffled slots and twelve separator labels per test frame leave 24 residual symbols in each of three frames. At 32 bits per literal, the single-entry residual alone costs 2,304 bits, exceeding the 2,091-bit Huffman test code in every early trace. Placement and header costs add to that difference. Filling the probe slots with the reverse motif allows the two-entry code to cover them and admit the plant, while the early dictionary has zero supported definition bits. The blind comparisons require a supported first motif at the early endpoint. The current 84-site fixture and scorer cannot meet that requirement.
 
-A blind registration needs a fresh development-validated small-scale recipe or scorer revision, with the new scope and readiness evidence stated explicitly. The visible development comparisons at 168 and 336 sites and the passed calibration gates are preliminary evidence. The critical invariants and blind comparison remain open. [G1 status](G1-status.md)
+This result motivated a separate 126-site development registration. [Small-scale repair](E01-G1-small-scale-repair.md) The visible development comparisons at 168 and 336 sites and the passed calibration gates are preliminary evidence. The critical invariants and blind comparison remain open. [G1 status](G1-status.md)
 
 ## Reproduction
 
