@@ -48,9 +48,9 @@ def roster(mode):
             for name in STRATA for i in range(POPULATION[key])]
 
 
-def fixture(mode, history, checkpoint):
-    stratum = STRATA[history["stratum"]]
-    slot = seeded_slot(PANEL.data["protocol"], mode, history["id"], checkpoint)
+def fixture(mode, history, checkpoint, *, namespace=PANEL.data["protocol"], recipe=None):
+    stratum = STRATA[history["stratum"]] if recipe is None else recipe
+    slot = seeded_slot(namespace, mode, history["id"], checkpoint)
     shared = stratum["shared"]
     origin = shared[0] if checkpoint in shared else checkpoint
     train, guard, test, sites = PANEL.split
@@ -58,7 +58,7 @@ def fixture(mode, history, checkpoint):
     persistent_count = len(first) + len(second)
 
     def rng(phase, channel):
-        seed = seeded_slot(PANEL.data["protocol"], mode, f"{history['id']}-{phase}-{channel}", origin)
+        seed = seeded_slot(namespace, mode, f"{history['id']}-{phase}-{channel}", origin)
         return FrameRandom(seed["input_seed"])
 
     frames = []
@@ -157,8 +157,8 @@ def evidence(row, gains, frames, scope, cutoff):
     return observations, {"evidence": "scored_pair", "entries": entries}
 
 
-def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff):
-    slot, frames = fixture(mode, history, checkpoint)
+def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff, namespace):
+    slot, frames = fixture(mode, history, checkpoint, namespace=namespace)
     trace = directory / f"{checkpoint:02}.cltr"
     receipt = trace.with_suffix(".json")
     expected = encode_world(slot, frames)
@@ -177,7 +177,7 @@ def scored_fold(directory, mode, history, checkpoint, evaluator, cutoff):
     return evidence(parsed, gains, frames, history["id"], cutoff)
 
 
-def evaluate(directory, mode, history, evaluator, cutoff):
+def evaluate(directory, mode, history, evaluator, cutoff, *, namespace=PANEL.data["protocol"]):
     if evaluator:
         directory.mkdir()
     if not directory.exists():
@@ -186,7 +186,7 @@ def evaluate(directory, mode, history, evaluator, cutoff):
     windows, details, failures = [], [], []
     for checkpoint in CHECKPOINTS:
         try:
-            observations, detail = scored_fold(directory, mode, history, checkpoint, evaluator, cutoff)
+            observations, detail = scored_fold(directory, mode, history, checkpoint, evaluator, cutoff, namespace)
         except (KeyError, OSError, TypeError, ValueError) as error:
             observations, detail = [], {"evidence": "unresolved", "reason": str(error)}
             failures.append(checkpoint)

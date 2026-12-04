@@ -1,0 +1,39 @@
+{
+  "protocol": "E01-F10-F18-joint-lifecycle-v1",
+  "joint_confirmation_sha256": "128734da335127e6d16b5f2168dd2c0df99aa3209f74d8cd578357b023b04f0c",
+  "multi_motif_lifecycle_sha256": "1d2dc2d9ee499d40c0052e90917b3a22c2991aa19537b53faec7d694fe92a673",
+  "population": {
+    "histories_per_stratum": 240,
+    "smoke_histories_per_stratum": 2,
+    "strata": {
+      "crossed_gaps": {"prefix": "joint_independent", "timeline": "crossed_gaps", "admit": ["A", "B"]},
+      "prefix_copy": {"prefix": "joint_shared", "timeline": "prefix_copy", "admit": ["A", "B"]},
+      "whole_gaps": {"prefix": "joint_shared", "timeline": "whole_gaps", "admit": ["A", "B"]},
+      "late_unadmitted": {"prefix": "shared_one_plant", "timeline": "late_presence", "admit": ["A"]},
+      "late_candidate": {"prefix": "two_second_plants", "timeline": "late_presence", "admit": ["A"], "pending": {"B": 2}}
+    }
+  },
+  "decision": {"family_error": [1, 20], "minimum_correct_history_rate": [9, 10]},
+  "execution": {"workers": 4, "seconds_per_inspection": 20},
+  "extra_timelines": {
+    "prefix_copy": [
+      {"input": ["present", "present"], "states": ["active", "active"], "events": [], "active": [2, 2]},
+      {"input": ["absent", "absent"], "states": ["dormant", "dormant"], "events": ["A:lost", "B:lost"], "active": [0, 0]},
+      {"input": ["absent", "absent"], "states": ["retired", "retired"], "events": ["A:retired", "B:retired"], "active": [0, 0], "retained": [0, 0]},
+      {"input": "copy:6", "states": ["unknown_coverage", "unknown_coverage"], "events": [], "active": [0, 2], "retained": [0, 0]},
+      {"input": ["present", "absent"], "states": ["active", "retired"], "events": ["A:reused"], "active": [1, 1], "retained": [0, 0]},
+      {"input": "copy:7", "states": ["unknown_coverage", "unknown_coverage"], "events": [], "active": [0, 2], "retained": [0, 2]},
+      {"input": ["present", "present"], "states": ["active", "active"], "events": ["B:reused"], "active": [2, 2], "retained": [1, 1]}
+    ],
+    "late_presence": [
+      {"input": ["present", "present"], "states": ["active", null], "events": [], "active": [1, 1]},
+      {"input": ["absent", "present"], "states": ["dormant", null], "events": ["A:lost"], "active": [0, 0]},
+      {"input": ["mixed", "present"], "states": ["unknown_coverage", null], "events": [], "active": [0, 1], "retained": [0, 1]},
+      {"input": ["absent", "present"], "states": ["retired", null], "events": ["A:retired"], "active": [0, 0], "retained": [0, 0]},
+      {"input": ["present", "present"], "states": ["active", null], "events": ["A:reused"], "active": [1, 1], "retained": [0, 1]},
+      {"input": "copy:7", "states": ["unknown_coverage", null], "events": [], "active": [0, 1], "retained": [0, 0]},
+      {"input": ["present", "mixed"], "states": ["active", null], "events": [], "active": [1, 1], "retained": [1, 1]}
+    ]
+  },
+  "limits": "Freeze eligibility at the end of the shared mixed-trace confirmation prefix. Scan only the definitions actually confirmed there. Score each registered history once. An incorrect prefix, wrong probe, failed receipt, or missing history counts against the denominator. Compare retention from checkpoint nine, with both endpoints in the probe phase."
+}

@@ -11,7 +11,7 @@ import shutil
 
 from calibrate_confirmation import evaluate as evaluate_prefix, fixture as prefix_fixture
 from calibrate_lifecycle import PANEL as SINGLE, PREFIX, FOLD_START
-from calibrate_lifecycle import inspect_probe_frames, plan as single_plan, probe_window
+from calibrate_lifecycle import inspect_probe_frames, plan as single_plan, probe_fold_id, probe_window
 from calibrate_motifs import load_protocol, rejection_ceiling, seeded_slot, upper_bound_millionths
 from calibrate_motifs import world_frames, write_json
 from check_extractor_history import EXTRACTOR, PROTOCOL as HISTORY, compact, digest
@@ -97,8 +97,7 @@ def confirmation_channel(directory, mode, history, name, evaluator, cutoff):
     seen = {}
     for stamp in protocol.data["schedule"]["scored_checkpoints"]:
         _, labels = prefix_fixture(mode, channel, stamp, protocol)
-        key = digest(compact(["categorical.lifecycle_heldout.v1", history["id"], labels[FOLD_START:]]).encode())
-        seen[key] = stamp
+        seen[probe_fold_id(history["id"], labels[FOLD_START:])] = stamp
     return result["status"], windows, seen
 
 

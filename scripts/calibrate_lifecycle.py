@@ -126,14 +126,18 @@ def inspect_probe_frames(directory, checkpoint, slot, frames, inspector, timeout
     return decoded
 
 
-def probe_window(checkpoint, scope, frames, pattern, seen):
+def probe_fold_id(scope, test):
+    return digest(compact(["categorical.lifecycle_heldout.v1", scope, test]).encode())
+
+
+def probe_window(checkpoint, scope, frames, pattern, seen, *, split=EXTRACTOR.split):
     window = {"checkpoint": checkpoint, "coverage": "unknown", "motifs": []}
     if frames is None:
         return window, {"evidence": "gap"}
-    test = frames[FOLD_START:]
-    if len(test) != EXTRACTOR.split[2]:
+    test = frames[sum(split[:2]):]
+    if len(test) != split[2]:
         return window, {"evidence": "short"}
-    fold = digest(compact(["categorical.lifecycle_heldout.v1", scope, test]).encode())
+    fold = probe_fold_id(scope, test)
     if fold in seen:
         return window, {"evidence": "stale_copy", "copy_of": seen[fold], "heldout_id": fold}
     seen[fold] = checkpoint
@@ -199,8 +203,7 @@ def evaluate(directory, mode, history, tools, cutoff):
     seen = {}
     for checkpoint in PREFIX.data["schedule"]["scored_checkpoints"]:
         _, frames = prefix_fixture(mode, history, checkpoint, PREFIX)
-        payload = ["categorical.lifecycle_heldout.v1", history["id"], frames[FOLD_START:]]
-        seen[digest(compact(payload).encode())] = checkpoint
+        seen[probe_fold_id(history["id"], frames[FOLD_START:])] = checkpoint
     failures = []
     details = []
     expected = PROBES[history["stratum"]]
