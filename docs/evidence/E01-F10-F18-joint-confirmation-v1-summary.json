@@ -1,0 +1,98 @@
+{
+  "design": {
+    "bound_tail_error": "1/100",
+    "folds_per_history": 5,
+    "histories_per_stratum": 240,
+    "maximum_possible_false_pairs": 13,
+    "minimum_detected_pairs": 227,
+    "protocol": "E01-F10-F18-joint-confirmation-v1",
+    "protocol_sha256": "128734da335127e6d16b5f2168dd2c0df99aa3209f74d8cd578357b023b04f0c",
+    "window_tail_cutoff": "1/30"
+  },
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "fold_entry_columns": [
+    "role",
+    "pattern",
+    "tail",
+    "charged_gain_bits",
+    "supported"
+  ],
+  "histories": 1200,
+  "ledger_sha256": "92c8d71b9f6045ff86d16026129e1d4569f9ffa480ee35ae2036b2c2d5d4de29",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "28c793d3ac775388ffad14b4520a9328df3a5e2d",
+  "strata": {
+    "independent_null": {
+      "false_pair_upper_millionths": 19006,
+      "fold_evidence": {
+        "scored_pair": 1200
+      },
+      "histories": 240,
+      "passed": true,
+      "singletons": 0,
+      "statuses": {
+        "clear": 240
+      }
+    },
+    "joint_independent": {
+      "fold_evidence": {
+        "scored_pair": 1200
+      },
+      "histories": 240,
+      "passed": true,
+      "sensitivity_lower_millionths": 980994,
+      "singletons": 0,
+      "statuses": {
+        "detected": 240
+      }
+    },
+    "joint_shared": {
+      "fold_evidence": {
+        "scored_pair": 1200
+      },
+      "histories": 240,
+      "passed": true,
+      "sensitivity_lower_millionths": 980994,
+      "singletons": 0,
+      "statuses": {
+        "detected": 240
+      }
+    },
+    "shared_one_plant": {
+      "false_pair_upper_millionths": 27338,
+      "fold_evidence": {
+        "scored_pair": 1200
+      },
+      "histories": 240,
+      "passed": true,
+      "singletons": 239,
+      "statuses": {
+        "clear": 239,
+        "false_pair": 1
+      }
+    },
+    "two_second_plants": {
+      "false_pair_upper_millionths": 19006,
+      "fold_evidence": {
+        "scored_pair": 1200
+      },
+      "histories": 240,
+      "passed": true,
+      "singletons": 240,
+      "statuses": {
+        "clear": 240
+      }
+    }
+  },
+  "verification": {
+    "bounds": 5,
+    "conditional_tails": 12000,
+    "enumerated_orders": 720,
+    "folds": 6000,
+    "histories": 1200,
+    "placements": 23067,
+    "report_byte_equal": true,
+    "shared_histories": 720
+  }
+}

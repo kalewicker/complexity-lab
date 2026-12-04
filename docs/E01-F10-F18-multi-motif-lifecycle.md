@@ -43,3 +43,5 @@ All three registered populations passed. Both motifs confirmed and every probe m
 In every jointly admitted crossed-gap history, motif B recorded a loss at checkpoint 10 while motif A had unknown coverage. Motif A recorded reuse at checkpoint 12 while motif B had unknown coverage. The 240 stale-fold windows emitted zero transitions. Across all 3,600 tested lag pairs, the replay produced 1,713 exact totals and 1,887 bounded totals.
 
 The read-only audit reproduced the report byte for byte and preserved the earlier single-motif and authored-history reports. An independent scan recovered all 7,200 prefix ranks and 4,800 probe inspections from the receipts and trace bytes and reproduced the lifecycle results and confidence bounds. Both Release tests passed. In the ledger, each probe lists checkpoint, motif states, evidence, events, active type bounds, and retained type bounds. Motif values follow the A, B order.
+
+The confirmation follow-up fits both definitions from the same mixed training frames and uses held-out order tests for the two declared label families. [Joint confirmation results](E01-F10-F18-joint-confirmation.md)

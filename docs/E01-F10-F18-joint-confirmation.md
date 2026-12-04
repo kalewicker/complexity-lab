@@ -33,3 +33,21 @@ python3 scripts/calibrate_joint_confirmation.py audit build/f10-f18-joint-v1
 ```
 
 The opt-in scorer adds the two ordered patterns and their zero-based held-out `frame:site` placements to the existing temporal dictionary CSV fields. The smoke roster resolved all 10 histories and 50 folds, confirmed all four paired plants, and produced zero false pairs. The calibration assumes declared disjoint families and an independent held-out order draw under the null within each fold.
+
+## Calibration result
+
+All five populations passed. All 1,200 histories and 6,000 folds resolved. Both plant populations confirmed every target pair by the third scored fold. [Run and audit summary](evidence/E01-F10-F18-joint-confirmation-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-joint-confirmation-v1-histories.jsonl)
+
+| Population | Pair confirmations | One-sided rate bound |
+|---|---:|---:|
+| Independent null | 0/240 false | ≤1.91% |
+| Shared one-plant control | 1/240 false | ≤2.74% |
+| Two second-family plants | 0/240 false | ≤1.91% |
+| Independent paired plant | 240/240 correct | ≥98.09% |
+| Shared paired plant | 240/240 correct | ≥98.09% |
+
+The one false pair was `shared_one_plant-056`. Its null family's random training order happened to match the separately drawn held-out order. All five folds reused that shared template, so the same chance match passed with tail 1/720 in every fold. The two-second-plant control confirmed only A in all 240 histories.
+
+The read-only audit reproduced the report byte for byte. A separate raw trace audit checked 23,067 placements, reproduced all 12,000 conditional tails by enumerating the compatible orders, and reproduced the confirmation outcomes and five confidence bounds. The earlier two-motif lifecycle report also reproduced byte for byte, and both Release tests passed.
+
+The result covers order confirmation for declared disjoint families with independently drawn held-out null orders. It leaves learned family membership, nulls that share the training order, and later lifecycle probes following joint admission uncalibrated.
