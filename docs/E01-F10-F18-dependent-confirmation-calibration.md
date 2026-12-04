@@ -31,3 +31,20 @@ python3 scripts/calibrate_confirmation.py audit build/f10-f18-dependent-v1
 ```
 
 All 12 smoke histories resolved. The smoke roster included one missed independent plant and no control confirmations. Its audit reproduced the report exactly. Calibration covers the declared synthetic populations at one budget and the confirmation endpoint.
+
+## Calibration result
+
+All six registered populations passed, and all 1,440 histories resolved. The shared-plant population reached 228 detections, one above the acceptance count. Detection took more than three scored windows in 80 independent plants and 66 shared plants. [Run and audit summary](evidence/E01-F10-F18-dependent-confirmation-calibration-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-dependent-confirmation-calibration-v1-histories.jsonl)
+
+| Population | Confirmations by fifth window | One-sided rate bound |
+|---|---:|---:|
+| Independent shuffled order | 0/240 false | ≤1.98% |
+| Shared shuffled order | 4/240 false | ≤4.87% |
+| Two plants | 1/240 false | ≤2.82% |
+| Two plants with shared null layout | 1/240 false | ≤2.82% |
+| Independent plants | 238/240 correct | ≥96.45% |
+| Shared plants | 228/240 correct | ≥90.56% |
+
+A descriptive replay of the original 0.05 cutoff on these same traces gave six false confirmations in the shared-order control and three in the two-plant control with a shared null layout. Both plant populations confirmed in 240/240 histories at the original cutoff. The original cutoff also would have met the registered count limits on this fresh roster. The earlier failed calibration and the current result therefore reflect both the rank rule and differences between rosters.
+
+The read-only audit reproduced the report byte for byte. A separate scan of archived traces and receipts rederived 1,440 outcomes, 7,200 ranks, and six confidence bounds. It verified 18,468 placements and 1,440 aliased folds. Both Release tests passed. Loss, retirement, reuse, and retention still need history-level calibration.

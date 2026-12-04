@@ -40,3 +40,5 @@ The extra two opportunities increased plant detections from 229 to 240. In the s
 The shared-order generator holds the layout fixed while changing nuisance labels between scored folds. Consequently, distinct fold bytes can carry repeated evidence of the same arrangement even when exact aliases contribute zero new support. The result leaves confirmation under shared layouts unqualified. A subsequent calibration needs a history-level null or a support rule that accounts for those shared layouts.
 
 The read-only audit reproduced the failed report byte for byte. A separate scan of the archived traces and receipts rederived all 960 histories, 4,800 ranks, and four confidence bounds. It verified 12,039 placements and 960 aliased folds. Both Release tests passed.
+
+The follow-up calibrates a Bonferroni partial-conjunction test for dependent window ranks and includes both shared-layout controls and shared-layout plants. [Dependence-aware calibration](E01-F10-F18-dependent-confirmation-calibration.md)

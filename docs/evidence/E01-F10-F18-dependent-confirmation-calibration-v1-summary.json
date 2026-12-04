@@ -1,0 +1,153 @@
+{
+  "design": {
+    "draws_per_window": 99,
+    "histories_per_stratum": 240,
+    "maximum_possible_false_confirmations": 13,
+    "maximum_rank_numerator": 3,
+    "minimum_detected_histories": 227,
+    "partial_conjunction_alpha": "1/10",
+    "planning_control_pass_probability": 0.99960122,
+    "planning_plant_pass_probability": 0.99960122,
+    "protocol": "E01-F10-F18-dependent-confirmation-calibration-v1",
+    "protocol_sha256": "4f3b932c5d9868498d4587b29128f4c32abdee8dce2c444f6578041cfc73c604",
+    "required_support_windows": 3,
+    "scored_windows_per_history": 5,
+    "tail_error_per_bound": "1/120",
+    "window_rank_cutoff": "1/30"
+  },
+  "evaluator_sha256": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+  "histories": 1440,
+  "ledger_sha256": "f7f7ba5363b05c557f6ac4be23ad6225a79fbcee25bcfa34d20379141930240d",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "f0fea711cd3f8ee9909933ba4a6f3cc1ac9ea068",
+  "strata": {
+    "independent_order": {
+      "evidence": {
+        "checked_absence": 357,
+        "missing": 240,
+        "present_without_support": 1056,
+        "supported": 27
+      },
+      "false_confirmation_upper_millionths": 19751,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 240
+      }
+    },
+    "persistent_plant": {
+      "detected_by_fifth": 238,
+      "detected_by_third": 158,
+      "evidence": {
+        "missing": 240,
+        "present_without_support": 170,
+        "supported": 1270
+      },
+      "histories": 240,
+      "passed": true,
+      "sensitivity_lower_millionths": 964510,
+      "statuses": {
+        "detected": 238,
+        "missed": 2
+      }
+    },
+    "shared_order": {
+      "evidence": {
+        "checked_absence": 432,
+        "missing": 240,
+        "present_without_support": 991,
+        "supported": 17
+      },
+      "false_confirmation_upper_millionths": 48645,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 4,
+      "statuses": {
+        "clear": 236,
+        "false_confirmation": 4
+      }
+    },
+    "shared_plant": {
+      "detected_by_fifth": 228,
+      "detected_by_third": 162,
+      "evidence": {
+        "missing": 240,
+        "present_without_support": 184,
+        "supported": 1256
+      },
+      "histories": 240,
+      "passed": true,
+      "sensitivity_lower_millionths": 905676,
+      "statuses": {
+        "detected": 228,
+        "missed": 12
+      }
+    },
+    "two_plants": {
+      "evidence": {
+        "checked_absence": 163,
+        "missing": 240,
+        "present_without_support": 630,
+        "supported": 647
+      },
+      "false_confirmation_upper_millionths": 28188,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 1,
+      "statuses": {
+        "clear": 239,
+        "false_confirmation": 1
+      }
+    },
+    "two_plants_shared_null": {
+      "evidence": {
+        "checked_absence": 219,
+        "missing": 240,
+        "present_without_support": 582,
+        "supported": 639
+      },
+      "false_confirmation_upper_millionths": 28188,
+      "histories": 240,
+      "passed": true,
+      "possible_false_confirmations": 1,
+      "statuses": {
+        "clear": 239,
+        "false_confirmation": 1
+      }
+    }
+  },
+  "verification": {
+    "checked": {
+      "aliases": 1440,
+      "bounds": 6,
+      "histories": 1440,
+      "permutation_draws": 712800,
+      "placements": 18468,
+      "ranked_folds": 7200
+    },
+    "original_cutoff_comparison": {
+      "independent_order": {
+        "original_false_confirmation": 0
+      },
+      "persistent_plant": {
+        "original_detected": 240
+      },
+      "shared_order": {
+        "original_false_confirmation": 6
+      },
+      "shared_plant": {
+        "original_detected": 240
+      },
+      "two_plants": {
+        "original_false_confirmation": 1
+      },
+      "two_plants_shared_null": {
+        "original_false_confirmation": 3
+      }
+    },
+    "report_byte_equal": true,
+    "runtime_failures": {}
+  }
+}
