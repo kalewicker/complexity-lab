@@ -1,0 +1,101 @@
+{
+  "design": {
+    "draws_per_window": 99,
+    "histories_per_stratum": 240,
+    "maximum_possible_false_confirmations": 13,
+    "maximum_rank_numerator": 3,
+    "minimum_detected_histories": 227,
+    "partial_conjunction_alpha": "1/10",
+    "planning_control_pass_probability": 0.99960122,
+    "planning_plant_pass_probability": 0.99960122,
+    "protocol": "E01-F10-F18-dependent-confirmation-calibration-v1",
+    "protocol_sha256": "4f3b932c5d9868498d4587b29128f4c32abdee8dce2c444f6578041cfc73c604",
+    "required_support_windows": 3,
+    "scored_windows_per_history": 5,
+    "tail_error_per_bound": "1/120",
+    "window_rank_cutoff": "1/30"
+  },
+  "evaluator_sha256": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+  "histories": 12,
+  "ledger_sha256": "85f4ae22c702b0c46b755949f7402c40d1a28698fb0991810a67ec7505d7f80d",
+  "mode": "smoke",
+  "passed": true,
+  "strata": {
+    "independent_order": {
+      "evidence": {
+        "checked_absence": 1,
+        "missing": 2,
+        "present_without_support": 10,
+        "supported": 1
+      },
+      "histories": 2,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 2
+      }
+    },
+    "persistent_plant": {
+      "detected_by_fifth": 1,
+      "detected_by_third": 1,
+      "evidence": {
+        "missing": 2,
+        "present_without_support": 4,
+        "supported": 8
+      },
+      "histories": 2,
+      "statuses": {
+        "detected": 1,
+        "missed": 1
+      }
+    },
+    "shared_order": {
+      "evidence": {
+        "missing": 2,
+        "present_without_support": 12
+      },
+      "histories": 2,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 2
+      }
+    },
+    "shared_plant": {
+      "detected_by_fifth": 2,
+      "detected_by_third": 0,
+      "evidence": {
+        "missing": 2,
+        "present_without_support": 4,
+        "supported": 8
+      },
+      "histories": 2,
+      "statuses": {
+        "detected": 2
+      }
+    },
+    "two_plants": {
+      "evidence": {
+        "missing": 2,
+        "present_without_support": 6,
+        "supported": 6
+      },
+      "histories": 2,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 2
+      }
+    },
+    "two_plants_shared_null": {
+      "evidence": {
+        "checked_absence": 3,
+        "missing": 2,
+        "present_without_support": 3,
+        "supported": 6
+      },
+      "histories": 2,
+      "possible_false_confirmations": 0,
+      "statuses": {
+        "clear": 2
+      }
+    }
+  }
+}

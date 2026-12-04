@@ -66,7 +66,7 @@ def placements(frames, pattern, *, nonoverlapping=False):
     return found
 
 
-def checked_window(checkpoint, scope, slot, frames, receipt, known_patterns):
+def checked_window(checkpoint, scope, slot, frames, receipt, known_patterns, *, rank_cutoff=None):
     window = {"checkpoint": checkpoint, "coverage": "unknown", "motifs": []}
     if frames is None:
         return window, {"evidence": "missing"}
@@ -96,13 +96,14 @@ def checked_window(checkpoint, scope, slot, frames, receipt, known_patterns):
     starts = row["test_placements"].split()
     supported = False
     if row["charged_gain_bits"]:
+        if rank_cutoff is None:
+            rank_cutoff = Fraction(*EXTRACTOR.data["decision"]["rank_cutoff"])
         motif_id, model_bits = categorical_definition(pattern)
         if starts != placements(heldout, pattern, nonoverlapping=True):
             raise ValueError("extractor placements disagree with an independent held-out scan")
         if int(row["model_bits"]) != model_bits or int(row["occurrences"]) != len(starts):
             raise ValueError("extractor definition charge or occurrence count differs")
-        supported = bool(starts and int(row["charged_gain_bits"]) > 0
-                         and Fraction(*rank) <= Fraction(*EXTRACTOR.data["decision"]["rank_cutoff"]))
+        supported = bool(starts and int(row["charged_gain_bits"]) > 0 and Fraction(*rank) <= rank_cutoff)
     elif pattern or starts:
         raise ValueError("receipt supplies a pattern without an admitted training model")
 

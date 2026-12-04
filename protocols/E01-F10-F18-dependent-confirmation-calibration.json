@@ -1,0 +1,29 @@
+{
+  "protocol": "E01-F10-F18-dependent-confirmation-calibration-v1",
+  "extractor_history_sha256": "a0e3372e4703d3068605ee5d9b6821f1820f602d86100f117081301f7f4a9030",
+  "previous_calibration_sha256": "b5670133d5df52ab6f32b861f7949f3f0b50eaad6ab20bb30a2faeaa36a95da4",
+  "population": {
+    "histories_per_stratum": 240,
+    "smoke_histories_per_stratum": 2,
+    "strata": {
+      "independent_order": {"planted_checkpoints": [], "shared_layout_checkpoints": []},
+      "shared_order": {"planted_checkpoints": [], "shared_layout_checkpoints": [0, 2, 3, 5, 6]},
+      "two_plants": {"planted_checkpoints": [0, 2], "shared_layout_checkpoints": []},
+      "two_plants_shared_null": {"planted_checkpoints": [0, 2], "shared_layout_checkpoints": [3, 5, 6]},
+      "persistent_plant": {"planted_checkpoints": [0, 2, 3, 5, 6], "shared_layout_checkpoints": []},
+      "shared_plant": {"planted_checkpoints": [0, 2, 3, 5, 6], "shared_layout_checkpoints": [0, 2, 3, 5, 6]}
+    },
+    "plant_strata": ["persistent_plant", "shared_plant"]
+  },
+  "schedule": {"scored_checkpoints": [0, 2, 3, 5, 6], "alias_checkpoint": 1, "alias_of": 0, "gap_checkpoint": 4},
+  "decision": {
+    "partial_conjunction_alpha": [1, 10],
+    "family_error": [1, 20],
+    "maximum_false_confirmation_rate": [1, 10],
+    "minimum_sensitivity": [9, 10],
+    "planning_false_confirmation_rate": [1, 50],
+    "planning_sensitivity": [49, 50]
+  },
+  "execution": {"workers": 4},
+  "limits": "Use the five-window cutoff at every checkpoint. The alias has zero distinct support. Confirm one exact frozen definition across three distinct supporting folds spanning at least two checkpoint intervals. Count any confirmation in a control and exactly the target in a plant. Count unresolved and unstarted controls as possible false confirmations and unresolved and unstarted plants as misses. Use fresh seeds and one attempt per scheduled score."
+}

@@ -15,29 +15,33 @@ from check_extractor_history import EXTRACTOR, PROTOCOL as HISTORY, checked_wind
 from motif_history import INPUT_SCHEMA, MODEL, categorical_definition, replay
 
 
-PANEL = load_protocol("E01-F10-F18-confirmation-calibration.json", EXTRACTOR.command, True)
-POPULATION = PANEL.data["population"]
-STRATA = POPULATION["strata"]
-PLANT = POPULATION["plant_stratum"]
-SCHEDULE = PANEL.data["schedule"]
-SCORED = SCHEDULE["scored_checkpoints"]
-ALIAS = SCHEDULE["alias_checkpoint"]
-ORIGINAL = SCHEDULE["alias_of"]
-GAP = SCHEDULE["gap_checkpoint"]
+BASELINE = load_protocol("E01-F10-F18-confirmation-calibration.json", EXTRACTOR.command, True)
+DEPENDENT = load_protocol("E01-F10-F18-dependent-confirmation-calibration.json", EXTRACTOR.command, True)
+PROTOCOLS = {"baseline": BASELINE, "dependent": DEPENDENT}
 
 
-def plan():
-    if (PANEL.data["extractor_history_sha256"] != HISTORY.digest
+def plant_strata(population):
+    if "plant_strata" in population:
+        return population["plant_strata"]
+    return [population["plant_stratum"]]
+
+
+def plan(protocol=BASELINE):
+    if (protocol.data["extractor_history_sha256"] != HISTORY.digest
             or HISTORY.data["site_calibration_sha256"] != SITE_PROTOCOL.digest):
         raise ValueError("calibration pins a different extractor history or site panel")
-    decision = PANEL.data["decision"]
-    size = POPULATION["histories_per_stratum"]
-    tail = Fraction(*decision["family_error"]) / len(STRATA)
+    if protocol.data.get("previous_calibration_sha256", BASELINE.digest) != BASELINE.digest:
+        raise ValueError("calibration pins a different predecessor")
+    population = protocol.data["population"]
+    scored = protocol.data["schedule"]["scored_checkpoints"]
+    decision = protocol.data["decision"]
+    size = population["histories_per_stratum"]
+    tail = Fraction(*decision["family_error"]) / len(population["strata"])
     ceiling = rejection_ceiling(size, Fraction(*decision["maximum_false_confirmation_rate"]), tail)
     floor = size - rejection_ceiling(size, 1 - Fraction(*decision["minimum_sensitivity"]), tail)
-    return {
-        "protocol": PANEL.data["protocol"], "protocol_sha256": PANEL.digest,
-        "histories_per_stratum": size, "scored_windows_per_history": len(SCORED),
+    design = {
+        "protocol": protocol.data["protocol"], "protocol_sha256": protocol.digest,
+        "histories_per_stratum": size, "scored_windows_per_history": len(scored),
         "draws_per_window": EXTRACTOR.data["decision"]["draws"], "tail_error_per_bound": str(tail),
         "maximum_possible_false_confirmations": ceiling, "minimum_detected_histories": floor,
         "planning_control_pass_probability": round(float(binomial_cdf(
@@ -45,32 +49,52 @@ def plan():
         "planning_plant_pass_probability": round(float(binomial_cdf(
             size, size - floor, 1 - Fraction(*decision["planning_sensitivity"]))), 8),
     }
+    if "partial_conjunction_alpha" in decision:
+        required = HISTORY.data["policy"]["minimum_support_windows"]
+        alpha = Fraction(*decision["partial_conjunction_alpha"])
+        if not 0 < alpha < 1 or not 1 <= required <= len(scored):
+            raise ValueError("invalid partial-conjunction test size or required window count")
+        multiplier = len(scored) - required + 1
+        cutoff = alpha / multiplier
+        maximum_rank_numerator = cutoff * (design["draws_per_window"] + 1)
+        if maximum_rank_numerator < 1:
+            raise ValueError("partial-conjunction cutoff is below the reachable rank range")
+        design.update(required_support_windows=required, partial_conjunction_alpha=str(alpha),
+                      window_rank_cutoff=str(cutoff), maximum_rank_numerator=int(maximum_rank_numerator))
+    return design
 
 
-def roster(mode):
+def roster(mode, protocol):
     key = "smoke_histories_per_stratum" if mode == "smoke" else "histories_per_stratum"
-    return [seeded_slot(PANEL.data["protocol"], mode, name, i)
-            for name in STRATA for i in range(POPULATION[key])]
+    population = protocol.data["population"]
+    return [seeded_slot(protocol.data["protocol"], mode, name, i)
+            for name in population["strata"] for i in range(population[key])]
 
 
-def fixture(mode, history, checkpoint):
-    stratum = STRATA[history["stratum"]]
-    slot = seeded_slot(PANEL.data["protocol"], mode, history["id"], checkpoint)
-    origin = ORIGINAL if checkpoint == ALIAS or stratum["share_shuffled_order"] else checkpoint
-    generator = seeded_slot(PANEL.data["protocol"], mode, history["id"], origin)
-    generator["stratum"] = EXTRACTOR.strata[int(origin in stratum["planted_checkpoints"])]
-    offset = (ORIGINAL if checkpoint == ALIAS else checkpoint) * 1000
+def fixture(mode, history, checkpoint, protocol):
+    stratum = protocol.data["population"]["strata"][history["stratum"]]
+    schedule = protocol.data["schedule"]
+    alias = checkpoint == schedule["alias_checkpoint"]
+    source = schedule["alias_of"] if alias else checkpoint
+    shared = stratum.get("shared_layout_checkpoints", [])
+    if stratum.get("share_shuffled_order"):
+        shared = schedule["scored_checkpoints"]
+    origin = shared[0] if source in shared else source
+    slot = seeded_slot(protocol.data["protocol"], mode, history["id"], checkpoint)
+    generator = seeded_slot(protocol.data["protocol"], mode, history["id"], origin)
+    generator["stratum"] = EXTRACTOR.strata[int(source in stratum["planted_checkpoints"])]
+    offset = source * 1000
     start = EXTRACTOR.data["population"]["nuisance_label_start"]
     frames = [[label + offset if label >= start else label for label in row]
               for row in world_frames(generator, EXTRACTOR)]
-    if checkpoint == ALIAS:
+    if alias:
         train, _, _, sites = EXTRACTOR.split
         frames[train] = list(range(20000, 20000 + sites))
     return slot, frames
 
 
-def observation(directory, mode, history, checkpoint, evaluator):
-    slot, frames = fixture(mode, history, checkpoint)
+def observation(directory, mode, history, checkpoint, evaluator, protocol):
+    slot, frames = fixture(mode, history, checkpoint, protocol)
     trace = directory / f"{checkpoint:02}.cltr"
     expected = encode_world(slot, frames)
     if evaluator is not None:
@@ -78,7 +102,7 @@ def observation(directory, mode, history, checkpoint, evaluator):
     actual = trace.read_bytes()
     if actual != expected:
         raise ValueError("trace differs from the registered fixture")
-    if checkpoint == ALIAS:
+    if checkpoint == protocol.data["schedule"]["alias_checkpoint"]:
         if trace.with_suffix(".json").exists():
             raise ValueError("alias has an independent score receipt")
         return slot, frames, None
@@ -91,7 +115,7 @@ def observation(directory, mode, history, checkpoint, evaluator):
     return slot, frames, record
 
 
-def evaluate(directory, mode, history, evaluator):
+def evaluate(directory, mode, history, evaluator, protocol, rank_cutoff):
     if evaluator is not None:
         directory.mkdir()
     if not directory.exists():
@@ -101,26 +125,29 @@ def evaluate(directory, mode, history, evaluator):
     checked, evidence, patterns = {}, [], set()
     failures = []
     train, guard, _, _ = EXTRACTOR.split
-    checkpoints = sorted([*SCORED, ALIAS, GAP])
+    schedule = protocol.data["schedule"]
+    alias, original_stamp, gap = (schedule[key] for key in ("alias_checkpoint", "alias_of", "gap_checkpoint"))
+    checkpoints = sorted([*schedule["scored_checkpoints"], alias, gap])
     for checkpoint in checkpoints:
         try:
-            if checkpoint == GAP:
+            if checkpoint == gap:
                 if any(directory.glob(f"{checkpoint:02}.*")):
                     raise ValueError("observation supplied for the registered gap")
                 window = {"checkpoint": checkpoint, "coverage": "unknown", "motifs": []}
                 detail = {"evidence": "missing"}
             else:
-                slot, frames, receipt = observation(directory, mode, history, checkpoint, evaluator)
-                if checkpoint == ALIAS:
-                    _, original = fixture(mode, history, ORIGINAL)
+                slot, frames, receipt = observation(directory, mode, history, checkpoint, evaluator, protocol)
+                if checkpoint == alias:
+                    _, original = fixture(mode, history, original_stamp, protocol)
                     if (frames[:train] != original[:train] or frames[train + guard:] != original[train + guard:]
                             or frames[train:train + guard] == original[train:train + guard]):
                         raise ValueError("alias differs in scored folds or has an unchanged guard")
-                    previous, previous_detail = checked[ORIGINAL]
+                    previous, previous_detail = checked[original_stamp]
                     window = previous | {"checkpoint": checkpoint}
-                    detail = previous_detail | {"alias_of": ORIGINAL}
+                    detail = previous_detail | {"alias_of": original_stamp}
                 else:
-                    window, detail = checked_window(checkpoint, identifier, slot, frames, receipt, patterns)
+                    window, detail = checked_window(checkpoint, identifier, slot, frames, receipt, patterns,
+                                                    rank_cutoff=rank_cutoff)
                     if detail["evidence"] == "extractor_failure":
                         raise ValueError("extractor did not complete a registered split")
             patterns.update(tuple(item["pattern"]) for item in window["motifs"])
@@ -143,26 +170,28 @@ def evaluate(directory, mode, history, evaluator):
     target, _ = categorical_definition(HISTORY.data["pattern"])
     if failures:
         status = "unresolved"
-    elif history["stratum"] == PLANT:
+    elif history["stratum"] in plant_strata(protocol.data["population"]):
         status = "detected" if set(confirmations) == {target} else "missed"
     else:
         status = "false_confirmation" if confirmations else "clear"
     return {"status": status, "confirmations": confirmations, "windows": evidence, "failures": failures}
 
 
-def summarize(mode, manifest, ledger):
+def summarize(mode, manifest, ledger, protocol):
     design = manifest["design"]
     tail = Fraction(design["tail_error_per_bound"])
     target, _ = categorical_definition(HISTORY.data["pattern"])
     strata = {}
-    for name in STRATA:
+    population = protocol.data["population"]
+    early_checkpoint = protocol.data["schedule"]["scored_checkpoints"][HISTORY.data["policy"]["minimum_support_windows"] - 1]
+    for name in population["strata"]:
         rows = [row for row in ledger if row["stratum"] == name]
         statuses = Counter(row["status"] for row in rows)
         result = {"histories": len(rows), "statuses": dict(statuses),
                   "evidence": dict(Counter(window["evidence"] for row in rows for window in row["windows"]))}
-        if name == PLANT:
+        if name in plant_strata(population):
             late = statuses["detected"]
-            early = sum(row["status"] == "detected" and row["confirmations"][target] <= SCORED[2] for row in rows)
+            early = sum(row["status"] == "detected" and row["confirmations"][target] <= early_checkpoint for row in rows)
             result.update(detected_by_third=early, detected_by_fifth=late)
             if mode == "run":
                 result.update(sensitivity_lower_millionths=10**6 - upper_bound_millionths(len(rows), len(rows) - late, tail),
@@ -181,9 +210,10 @@ def summarize(mode, manifest, ledger):
             "strata": strata, "passed": passed}
 
 
-def panel(mode, output, evaluator=None):
-    slots = roster(mode)
-    design = plan()
+def panel(mode, output, evaluator=None, protocol=BASELINE):
+    slots = roster(mode, protocol)
+    design = plan(protocol)
+    rank_cutoff = Fraction(design["window_rank_cutoff"]) if "window_rank_cutoff" in design else None
     if evaluator is not None:
         output.mkdir()
         evaluator = Path(shutil.copy2(evaluator, output / "clab-eval")).resolve()
@@ -196,14 +226,14 @@ def panel(mode, output, evaluator=None):
 
     def visit(slot):
         return {"id": slot["id"], "stratum": slot["stratum"],
-                **evaluate(output / slot["id"], mode, slot, evaluator)}
+                **evaluate(output / slot["id"], mode, slot, evaluator, protocol, rank_cutoff)}
 
     if evaluator is None:
         ledger = list(map(visit, slots))
     else:
-        with ThreadPoolExecutor(max_workers=PANEL.data["execution"]["workers"]) as workers:
+        with ThreadPoolExecutor(max_workers=protocol.data["execution"]["workers"]) as workers:
             ledger = list(workers.map(visit, slots))
-    report = summarize(mode, manifest, ledger)
+    report = summarize(mode, manifest, ledger, protocol)
     if evaluator is not None:
         write_json(output / "ledger.json", ledger)
         write_json(output / "report.json", report)
@@ -212,6 +242,7 @@ def panel(mode, output, evaluator=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol", choices=PROTOCOLS, help="default to the baseline or the archived protocol")
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("plan")
     for action in ("smoke", "run", "audit"):
@@ -221,14 +252,22 @@ def main():
             command.add_argument("--evaluator", type=Path, required=True)
     args = parser.parse_args()
     try:
+        protocol = PROTOCOLS.get(args.protocol, BASELINE)
         if args.action == "plan":
-            result = plan()
+            result = plan(protocol)
         else:
-            mode = (json.loads((args.output / "manifest.json").read_text(encoding="utf-8"))["mode"]
-                    if args.action == "audit" else args.action)
+            mode = args.action
+            if mode == "audit":
+                manifest = json.loads((args.output / "manifest.json").read_text(encoding="utf-8"))
+                mode = manifest["mode"]
+                if args.protocol is None:
+                    protocol = next((candidate for candidate in PROTOCOLS.values()
+                                     if candidate.data["protocol"] == manifest["design"]["protocol"]), None)
+                    if protocol is None:
+                        raise ValueError("unrecognized archived protocol")
             if mode not in ("smoke", "run"):
                 raise ValueError("unrecognized archived roster")
-            result = panel(mode, args.output, getattr(args, "evaluator", None))
+            result = panel(mode, args.output, getattr(args, "evaluator", None), protocol)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, indent=2, sort_keys=True))
