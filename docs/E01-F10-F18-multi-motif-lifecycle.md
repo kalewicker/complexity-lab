@@ -29,3 +29,17 @@ python3 scripts/motif_history.py build/f10-f18-multi-v1/crossed_gaps-000/windows
 ```
 
 The separate smoke roster matched all six histories and 42 probes. The calibration concerns lifecycle tracking after separate confirmation at one observation budget. Joint discovery and confirmation from the mixed trace remain open.
+
+## Calibration result
+
+All three registered populations passed. Both motifs confirmed and every probe matched in 691 of 720 histories. The remaining 29 histories missed at least one prefix confirmation and stayed in the denominator. The run resolved all scheduled observations. [Run and audit summary](evidence/E01-F10-F18-multi-motif-lifecycle-v1-summary.json) · [Per-history ledger](evidence/E01-F10-F18-multi-motif-lifecycle-v1-histories.jsonl)
+
+| Population | Correct histories | One-sided lower bound |
+|---|---:|---:|
+| Crossed gaps | 228/240 | 91.10% |
+| Stale fold | 233/240 | 93.80% |
+| Whole gaps | 230/240 | 92.15% |
+
+In every jointly admitted crossed-gap history, motif B recorded a loss at checkpoint 10 while motif A had unknown coverage. Motif A recorded reuse at checkpoint 12 while motif B had unknown coverage. The 240 stale-fold windows emitted zero transitions. Across all 3,600 tested lag pairs, the replay produced 1,713 exact totals and 1,887 bounded totals.
+
+The read-only audit reproduced the report byte for byte and preserved the earlier single-motif and authored-history reports. An independent scan recovered all 7,200 prefix ranks and 4,800 probe inspections from the receipts and trace bytes and reproduced the lifecycle results and confidence bounds. Both Release tests passed. In the ledger, each probe lists checkpoint, motif states, evidence, events, active type bounds, and retained type bounds. Motif values follow the A, B order.

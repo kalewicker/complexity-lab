@@ -46,3 +46,5 @@ All four populations passed. Of the 960 registered histories, 940 confirmed the 
 The confirmed histories recorded 942 losses, 470 retirements, and 705 reuses. All 720 copied observations gave unknown coverage and emitted no transitions. The lag-two comparison had 1,173 positive, 1,412 zero, and 3,175 unavailable results across the 5,760 checked endpoint pairs.
 
 The read-only audit reproduced the report byte for byte. A separate oracle decoded the archived CLTR payloads, recalculated 4,800 ranks, checked 7,200 inspection receipts, and reproduced the transitions, retention values, and four confidence bounds. Both Release tests passed. Each ledger probe lists its checkpoint, evidence, state, events, and retained type count in that order. A null retained count denotes unavailable comparison.
+
+The follow-up tracks two separately confirmed motifs in shared traces and reports bounds when coverage differs between motifs. [Multi-motif lifecycle results](E01-F10-F18-multi-motif-lifecycle.md)

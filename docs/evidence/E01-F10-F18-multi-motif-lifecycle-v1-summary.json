@@ -1,0 +1,92 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "minimum_correct_histories": 226,
+    "prefix_rank_cutoff": "1/30",
+    "protocol": "E01-F10-F18-multi-motif-lifecycle-v1",
+    "protocol_sha256": "1d2dc2d9ee499d40c0052e90917b3a22c2991aa19537b53faec7d694fe92a673",
+    "tail_error_per_bound": "1/60"
+  },
+  "histories": 720,
+  "ledger_sha256": "8c5e345914ea379f85c7111b87892b0af8952ee035e5ad1f74530e7a37945b11",
+  "mode": "run",
+  "passed": true,
+  "registration_commit": "505e5f2db211e884745c16d3b6815a1332b33b6f",
+  "strata": {
+    "crossed_gaps": {
+      "correct_rate_lower_millionths": 911009,
+      "events": {
+        "A:lost": 232,
+        "A:retired": 232,
+        "A:reused": 232,
+        "B:lost": 236,
+        "B:reused": 236
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 228,
+        "unconfirmed": 12
+      }
+    },
+    "stale_fold": {
+      "correct_rate_lower_millionths": 938007,
+      "events": {
+        "A:lost": 236,
+        "A:retired": 236,
+        "A:reused": 236,
+        "B:lost": 237,
+        "B:retired": 237,
+        "B:reused": 237
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 233,
+        "unconfirmed": 7
+      }
+    },
+    "whole_gaps": {
+      "correct_rate_lower_millionths": 921597,
+      "events": {
+        "A:lost": 232,
+        "A:reused": 232,
+        "B:lost": 238,
+        "B:reused": 238
+      },
+      "histories": 240,
+      "passed": true,
+      "statuses": {
+        "correct": 230,
+        "unconfirmed": 10
+      }
+    }
+  },
+  "tools_sha256": {
+    "clab-eval": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "clab-inspect": "8b6e71ddf58276888f027ab829c9f69fbd6cdecbeb14740c0a2e6c592712dd11"
+  },
+  "verification": {
+    "A:lost": 700,
+    "A:retired": 468,
+    "A:reused": 700,
+    "B:lost": 711,
+    "B:retired": 237,
+    "B:reused": 711,
+    "absent": 2352,
+    "bounded_retention": 1887,
+    "bounds": 3,
+    "exact_retention": 1713,
+    "gap": 480,
+    "histories": 720,
+    "inspections": 4800,
+    "mixed": 938,
+    "no_confirmed_definition": 176,
+    "prefix_ranks": 7200,
+    "present": 5174,
+    "probe_checkpoints": 5040,
+    "report_byte_equal": true,
+    "short": 480,
+    "stale_copy": 480
+  }
+}
