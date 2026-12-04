@@ -1,0 +1,15 @@
+{
+  "evaluator_sha256": "8c79b80975e47e2e8a359ba8d67eeb3781537ff57ba202e7ae3752129ca3abe3",
+  "invariant_checks": {
+    "F11": 54,
+    "F12": 18,
+    "F19": 36,
+    "F23": 42,
+    "reference": 18
+  },
+  "invariant_evidence_sha256": "94cec827de24cd3860bbd2fdb0f0500865028638612083fff92f38d455a053cf",
+  "protocol_sha256": "78d3a7d777fb1d6246f1711ce381a77b647bdde507dcb709f9db7c66dc519cea",
+  "registration": "E01-G1-blind-ordering-v1",
+  "source_sha256": "224ba51311efa5a62bfb15648bf003b1be9aabc9289fd74fd93be2d510ca3657",
+  "submission_commit": "ffebe6eae55a9e3235b0158865e0585f4b89615d"
+}

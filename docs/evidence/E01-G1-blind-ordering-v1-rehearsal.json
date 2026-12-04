@@ -1,0 +1,59 @@
+{
+  "commitment": {
+    "conditions": 450,
+    "freeze_sha256": "6ade5089c5ad907cf87413053aa07ec7fc640d75355432f6a0446b0b455ea57c",
+    "groups": 150,
+    "mode": "public_rehearsal",
+    "namespace_sha256": "d9c5412fa92085da50396b51928d1a14e38a74ee26ed038571420444b526ad5f",
+    "protocol_sha256": "78d3a7d777fb1d6246f1711ce381a77b647bdde507dcb709f9db7c66dc519cea",
+    "roster_sha256": "a4e0a7161e1d101690f1807f26b2ae0c9ecb648c44e55901490962e131595401",
+    "scores": 900
+  },
+  "invariants": {
+    "F11": 54,
+    "F12": 18,
+    "F19": 36,
+    "F23": 42,
+    "reference": 18
+  },
+  "ledger_sha256": "b6a88db267c4c1f3ba506d5fdc12bb2aa12aec24ebaa9d2bd106a0b24eeff381",
+  "passed": true,
+  "scales": {
+    "large": {
+      "conditions": {
+        "complete": 150
+      },
+      "passed": true,
+      "passing_orderings": {
+        "growth_ordering": 50,
+        "repetition_ordering": 50
+      },
+      "registered_orderings": 100,
+      "sites": 336
+    },
+    "medium": {
+      "conditions": {
+        "complete": 150
+      },
+      "passed": true,
+      "passing_orderings": {
+        "growth_ordering": 50,
+        "repetition_ordering": 50
+      },
+      "registered_orderings": 100,
+      "sites": 168
+    },
+    "small": {
+      "conditions": {
+        "complete": 150
+      },
+      "passed": true,
+      "passing_orderings": {
+        "growth_ordering": 49,
+        "repetition_ordering": 49
+      },
+      "registered_orderings": 100,
+      "sites": 126
+    }
+  }
+}
