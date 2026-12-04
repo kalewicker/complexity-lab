@@ -1,4 +1,4 @@
-"""Run and reconstruct the three-scale development calibration for G1."""
+"""Run and reconstruct categorical motif development calibrations for G1."""
 
 import argparse
 from collections import Counter
@@ -26,8 +26,9 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def design():
-    registered = json.loads(PROTOCOL.read_bytes())
+def design(protocol_path=PROTOCOL):
+    protocol_bytes = protocol_path.read_bytes()
+    registered = json.loads(protocol_bytes)
     inputs = {}
     for key, item in registered["inputs"].items():
         source = (ROOT / item["file"]).read_bytes()
@@ -38,24 +39,40 @@ def design():
     parent = inputs["parent"]
     gates = registered["decision"]
     size = registered["population"]["matched_groups_per_scale"]
-    scales = {scale["name"]: scale for scale in core["scales"]}
-    tail = Fraction(*gates["simultaneous_error"]) / (2 * len(scales))
-    if (tuple(scales) != tuple(registered["scales"]) or core["entry_points"] != SCORERS
+    proposed_scales = {scale["name"]: scale for scale in core["scales"]}
+    selected_scales = registered["scales"]
+    overrides = registered.get("scale_overrides", {})
+    if (not selected_scales or len(set(selected_scales)) != len(selected_scales)
+            or not set(selected_scales) <= proposed_scales.keys()
+            or not overrides.keys() <= set(selected_scales)
+            or core["entry_points"] != SCORERS
             or tuple(parent["population"]["conditions"]) != CONDITIONS
             or tuple(registered["population"]["conditions"]) != CONDITIONS
             or size < inputs["candidate"]["blind_criteria"]["calibration_before_blind"]["minimum_fresh_null_and_plant_groups_each_per_scale"]):
         raise ValueError("calibration disagrees with the candidate profile")
+    scales = {name: proposed_scales[name] | overrides.get(name, {}) for name in selected_scales}
+    tail = Fraction(*gates["simultaneous_error"]) / (2 * len(scales))
+    if "tail_error_per_bound" in gates:
+        override_tail = Fraction(*gates["tail_error_per_bound"])
+        if not 0 < override_tail <= tail:
+            raise ValueError("per-bound error exceeds the registered simultaneous budget")
+        tail = override_tail
     for name, scale in scales.items():
-        if (scale["slots"] * (len(parent["population"]["labels"]) + 1) != scale["sites"]
+        if (scale["name"] != name or scale["slots"] * (len(parent["population"]["labels"]) + 1) != scale["sites"]
                 or scale["slots"] - scale["first_motif_slots"] != 2):
             raise ValueError(f"incorrect observation or probe budget at {name}")
     plan = {
-        "protocol": registered["protocol"], "protocol_sha256": digest(PROTOCOL.read_bytes()),
+        "protocol": registered["protocol"], "protocol_sha256": digest(protocol_bytes),
         "scales": list(scales.values()), "groups_per_scale": size, "tail_error_per_bound": str(tail),
         "reserved_scores": len(scales) * size * len(CONDITIONS) * len(SCORERS),
         "maximum_possible_false_supports": rejection_ceiling(size, Fraction(*gates["maximum_false_support_rate"]), tail),
         "minimum_plant_detections": size - rejection_ceiling(size, 1 - Fraction(*gates["minimum_plant_sensitivity"]), tail),
     }
+    if "minimum_passing_ordering_groups" in gates:
+        required = gates["minimum_passing_ordering_groups"]
+        if not 0 < required <= size:
+            raise ValueError("invalid number of required ordering groups")
+        plan["minimum_passing_ordering_groups"] = required
     return registered, parent, core, scales, plan
 
 
@@ -143,7 +160,7 @@ def visit(directory, slot, protocol, core, executable):
             validate_layout(frames, condition, a, a[::-1], probe_slots, population["labels"],
                             population["separator_start"], exclude_reverse=False)
             varied = () if condition == "repeat" else probe_slots
-            item = assess(scores, frames, condition, a, () if condition == "repeat" else varied, split,
+            item = assess(scores, frames, condition, a, varied, split,
                           Fraction(*protocol["decision"]["tail_cutoff"]))
         except (KeyError, TypeError, ValueError) as error:
             item = {"status": "unresolved", "reason": str(error)}
@@ -170,13 +187,17 @@ def summarize(rows, n, plan, mode):
         result.update(false_support_upper_millionths=upper_bound_millionths(n, possible, tail),
                       plant_sensitivity_lower_millionths=10**6 - upper_bound_millionths(n, n - detected, tail),
                       passed=possible <= plan["maximum_possible_false_supports"] and detected >= plan["minimum_plant_detections"])
+        if "minimum_passing_ordering_groups" in plan:
+            both = sum(row["growth_ordering"] and row["repetition_ordering"] for row in rows)
+            result.update(passing_ordering_groups=both,
+                          passed=result["passed"] and both >= plan["minimum_passing_ordering_groups"])
     else:
         result["passed"] = counts["complete"] == n * len(CONDITIONS)
     return result
 
 
-def run(mode, output, source=None):
-    registered, parent, core, scales, plan = design()
+def run(mode, output, source=None, *, protocol_path=PROTOCOL):
+    registered, parent, core, scales, plan = design(protocol_path)
     key = "smoke_groups_per_scale" if mode == "smoke" else "matched_groups_per_scale"
     size = registered["population"][key]
     slots = [{"scale": name, "id": f"{name}-{i:03}",
@@ -221,6 +242,7 @@ def run(mode, output, source=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL)
     subcommands = parser.add_subparsers(dest="action", required=True)
     subcommands.add_parser("plan")
     for action in ("smoke", "run", "audit"):
@@ -231,14 +253,14 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = design()[-1]
+            result = design(args.protocol)[-1]
         else:
             mode = args.action
             if mode == "audit":
                 mode = json.loads((args.output / "manifest.json").read_bytes())["mode"]
                 if mode not in ("smoke", "run"):
                     raise ValueError("invalid archived mode")
-            result = run(mode, args.output, getattr(args, "evaluator", None))
+            result = run(mode, args.output, getattr(args, "evaluator", None), protocol_path=args.protocol)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, indent=2, sort_keys=True))
