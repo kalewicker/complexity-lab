@@ -85,7 +85,9 @@ def fixture(mode, history, checkpoint, protocol):
     generator["stratum"] = EXTRACTOR.strata[int(source in stratum["planted_checkpoints"])]
     offset = source * 1000
     start = EXTRACTOR.data["population"]["nuisance_label_start"]
-    frames = [[label + offset if label >= start else label for label in row]
+    original = HISTORY.data["pattern"]
+    replacement = dict(zip(original, protocol.data.get("target_pattern", original), strict=True))
+    frames = [[label + offset if label >= start else replacement[label] for label in row]
               for row in world_frames(generator, EXTRACTOR)]
     if alias:
         train, _, _, sites = EXTRACTOR.split
@@ -167,7 +169,7 @@ def evaluate(directory, mode, history, evaluator, protocol, rank_cutoff):
     result = replay(header, [window for window, _ in checked.values()])
     confirmations = {event["id"]: row["checkpoint"] for row in result["windows"]
                      for event in row["events"] if event["kind"] == "confirmed"}
-    target, _ = categorical_definition(HISTORY.data["pattern"])
+    target, _ = categorical_definition(protocol.data.get("target_pattern", HISTORY.data["pattern"]))
     if failures:
         status = "unresolved"
     elif history["stratum"] in plant_strata(protocol.data["population"]):

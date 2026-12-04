@@ -85,6 +85,11 @@ def probe_trace(mode, history, checkpoint):
 
 def inspect_probe(directory, mode, history, checkpoint, inspector):
     slot, frames = probe_trace(mode, history, checkpoint)
+    return inspect_probe_frames(directory, checkpoint, slot, frames, inspector,
+                                PANEL.data["execution"]["seconds_per_inspection"])
+
+
+def inspect_probe_frames(directory, checkpoint, slot, frames, inspector, timeout):
     stem = directory / f"{checkpoint:02}"
     trace, receipt = stem.with_suffix(".cltr"), stem.with_suffix(".json")
     if frames is None:
@@ -97,7 +102,7 @@ def inspect_probe(directory, mode, history, checkpoint, inspector):
         try:
             run = subprocess.run([str(inspector), "--categorical-snapshots", str(trace)], capture_output=True,
                                  text=True, encoding="utf-8", errors="replace",
-                                 timeout=PANEL.data["execution"]["seconds_per_inspection"])
+                                 timeout=timeout)
             record = {"status": "exited", "code": run.returncode, "stdout": run.stdout, "stderr": run.stderr}
         except subprocess.TimeoutExpired:
             record = {"status": "timeout"}

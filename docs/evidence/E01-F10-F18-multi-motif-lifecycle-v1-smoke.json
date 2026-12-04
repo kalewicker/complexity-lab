@@ -1,0 +1,59 @@
+{
+  "design": {
+    "histories_per_stratum": 240,
+    "minimum_correct_histories": 226,
+    "prefix_rank_cutoff": "1/30",
+    "protocol": "E01-F10-F18-multi-motif-lifecycle-v1",
+    "protocol_sha256": "1d2dc2d9ee499d40c0052e90917b3a22c2991aa19537b53faec7d694fe92a673",
+    "tail_error_per_bound": "1/60"
+  },
+  "histories": 6,
+  "ledger_sha256": "30e76f906e53d818cea11a4330b2ad725635dc9e9e7d6dfb587c9a3eb79c91c8",
+  "mode": "smoke",
+  "passed": true,
+  "strata": {
+    "crossed_gaps": {
+      "events": {
+        "A:lost": 2,
+        "A:retired": 2,
+        "A:reused": 2,
+        "B:lost": 2,
+        "B:reused": 2
+      },
+      "histories": 2,
+      "statuses": {
+        "correct": 2
+      }
+    },
+    "stale_fold": {
+      "events": {
+        "A:lost": 2,
+        "A:retired": 2,
+        "A:reused": 2,
+        "B:lost": 2,
+        "B:retired": 2,
+        "B:reused": 2
+      },
+      "histories": 2,
+      "statuses": {
+        "correct": 2
+      }
+    },
+    "whole_gaps": {
+      "events": {
+        "A:lost": 2,
+        "A:reused": 2,
+        "B:lost": 2,
+        "B:reused": 2
+      },
+      "histories": 2,
+      "statuses": {
+        "correct": 2
+      }
+    }
+  },
+  "tools_sha256": {
+    "clab-eval": "ebd5bde0e1aa6dea26aa459116213ec19182d701790926700e4da316e2a32727",
+    "clab-inspect": "8b6e71ddf58276888f027ab829c9f69fbd6cdecbeb14740c0a2e6c592712dd11"
+  }
+}

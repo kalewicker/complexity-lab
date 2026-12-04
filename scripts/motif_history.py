@@ -9,6 +9,8 @@ from pathlib import Path
 
 INPUT_SCHEMA = "categorical.motif_history_windows.v1"
 OUTPUT_SCHEMA = "categorical.motif_history.v1"
+COVERAGE_INPUT_SCHEMA = "categorical.motif_history_windows.v2"
+COVERAGE_OUTPUT_SCHEMA = "categorical.motif_history.v2"
 MODEL = "categorical.frozen_motif.v1"
 
 
@@ -97,11 +99,12 @@ class Motif:
                 "occurrences": observation if coverage else None}
 
 
-def read_observations(record):
-    coverage = record["coverage"]
+def read_observations(record, per_motif=False):
     items = record["motifs"]
-    if (coverage not in ("complete", "unknown") or not isinstance(items, list)
-            or (coverage == "unknown" and items)):
+    if not isinstance(items, list):
+        raise ValueError("expected a list of motif observations")
+    if not per_motif and (record["coverage"] not in ("complete", "unknown")
+                          or (record["coverage"] == "unknown" and items)):
         raise ValueError("expected complete coverage or an empty unknown window")
     observed = {}
     for item in items:
@@ -128,8 +131,30 @@ def totals(catalog, keys):
     return {"types": len(keys), "definition_bits": sum(catalog[key].definition_bits for key in keys)}
 
 
+def checked_absences(record, catalog, observed):
+    if "coverage" in record or not isinstance(record["checked_absent"], list):
+        raise ValueError("v2 requires explicit checked absences")
+    absent = set()
+    for pattern in record["checked_absent"]:
+        if not isinstance(pattern, list):
+            raise ValueError("expected a categorical motif label list")
+        validate_pattern(pattern)
+        key = tuple(pattern)
+        if key in absent or key in observed or key not in catalog:
+            raise ValueError("checked absence must be unique, already tracked, and separate from presence")
+        absent.add(key)
+    return absent
+
+
+def bounded_totals(catalog, lower, upper):
+    bounds = {"lower": totals(catalog, lower), "upper": totals(catalog, upper)}
+    return (bounds["lower"] if lower == upper else None), bounds
+
+
 def replay(header, windows):
-    if (header["schema"] != INPUT_SCHEMA or not isinstance(header["scope"], str) or not header["scope"]
+    per_motif = header["schema"] == COVERAGE_INPUT_SCHEMA
+    if (header["schema"] not in (INPUT_SCHEMA, COVERAGE_INPUT_SCHEMA) or
+            not isinstance(header["scope"], str) or not header["scope"]
             or header["model"] != MODEL):
         raise ValueError("expected a versioned categorical motif history stream for one scope")
     policy = Policy.read(header["policy"])
@@ -141,38 +166,57 @@ def replay(header, windows):
         if not integer(checkpoint, 0) or checkpoint <= previous:
             raise ValueError("checkpoints must be strictly increasing nonnegative integers")
         previous = checkpoint
-        observed = read_observations(record)
-        covered = record["coverage"] == "complete"
+        observed = read_observations(record, per_motif)
+        if per_motif:
+            absent = checked_absences(record, catalog, observed)
+            observed = {key: item for key, item in observed.items()
+                        if key not in catalog or item[0] not in catalog[key].supports}
+        else:
+            absent = catalog.keys() - observed.keys() if record["coverage"] == "complete" else set()
+        covered = set(observed) | absent
         events = []
-        if covered:
-            for pattern, (support, _) in sorted(observed.items()):
-                if pattern not in catalog:
-                    motif = catalog[pattern] = Motif(pattern, checkpoint, checkpoint)
-                    events.append({"kind": "candidate", "id": motif.id})
-                motif = catalog[pattern]
-                transition = motif.observe(checkpoint, support, policy)
-                if transition:
-                    events.append({"kind": transition, "id": motif.id})
-            for pattern in sorted(catalog.keys() - observed.keys()):
-                motif = catalog[pattern]
-                events.extend({"kind": kind, "id": motif.id} for kind in motif.miss(policy))
-        active = {key for key, motif in catalog.items() if motif.state == "active"} if covered else None
+        for pattern, (support, _) in sorted(observed.items()):
+            if pattern not in catalog:
+                motif = catalog[pattern] = Motif(pattern, checkpoint, checkpoint)
+                events.append({"kind": "candidate", "id": motif.id})
+            motif = catalog[pattern]
+            transition = motif.observe(checkpoint, support, policy)
+            if transition:
+                events.append({"kind": transition, "id": motif.id})
+        for pattern in sorted(absent):
+            motif = catalog[pattern]
+            events.extend({"kind": kind, "id": motif.id} for kind in motif.miss(policy))
         archived = {key for key, motif in catalog.items() if motif.confirmed_at is not None}
         anchor = checkpoint - policy.retention_lag
         old = snapshots.get(anchor)
-        retained = None if active is None or old is None else active & old
         snapshots = {stamp: values for stamp, values in snapshots.items() if stamp > anchor}
-        snapshots[checkpoint] = active
+        if per_motif:
+            lower = {key for key in covered if catalog[key].state == "active"}
+            upper = lower | (archived - covered)
+            snapshots[checkpoint] = (lower, upper)
+            active, active_bounds = bounded_totals(catalog, lower, upper)
+            retained, retained_bounds = ((None, None) if old is None else
+                                          bounded_totals(catalog, lower & old[0], upper & old[1]))
+            coverage = "unknown" if not covered else "complete" if covered == catalog.keys() else "partial"
+            accounting = {"active_bounds": active_bounds, "retained_bounds": retained_bounds}
+        else:
+            coverage = record["coverage"]
+            active_keys = {key for key in covered if catalog[key].state == "active"} if coverage == "complete" else None
+            retained_keys = None if active_keys is None or old is None else active_keys & old
+            snapshots[checkpoint] = active_keys
+            active = None if active_keys is None else totals(catalog, active_keys)
+            retained = None if retained_keys is None else totals(catalog, retained_keys)
+            accounting = {}
         history.append({
-            "checkpoint": checkpoint, "coverage": record["coverage"],
-            "active": totals(catalog, active) if active is not None else None,
+            "checkpoint": checkpoint, "coverage": coverage, "active": active,
             "archived": totals(catalog, archived),
-            "retained_at_lag": totals(catalog, retained) if retained is not None else None,
+            "retained_at_lag": retained,
             "events": sorted(events, key=lambda event: (event["id"], event["kind"])),
-            "motifs": [catalog[key].describe(covered, observed[key][1] if key in observed else 0)
+            "motifs": [catalog[key].describe(key in covered, observed[key][1] if key in observed else 0)
                        for key in sorted(catalog)],
+            **accounting,
         })
-    return {"schema": OUTPUT_SCHEMA, "scope": header["scope"], "model": MODEL,
+    return {"schema": COVERAGE_OUTPUT_SCHEMA if per_motif else OUTPUT_SCHEMA, "scope": header["scope"], "model": MODEL,
             "policy": header["policy"], "windows": history}
 
 
